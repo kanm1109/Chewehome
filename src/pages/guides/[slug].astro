@@ -121,6 +121,12 @@ const breadcrumbSchema = {
           />
         </div>
 
+        {data.safetyNote && (
+          <div class="callout" role="note" style="margin-top: 0; margin-bottom: 1.5rem; border-left-color: #9A3F32;">
+            <strong>Important check:</strong> {data.safetyNote}
+          </div>
+        )}
+
         <!-- 1. Quick Verdict & Top Picks -->
         <section class="verdict-box" aria-labelledby="verdict-heading">
           <span class="eyebrow">1. Quick Verdict</span>

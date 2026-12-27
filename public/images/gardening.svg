@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustration of a compact small-space indoor garden shelf with pots and LED grow light">
+  <rect width="800" height="600" fill="#ECEEE7"/>
+  <rect x="0" y="485" width="800" height="115" fill="#DCE2D6"/>
+  <!-- Window glow -->
+  <rect x="88" y="68" width="230" height="360" rx="12" fill="#F8F9F4" stroke="#CBD4C5" stroke-width="6"/>
+  <line x1="203" y1="68" x2="203" y2="428" stroke="#CBD4C5" stroke-width="5"/>
+  <line x1="88" y1="248" x2="318" y2="248" stroke="#CBD4C5" stroke-width="5"/>
+  <!-- Vertical shelf frame -->
+  <rect x="412" y="102" width="14" height="398" rx="4" fill="#3F5D4E"/>
+  <rect x="690" y="102" width="14" height="398" rx="4" fill="#3F5D4E"/>
+  <!-- Grow light bar -->
+  <rect x="438" y="122" width="240" height="16" rx="8" fill="#1F2D27"/>
+  <polygon points="448,138 668,138 710,305 406,305" fill="#F6E6BA" opacity="0.38"/>
+  <!-- Shelves -->
+  <rect x="404" y="295" width="308" height="14" rx="4" fill="#8C6A4A"/>
+  <rect x="404" y="445" width="308" height="14" rx="4" fill="#8C6A4A"/>
+  <!-- Pots top shelf -->
+  <polygon points="452,238 518,238 509,295 461,295" fill="#B45F3E"/>
+  <path d="M485 238 C465 205 445 190 456 172 C472 184 481 206 485 238Z" fill="#4E735E"/>
+  <path d="M485 238 C504 202 528 189 519 168 C502 182 491 205 485 238Z" fill="#3F5D4E"/>
+  <rect x="546" y="244" width="62" height="51" rx="8" fill="#F7F6F2" stroke="#B6BCAE" stroke-width="3"/>
+  <path d="M577 244 C562 215 552 204 562 188 C572 199 576 218 577 244Z" fill="#638A6E"/>
+  <path d="M577 244 C594 214 606 205 595 186 C585 199 580 218 577 244Z" fill="#4E735E"/>
+  <polygon points="628,248 674,248 668,295 634,295" fill="#D28962"/>
+  <circle cx="651" cy="222" r="22" fill="#4E735E"/>
+  <circle cx="638" cy="230" r="14" fill="#638A6E"/>
+  <!-- Pots bottom shelf -->
+  <rect x="446" y="388" width="90" height="57" rx="8" fill="#3F5D4E"/>
+  <path d="M475 388 C460 358 450 340 462 325 C475 340 478 360 475 388Z" fill="#638A6E"/>
+  <path d="M498 388 C515 358 530 344 517 328 C503 341 498 360 498 388Z" fill="#4E735E"/>
+  <polygon points="564,378 662,378 650,445 576,445" fill="#B45F3E"/>
+  <path d="M613 378 C590 344 574 335 588 314 C606 328 613 352 613 378Z" fill="#3F5D4E"/>
+  <path d="M613 378 C638 345 654 336 640 314 C622 330 616 353 613 378Z" fill="#638A6E"/>
+  <!-- Watering can silhouette -->
+  <rect x="148" y="446" width="84" height="56" rx="10" fill="#B45F3E"/>
+  <path d="M232 478 L272 456" stroke="#B45F3E" stroke-width="10" stroke-linecap="round"/>
+  <path d="M148 458 C126 458 126 492 148 492" fill="none" stroke="#B45F3E" stroke-width="8"/>
+  <text x="40" y="556" font-family="system-ui, sans-serif" font-size="18" fill="#526158" letter-spacing="1.5">SMALL-SPACE GARDENING · PREVIEW VISUAL</text>
+</svg>

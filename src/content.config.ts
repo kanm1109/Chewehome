@@ -7,13 +7,14 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['kitchen', 'pantry', 'closet', 'entryway']),
+    category: z.enum(['kitchen', 'pantry', 'closet', 'entryway', 'gardening', 'renter-friendly', 'basement-protection']),
     featured: z.boolean().default(false),
     publishDate: z.string(),
     updatedDate: z.string(),
     readTime: z.string(),
     image: z.string(),
     imageAlt: z.string(),
+    safetyNote: z.string().optional(),
     pinterestDescription: z.string(),
     verdictSummary: z.string(),
     topPicks: z.array(

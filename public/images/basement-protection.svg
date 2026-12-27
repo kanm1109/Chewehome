@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustration of a dry basement corner with compact dehumidifier, pipe, and water leak sensor">
+  <rect width="800" height="600" fill="#E9ECEB"/>
+  <rect x="0" y="476" width="800" height="124" fill="#D5DCDB"/>
+  <!-- Foundation wall subtle lines -->
+  <line x1="0" y1="168" x2="800" y2="168" stroke="#D5DCDB" stroke-width="2"/>
+  <line x1="0" y1="322" x2="800" y2="322" stroke="#D5DCDB" stroke-width="2"/>
+  <!-- Vertical pipe -->
+  <rect x="598" y="0" width="28" height="476" fill="#9AA7A4"/>
+  <rect x="588" y="138" width="48" height="16" rx="4" fill="#6F7D7A"/>
+  <rect x="588" y="346" width="48" height="16" rx="4" fill="#6F7D7A"/>
+  <!-- Compact Dehumidifier -->
+  <rect x="176" y="198" width="212" height="288" rx="18" fill="#FAF9F5" stroke="#B7C2BF" stroke-width="4"/>
+  <rect x="204" y="226" width="156" height="46" rx="8" fill="#1F2D27"/>
+  <!-- Hygrometer readout icon -->
+  <text x="282" y="257" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="600" fill="#DCE2D6">45% RH</text>
+  <!-- Air louver slats -->
+  <line x1="212" y1="306" x2="352" y2="306" stroke="#C5CECC" stroke-width="6" stroke-linecap="round"/>
+  <line x1="212" y1="326" x2="352" y2="326" stroke="#C5CECC" stroke-width="6" stroke-linecap="round"/>
+  <line x1="212" y1="346" x2="352" y2="346" stroke="#C5CECC" stroke-width="6" stroke-linecap="round"/>
+  <!-- Water bucket line -->
+  <rect x="196" y="394" width="172" height="72" rx="10" fill="#E9ECEB" stroke="#B7C2BF" stroke-width="2"/>
+  <rect x="242" y="420" width="80" height="12" rx="6" fill="#6F7D7A"/>
+  <!-- Water leak sensor disc on floor -->
+  <ellipse cx="520" cy="488" rx="48" ry="15" fill="#1F2D27"/>
+  <ellipse cx="520" cy="480" rx="44" ry="13" fill="#FAF9F5" stroke="#3F5D4E" stroke-width="3"/>
+  <circle cx="520" cy="480" r="6" fill="#B45F3E"/>
+  <!-- Signal arcs -->
+  <path d="M490 452 A42 42 0 0 1 550 452" fill="none" stroke="#3F5D4E" stroke-width="4" stroke-linecap="round"/>
+  <path d="M474 434 A66 66 0 0 1 566 434" fill="none" stroke="#638A6E" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wall moisture monitor -->
+  <rect x="468" y="188" width="88" height="104" rx="12" fill="#FAF9F5" stroke="#B7C2BF" stroke-width="3"/>
+  <rect x="482" y="204" width="60" height="44" rx="6" fill="#3F5D4E"/>
+  <circle cx="512" cy="272" r="7" fill="#B45F3E"/>
+  <text x="40" y="556" font-family="system-ui, sans-serif" font-size="18" fill="#526158" letter-spacing="1.5">BASEMENT MOISTURE PROTECTION · PREVIEW VISUAL</text>
+</svg>

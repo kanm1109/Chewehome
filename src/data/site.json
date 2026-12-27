@@ -1,9 +1,9 @@
 {
   "name": "Chewehome",
-  "tagline": "Measured home organization guides for calmer kitchens, pantries, closets, and entryways.",
-  "description": "Practical, measurement-first home organization guides built to help you choose bins, dividers, and racks that actually fit your shelves and cabinets.",
+  "tagline": "Practical guides to small-space gardening, renter-friendly improvements, basement moisture protection, and calm home organization.",
+  "description": "Practical, measurement-first home guides built to help you solve real problems in gardens, rentals, basements, kitchens, and pantries before you buy.",
   "previewMode": true,
-  "previewBanner": "Preview mode (noindex) — Official domain not yet connected. Placeholder Amazon search links only; no affiliate tracking active.",
+  "previewBanner": "Official domain not yet connected. Placeholder Amazon search links only; no affiliate tracking active.",
   "canonicalOrigin": "https://kanm1109.github.io/Chewehome",
   "siteOrigin": "https://kanm1109.github.io",
   "contactEmail": "hello@chewehome.example",
@@ -14,10 +14,11 @@
     "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission from links on this preview site."
   },
   "nav": [
+    { "label": "Gardening", "href": "/category/gardening/" },
+    { "label": "Renter-Friendly", "href": "/category/renter-friendly/" },
+    { "label": "Basement", "href": "/category/basement-protection/" },
     { "label": "Kitchen", "href": "/category/kitchen/" },
     { "label": "Pantry", "href": "/category/pantry/" },
-    { "label": "Closet", "href": "/category/closet/" },
-    { "label": "Entryway", "href": "/category/entryway/" },
     { "label": "About", "href": "/about/" }
   ],
   "footerLinks": [
@@ -27,6 +28,27 @@
     { "label": "Affiliate Disclosure", "href": "/affiliate-disclosure/" }
   ],
   "categories": [
+    {
+      "slug": "gardening",
+      "name": "Small-Space Gardening",
+      "shortDescription": "Indoor herb shelves, balcony vertical planters, full-spectrum grow lights, and compact setups sized for apartments.",
+      "image": "/images/gardening.svg",
+      "imageAlt": "Illustration of a compact indoor garden shelf with potted herbs and an overhead LED grow light"
+    },
+    {
+      "slug": "renter-friendly",
+      "name": "Renter-Friendly",
+      "shortDescription": "No-drill shelves, removable wall hooks, window insulation, and draft prevention—with surface & load-limit checks.",
+      "image": "/images/renter-friendly.svg",
+      "imageAlt": "Illustration of a renter-friendly hallway with no-drill wall hooks, tension shelf, and insulated window"
+    },
+    {
+      "slug": "basement-protection",
+      "name": "Basement Protection",
+      "shortDescription": "Dehumidifier sizing, water leak detectors, moisture monitors, and practical checks to reduce basement dampness.",
+      "image": "/images/basement-protection.svg",
+      "imageAlt": "Illustration of a dry basement corner with a compact dehumidifier, moisture monitor, and floor water leak sensor"
+    },
     {
       "slug": "kitchen",
       "name": "Kitchen",
@@ -40,20 +62,6 @@
       "shortDescription": "Airtight dry-goods canisters, woven shelf baskets, and lazy susans that stop food from getting lost in deep corners.",
       "image": "/images/pantry.jpg",
       "imageAlt": "Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
-    },
-    {
-      "slug": "closet",
-      "name": "Closet",
-      "shortDescription": "Shelf bins, slim hangers, and vertical zoning guides for reach-in and small bedroom closets.",
-      "image": "/images/closet.jpg",
-      "imageAlt": "Calm bedroom reach-in closet with matching wooden hangers, folded neutral sweaters, and woven storage bins on upper shelves"
-    },
-    {
-      "slug": "entryway",
-      "name": "Entryway",
-      "shortDescription": "Drop-zone benches, shoe baskets, and wall-hook layouts that keep daily clutter off the floor.",
-      "image": "/images/entryway.jpg",
-      "imageAlt": "Small welcoming entryway with a slim walnut bench, woven shoe baskets underneath, brass wall hooks, and a ceramic catchall tray"
     }
   ],
   "measureChecklist": [
@@ -74,13 +82,13 @@
     },
     {
       "step": "4",
-      "title": "Map plumbing, outlets, and curved corners",
-      "detail": "Under sinks and inside older drawers, note drain pipes, P-traps, shutoff valves, and angled corner braces before ordering."
+      "title": "Map plumbing, outlets, and surface finishes",
+      "detail": "Note drain pipes, P-traps, outlets for grow lights, or matte painted drywall before choosing racks or adhesives."
     },
     {
       "step": "5",
-      "title": "Group items by height and weekly frequency",
-      "detail": "Keep daily staples at eye-to-waist height and assign deep lower shelves to pulled baskets instead of loose stacks."
+      "title": "Verify load limits, warranty & parts before ordering",
+      "detail": "Confirm manufacturer weight ratings, operating temperature limits, and replacement parts instead of trusting headline titles."
     }
   ]
 }

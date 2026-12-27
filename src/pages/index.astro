@@ -6,7 +6,7 @@ import site from '../data/site.json';
 import { withBase } from '../utils/url';
 
 const allGuides = await getCollection('guides');
-const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
+const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
 ---
 
 <BaseLayout
@@ -18,10 +18,10 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Calm, Measured Home Organization</span>
-        <h1>Pick home organizers that fit the first time.</h1>
+        <span class="eyebrow">Calm, Measured Home Guides</span>
+        <h1>Pick home solutions that fit the first time.</h1>
         <p class="hero-lead">
-          {site.description} No cluttered roundups, no fake ratings, and clear dimension checks before you buy.
+          {site.description} No cluttered roundups, no fake ratings, and clear dimension, surface &amp; safety checks before you buy.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#featured-guides" data-track="internal">Browse featured guides</a>
@@ -42,10 +42,10 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
   <section class="section section-alt" aria-labelledby="rooms-heading">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Explore by Room</span>
-        <h2 id="rooms-heading">Start with the zone you use every day</h2>
+        <span class="eyebrow">Explore by Topic</span>
+        <h2 id="rooms-heading">Core pillars &amp; active guides</h2>
       </div>
-      <div class="grid-4">
+      <div class="grid-3">
         {site.categories.map((cat) => {
           const catUrl = withBase(`/category/${cat.slug}/`);
           const count = allGuides.filter((g) => g.data.category === cat.slug).length;
@@ -81,7 +81,7 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Featured Guides</span>
-        <h2 id="featured-heading">Three practical starting points</h2>
+        <h2 id="featured-heading">Practical starting points across our core pillars</h2>
       </div>
       <div class="grid-3">
         {featuredGuides.map((guide) => (
