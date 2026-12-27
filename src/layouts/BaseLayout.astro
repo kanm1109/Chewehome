@@ -1,0 +1,169 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import { withBase, toCanonical } from '../utils/url';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = site.description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/images/pantry.jpg',
+  ogType = 'website',
+  jsonLd,
+} = Astro.props;
+
+const fullTitle = title === site.name ? `${site.name} — Measured Home Organization Guides` : `${title} | ${site.name}`;
+const canonicalUrl = toCanonical(canonicalPath, site.siteOrigin);
+const ogImageUrl = toCanonical(ogImage, site.siteOrigin);
+const currentPath = Astro.url.pathname;
+
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Pinterest Rich Pin meta -->
+    <meta name="pinterest-rich-pin" content="true" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    {site.previewMode && (
+      <div class="preview-banner" role="note">
+        <strong>Preview Build (noindex)</strong> — {site.previewBanner}
+      </div>
+    )}
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href={withBase('/')} data-track="internal">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>{site.name}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          {site.nav.map((item) => {
+            const target = withBase(item.href);
+            const isCurrent = currentPath === target || (item.href !== '/' && currentPath.startsWith(target));
+            return (
+              <a
+                href={target}
+                aria-current={isCurrent ? 'page' : undefined}
+                data-track="internal"
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">{site.name}</div>
+            <p class="footer-note">
+              {site.tagline} Currently in preview mode (<code>noindex, nofollow</code>) — not yet connected to the official domain and not yet enrolled in Amazon Associates.
+            </p>
+          </div>
+          <nav class="footer-links" aria-label="Footer navigation">
+            {site.footerLinks.map((item) => (
+              <a href={withBase(item.href)} data-track="internal">{item.label}</a>
+            ))}
+          </nav>
+        </div>
+        <div class="footer-bottom">
+          © 2026 {site.name}. Preview build hosted for editorial review.
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+
+        function emitClick(eventName, detail) {
+          var payload = Object.assign(
+            {
+              event: eventName,
+              pagePath: window.location.pathname,
+              timestamp: new Date().toISOString(),
+            },
+            detail
+          );
+          window.dataLayer.push(payload);
+          window.dispatchEvent(new CustomEvent('chewehome:click', { detail: payload }));
+        }
+
+        document.addEventListener('click', function (e) {
+          var link = e.target && e.target.closest ? e.target.closest('a') : null;
+          if (!link) return;
+
+          var trackType = link.getAttribute('data-track');
+          var href = link.getAttribute('href') || '';
+          var label = (link.getAttribute('data-label') || link.textContent || '').trim().slice(0, 100);
+
+          if (trackType === 'amazon' || /amazon\.com/i.test(href)) {
+            emitClick('chewehome_amazon_outbound_click', {
+              destination: href,
+              label: label,
+            });
+          } else if (trackType === 'pinterest' || /pinterest\.com\/pin\/create/i.test(href)) {
+            emitClick('chewehome_pinterest_save_click', {
+              destination: href,
+              label: label,
+            });
+          } else if (trackType === 'internal' || (href.startsWith('/') && !href.startsWith('//'))) {
+            emitClick('chewehome_internal_click', {
+              destination: href,
+              label: label,
+            });
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

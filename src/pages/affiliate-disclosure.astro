@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Affiliate Disclosure"
+  description="Clear disclosure of Chewehome's current affiliate status: not yet enrolled in Amazon Associates and earning zero commission."
+  canonicalPath="/affiliate-disclosure/"
+>
+  <section class="section">
+    <div class="container prose">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Affiliate Disclosure</span>
+      </nav>
+      <span class="eyebrow">Transparency</span>
+      <h1>Affiliate Disclosure</h1>
+      <div class="callout">
+        <p style="margin-bottom: 0;">
+          <strong>Current Status:</strong> {site.affiliateStatus.note}
+        </p>
+      </div>
+      <h2>How links work right now</h2>
+      <ul>
+        <li>Every Amazon button on this preview site is a plain placeholder search URL (<code>https://www.amazon.com/s?k=...</code>).</li>
+        <li><strong>No tracking ID</strong> or affiliate tag is attached to any link.</li>
+        <li>Chewehome does <strong>not</strong> receive commissions, free samples, or sponsorships from any retailer featured in these guides.</li>
+      </ul>
+      <h2>Future updates</h2>
+      <p>
+        If Chewehome ever applies for and is accepted into the Amazon Services LLC Associates Program in the future, this disclosure page and article notices will be updated <strong>before</strong> any affiliate tracking tags are added.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

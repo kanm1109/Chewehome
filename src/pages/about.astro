@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="About"
+  description="How Chewehome plans measurement-first home organization guides without fabricated reviews or sponsored rankings."
+  canonicalPath="/about/"
+>
+  <section class="section">
+    <div class="container prose">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>About</span>
+      </nav>
+      <span class="eyebrow">Editorial Standard</span>
+      <h1>About Chewehome</h1>
+      <p>
+        Chewehome is a quiet, measurement-first home organization resource built for real cabinets, awkward rental shelves, and narrow kitchen drawers—not staged showrooms.
+      </p>
+      <h2>How our guides are written</h2>
+      <ul>
+        <li><strong>Dimensions first:</strong> Every guide highlights the interior widths, hinge clearances, and heights to check before buying anything.</li>
+        <li><strong>Honest trade-offs:</strong> We list weaknesses and who should skip each product type right next to its strengths.</li>
+        <li><strong>No fabricated facts:</strong> We do not invent prices, star ratings, purchase counts, or claim hands-on testing we did not perform. Unverified specs are explicitly marked <span class="check-tag">[CẦN KIỂM TRA]</span> during preview review.</li>
+      </ul>
+      <h2>Preview status</h2>
+      <p>
+        This site is currently an indexed-blocked preview build (<code>noindex, nofollow</code>) used to review structure and mobile reading experience before adding the first batch of guides.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

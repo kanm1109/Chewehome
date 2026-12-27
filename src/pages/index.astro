@@ -1,0 +1,190 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideCard from '../components/GuideCard.astro';
+import site from '../data/site.json';
+import { withBase } from '../utils/url';
+
+const allGuides = await getCollection('guides');
+const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 3);
+---
+
+<BaseLayout
+  title={site.name}
+  description={site.description}
+  canonicalPath="/"
+  ogImage="/images/pantry.jpg"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Calm, Measured Home Organization</span>
+        <h1>Pick home organizers that fit the first time.</h1>
+        <p class="hero-lead">
+          {site.description} No cluttered roundups, no fake ratings, and clear dimension checks before you buy.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#featured-guides" data-track="internal">Browse featured guides</a>
+          <a class="btn btn-secondary" href="#measure-checklist" data-track="internal">5-step measure checklist</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img
+          src={withBase('/images/pantry.jpg')}
+          alt="Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
+          width="1080"
+          height="810"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" aria-labelledby="rooms-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Explore by Room</span>
+        <h2 id="rooms-heading">Start with the zone you use every day</h2>
+      </div>
+      <div class="grid-4">
+        {site.categories.map((cat) => {
+          const catUrl = withBase(`/category/${cat.slug}/`);
+          const count = allGuides.filter((g) => g.data.category === cat.slug).length;
+          return (
+            <article class="card">
+              <a class="card-media" href={catUrl} data-track="internal" aria-label={`${cat.name} guides`}>
+                <img
+                  src={withBase(cat.image)}
+                  alt={cat.imageAlt}
+                  width="1080"
+                  height="810"
+                  loading="lazy"
+                />
+              </a>
+              <div class="card-body">
+                <h3 class="card-title">
+                  <a href={catUrl} data-track="internal">{cat.name}</a>
+                </h3>
+                <p class="card-text">{cat.shortDescription}</p>
+                <div class="card-meta">
+                  <span>{count} {count === 1 ? 'guide' : 'guides'}</span>
+                  <a href={catUrl} data-track="internal">Explore →</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="featured-guides" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Featured Guides</span>
+        <h2 id="featured-heading">Three practical starting points</h2>
+      </div>
+      <div class="grid-3">
+        {featuredGuides.map((guide) => (
+          <GuideCard
+            slug={guide.id}
+            title={guide.data.title}
+            description={guide.data.description}
+            category={guide.data.category}
+            readTime={guide.data.readTime}
+            image={guide.data.image}
+            imageAlt={guide.data.imageAlt}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="measure-checklist" aria-labelledby="checklist-heading">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Before You Buy</span>
+        <h2 id="checklist-heading">5-step measurement checklist</h2>
+        <p>Check off each step while standing at your cabinet, pantry, or drawer. Saved automatically in your browser.</p>
+      </div>
+      <div class="checklist-card" data-checklist-root>
+        <div class="checklist-progress">
+          <span id="checklist-status">0 of {site.measureChecklist.length} steps checked</span>
+          <button type="button" class="btn btn-secondary" id="checklist-reset">Reset</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="checklist-bar"></div>
+        </div>
+        <ul class="check-list">
+          {site.measureChecklist.map((item) => (
+            <li class="check-item">
+              <label>
+                <input type="checkbox" data-step={item.step} />
+                <span class="check-copy">
+                  <strong>Step {item.step}: {item.title}</strong>
+                  <span>{item.detail}</span>
+                </span>
+              </label>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'chewehome_measure_steps_v1';
+      var root = document.querySelector('[data-checklist-root]');
+      if (!root) return;
+      var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
+      var status = document.getElementById('checklist-status');
+      var bar = document.getElementById('checklist-bar');
+      var resetBtn = document.getElementById('checklist-reset');
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function render() {
+        var done = boxes.filter(function (b) { return b.checked; }).length;
+        var total = boxes.length;
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        if (status) status.textContent = done + ' of ' + total + ' steps checked';
+        if (bar) bar.style.width = pct + '%';
+      }
+
+      var saved = loadState();
+      boxes.forEach(function (box) {
+        var step = box.getAttribute('data-step');
+        if (step && saved[step]) box.checked = true;
+        box.addEventListener('change', function () {
+          var next = loadState();
+          if (step) next[step] = box.checked;
+          saveState(next);
+          render();
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          boxes.forEach(function (b) { b.checked = false; });
+          saveState({});
+          render();
+        });
+      }
+
+      render();
+    })();
+  </script>
+</BaseLayout>

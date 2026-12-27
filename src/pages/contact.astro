@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Contact"
+  description="How to reach the Chewehome editorial team during the preview phase."
+  canonicalPath="/contact/"
+>
+  <section class="section">
+    <div class="container prose">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Contact</span>
+      </nav>
+      <span class="eyebrow">Get in Touch</span>
+      <h1>Contact Chewehome</h1>
+      <p>
+        Spotted a missing dimension check or a broken placeholder link? Send a note to our editorial inbox once the live domain email is connected:
+      </p>
+      <div class="callout">
+        <p style="margin-bottom: 0.35rem;"><strong>Placeholder email:</strong> <code>{site.contactEmail}</code> <span class="check-tag">[CẦN KIỂM TRA]</span></p>
+        <p style="margin-bottom: 0;">Replace with the official contact address before removing preview mode.</p>
+      </div>
+      <p>
+        Note: We do not accept paid placements or sponsored rankings that override our measurement-first checklist format.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

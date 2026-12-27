@@ -1,0 +1,96 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import site from '../../data/site.json';
+import { withBase, toCanonical } from '../../utils/url';
+
+export async function getStaticPaths() {
+  return site.categories.map((cat) => ({
+    params: { slug: cat.slug },
+    props: { category: cat },
+  }));
+}
+
+const { category } = Astro.props;
+const allGuides = await getCollection('guides');
+const guides = allGuides.filter((g) => g.data.category === category.slug);
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: toCanonical('/', site.siteOrigin),
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: category.name,
+      item: toCanonical(`/category/${category.slug}/`, site.siteOrigin),
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`${category.name} Organization Guides`}
+  description={category.shortDescription}
+  canonicalPath={`/category/${category.slug}/`}
+  ogImage={category.image}
+  jsonLd={breadcrumbSchema}
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{category.name}</span>
+      </nav>
+
+      <div class="hero-grid" style="margin-bottom: 2rem;">
+        <div>
+          <span class="eyebrow">Category · {category.name}</span>
+          <h1>{category.name} Organization Guides</h1>
+          <p class="hero-lead">{category.shortDescription}</p>
+        </div>
+        <div class="hero-media">
+          <img
+            src={withBase(category.image)}
+            alt={category.imageAlt}
+            width="1080"
+            height="810"
+          />
+        </div>
+      </div>
+
+      {guides.length > 0 ? (
+        <div class="grid-3">
+          {guides.map((guide) => (
+            <GuideCard
+              slug={guide.id}
+              title={guide.data.title}
+              description={guide.data.description}
+              category={guide.data.category}
+              readTime={guide.data.readTime}
+              image={guide.data.image}
+              imageAlt={guide.data.imageAlt}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="callout">
+          <h3>First {category.name.toLowerCase()} guides coming soon</h3>
+          <p style="margin-bottom: 0.75rem;">
+            This preview build ships with 3 starter guides in <strong>Kitchen</strong> and <strong>Pantry</strong>.
+            New {category.name.toLowerCase()} articles can be added directly as Markdown files inside <code>src/content/guides/</code> without changing any templates.
+          </p>
+          <a class="btn btn-secondary" href={withBase('/')} data-track="internal">Back to featured guides</a>
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

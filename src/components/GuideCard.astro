@@ -1,0 +1,33 @@
+---
+import { withBase } from '../utils/url';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  category: string;
+  readTime: string;
+  image: string;
+  imageAlt: string;
+}
+
+const { slug, title, description, category, readTime, image, imageAlt } = Astro.props;
+const guideUrl = withBase(`/guides/${slug}/`);
+---
+
+<article class="card">
+  <a class="card-media" href={guideUrl} data-track="internal" aria-label={title}>
+    <img src={withBase(image)} alt={imageAlt} width="1080" height="810" loading="lazy" />
+  </a>
+  <div class="card-body">
+    <span class="badge">{category}</span>
+    <h3 class="card-title">
+      <a href={guideUrl} data-track="internal">{title}</a>
+    </h3>
+    <p class="card-text">{description}</p>
+    <div class="card-meta">
+      <span>{readTime}</span>
+      <a href={guideUrl} data-track="internal">Read guide →</a>
+    </div>
+  </div>
+</article>

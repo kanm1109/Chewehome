@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy overview for the Chewehome static preview website."
+  canonicalPath="/privacy-policy/"
+>
+  <section class="section">
+    <div class="container prose">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Privacy Policy</span>
+      </nav>
+      <span class="eyebrow">Privacy</span>
+      <h1>Privacy Policy (Preview Build)</h1>
+      <p>Last updated: December 27, 2026</p>
+      <p>
+        Chewehome is currently a static preview website hosted on GitHub Pages with search engine indexing disabled (<code>noindex, nofollow</code>).
+      </p>
+      <h2>What this preview site stores</h2>
+      <ul>
+        <li><strong>Local checklist progress:</strong> On the homepage, the 5-step measurement checklist stores your checked boxes in your own browser&apos;s <code>localStorage</code>. Nothing is sent to a server.</li>
+        <li><strong>No ad trackers or account logins:</strong> This preview build does not run third-party advertising pixels, user accounts, or comment forms.</li>
+        <li><strong>Event hooks:</strong> Lightweight client-side hooks push click events (<code>chewehome_amazon_outbound_click</code>, <code>chewehome_internal_click</code>, <code>chewehome_pinterest_save_click</code>) to <code>window.dataLayer</code> only in memory—no external analytics endpoint is connected in preview mode.</li>
+      </ul>
+      <h2>External links</h2>
+      <p>
+        Placeholder product buttons open Amazon search pages (<code>amazon.com/s?k=...</code>) and Save to Pinterest opens Pinterest in a new tab. Those platforms apply their own privacy policies.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

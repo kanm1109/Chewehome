@@ -1,0 +1,86 @@
+{
+  "name": "Chewehome",
+  "tagline": "Measured home organization guides for calmer kitchens, pantries, closets, and entryways.",
+  "description": "Practical, measurement-first home organization guides built to help you choose bins, dividers, and racks that actually fit your shelves and cabinets.",
+  "previewMode": true,
+  "previewBanner": "Preview mode (noindex) — Official domain not yet connected. Placeholder Amazon search links only; no affiliate tracking active.",
+  "canonicalOrigin": "https://kanm1109.github.io/Chewehome",
+  "siteOrigin": "https://kanm1109.github.io",
+  "contactEmail": "hello@chewehome.example",
+  "pinterestProfileUrl": "https://www.pinterest.com/",
+  "affiliateStatus": {
+    "enrolled": false,
+    "program": "Amazon Associates",
+    "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission from links on this preview site."
+  },
+  "nav": [
+    { "label": "Kitchen", "href": "/category/kitchen/" },
+    { "label": "Pantry", "href": "/category/pantry/" },
+    { "label": "Closet", "href": "/category/closet/" },
+    { "label": "Entryway", "href": "/category/entryway/" },
+    { "label": "About", "href": "/about/" }
+  ],
+  "footerLinks": [
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" },
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Affiliate Disclosure", "href": "/affiliate-disclosure/" }
+  ],
+  "categories": [
+    {
+      "slug": "kitchen",
+      "name": "Kitchen",
+      "shortDescription": "Under-sink racks, drawer dividers, and cabinet storage sized around real plumbing and narrow drawers.",
+      "image": "/images/undersink.jpg",
+      "imageAlt": "Organized wooden under-sink kitchen cabinet with matte white two-tier sliding baskets and clear bins next to plumbing pipes"
+    },
+    {
+      "slug": "pantry",
+      "name": "Pantry",
+      "shortDescription": "Airtight dry-goods canisters, woven shelf baskets, and lazy susans that stop food from getting lost in deep corners.",
+      "image": "/images/pantry.jpg",
+      "imageAlt": "Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
+    },
+    {
+      "slug": "closet",
+      "name": "Closet",
+      "shortDescription": "Shelf bins, slim hangers, and vertical zoning guides for reach-in and small bedroom closets.",
+      "image": "/images/closet.jpg",
+      "imageAlt": "Calm bedroom reach-in closet with matching wooden hangers, folded neutral sweaters, and woven storage bins on upper shelves"
+    },
+    {
+      "slug": "entryway",
+      "name": "Entryway",
+      "shortDescription": "Drop-zone benches, shoe baskets, and wall-hook layouts that keep daily clutter off the floor.",
+      "image": "/images/entryway.jpg",
+      "imageAlt": "Small welcoming entryway with a slim walnut bench, woven shoe baskets underneath, brass wall hooks, and a ceramic catchall tray"
+    }
+  ],
+  "measureChecklist": [
+    {
+      "step": "1",
+      "title": "Measure interior width, not outer door width",
+      "detail": "Measure between the inside edges of face frames and cabinet hinges. Hinges often steal 1 to 1.5 inches on each side."
+    },
+    {
+      "step": "2",
+      "title": "Check usable depth with doors closed",
+      "detail": "Measure from the back wall to the inner face of the door latch or bumper so bins do not stop doors from shutting."
+    },
+    {
+      "step": "3",
+      "title": "Subtract shelf thickness and top clearance",
+      "detail": "Record the clear height between shelf surfaces, plus leave 1 to 2 inches of finger room above lidded containers."
+    },
+    {
+      "step": "4",
+      "title": "Map plumbing, outlets, and curved corners",
+      "detail": "Under sinks and inside older drawers, note drain pipes, P-traps, shutoff valves, and angled corner braces before ordering."
+    },
+    {
+      "step": "5",
+      "title": "Group items by height and weekly frequency",
+      "detail": "Keep daily staples at eye-to-waist height and assign deep lower shelves to pulled baskets instead of loose stacks."
+    }
+  ]
+}
