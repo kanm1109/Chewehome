@@ -426,9 +426,11 @@ main { padding-bottom: 2rem; }
 /* Article 2-Column Layout (fixes RentVibe's missing TOC & cluttered prose!) */
 .article-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2.25rem;
   align-items: start;
 }
+.article-main { min-width: 0; }
 @media (min-width: 980px) {
   .article-layout { grid-template-columns: minmax(0, 1fr) 290px; gap: 2.75rem; }
 }
