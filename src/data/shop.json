@@ -3,162 +3,339 @@
     "slug": "renter-entryway",
     "title": "Calm Renter Entryway",
     "room": "Renter-Friendly",
-    "budget": "Budget-Friendly",
     "image": "/images/entryway.jpg",
-    "imageAlt": "Small entryway with walnut bench, woven shoe baskets, and brass wall hooks holding a linen jacket and tote bag",
+    "imageAlt": "Small entryway with walnut bench, woven shoe baskets, and wall hooks holding a tote bag and linen jacket",
     "summary": "No-drill wall hooks, breathable shoe baskets, and a narrow catchall zone that keeps daily clutter off the floor.",
+    "guideSlug": "no-drill-solutions",
     "items": [
       {
+        "id": "pull-tab-hooks",
         "name": "Removable Adhesive Wall Hooks (Pull-Tab)",
+        "priceNote": "Check current price",
         "note": "Best for light totes, scarves, and keys on smooth surfaces.",
+        "image": "/images/entryway.jpg",
+        "fullDescription": "Stretch-release wall hooks keep daily essentials off entryway chairs without putting holes in drywall. Always verify your wall finish before mounting—matte paint and wallpaper carry a higher peeling risk on removal.",
+        "highlights": [
+          "Installs in minutes with zero drilling or wall anchors",
+          "Clean low-profile look suited to narrow rental hallways",
+          "Replacement strips let you reuse hooks across moves",
+          "Check surface ratings and lower weight limits in humidity"
+        ],
+        "tradeOff": "Not suitable for heavy winter coats, mirrors, or textured plaster walls.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=removable+adhesive+wall+hooks+pull+tab+renter+friendly"
       },
       {
+        "id": "seagrass-shoe-baskets",
         "name": "Woven Seagrass Floor Baskets (Set of 2)",
-        "note": "Hides everyday shoes neatly under narrow benches.",
+        "priceNote": "Check current price",
+        "note": "Hides everyday shoes neatly under narrow entryway benches.",
+        "image": "/images/pantry.jpg",
+        "fullDescription": "Open woven baskets turn loose shoes under a bench into a single clean grab-and-slide zone. Breathable natural fibers keep sneakers aired out better than sealed plastic tubs.",
+        "highlights": [
+          "Softens visual clutter right by the front door",
+          "Built-in handles make sweeping underneath effortless",
+          "Pairs naturally with warm wood and cream rental trim",
+          "Measure bench clearance height before ordering"
+        ],
+        "tradeOff": "Avoid placing wet, muddy boots directly inside unlined woven baskets.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=woven+seagrass+shoe+storage+basket+entryway"
       },
       {
+        "id": "ceramic-catchall",
         "name": "Ceramic Catchall Key Tray",
-        "note": "Gives keys and mail one bounded landing spot.",
+        "priceNote": "Check current price",
+        "note": "Gives keys, wallet, and daily mail one bounded landing spot.",
+        "image": "/images/drawer.jpg",
+        "fullDescription": "One dedicated dish prevents small pocket items from spreading across kitchen counters. Pick a low-rimmed matte ceramic tray wide enough for car keys and sunglasses.",
+        "highlights": [
+          "Zero mounting—sets flat on any slim console or bench",
+          "Heavy base stays put when grabbing keys in a hurry",
+          "Wipes clean easily with a damp cloth"
+        ],
+        "tradeOff": "Only controls light clutter if emptied of junk mail weekly.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=ceramic+entryway+catchall+tray+keys"
       }
-    ],
-    "guideSlug": "no-drill-solutions"
+    ]
   },
   {
     "slug": "organized-pantry",
     "title": "Deep Corner Pantry Reset",
     "room": "Pantry",
-    "budget": "Mid-Range",
     "image": "/images/pantry.jpg",
     "imageAlt": "Organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and wooden lazy susan",
     "summary": "Clear airtight canisters at eye level, pulled seagrass baskets on lower shelves, and a wooden turntable for deep corners.",
+    "guideSlug": "pantry-organizers",
     "items": [
       {
+        "id": "airtight-canisters",
         "name": "Clear Airtight Canisters (Mixed Heights)",
+        "priceNote": "Check current price",
         "note": "Turns pasta, oats, and rice into an instant inventory view.",
+        "image": "/images/pantry.jpg",
+        "fullDescription": "Mixing tall and medium clear containers avoids wasting vertical air while keeping dry staples visible so duplicate boxes stop piling up in the back of deep shelves.",
+        "highlights": [
+          "Instant visual check before grocery runs",
+          "Uniform footprints line up neatly along shelf edges",
+          "Easy to wipe clean for baking ingredients",
+          "Leave 1.5 inches of top clearance for lid removal"
+        ],
+        "tradeOff": "Requires decanting time; verify seal strength and dishwasher safety per brand.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=clear+airtight+pantry+food+storage+canisters+bpa+free"
       },
       {
+        "id": "woven-pantry-baskets",
         "name": "Woven Pantry Baskets with Handles",
+        "priceNote": "Check current price",
         "note": "Pulls deep lower-shelf snacks forward like a lightweight drawer.",
+        "image": "/images/closet.jpg",
+        "fullDescription": "Deep lower shelves swallow loose snack bags. A handled woven basket turns each shelf bay into a calm pull-out bin you can access without kneeling.",
+        "highlights": [
+          "Hides mismatched grocery packaging instantly",
+          "Handles make heavy backup categories easy to slide out",
+          "Adds warm natural texture to open pantries"
+        ],
+        "tradeOff": "Opaque walls hide items without clip-on labels; keep away from oil spills.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=woven+seagrass+pantry+storage+baskets+with+handles"
       },
       {
+        "id": "lazy-susan",
         "name": "Wooden Lazy Susan Turntable",
+        "priceNote": "Check current price",
         "note": "Brings back-row oils and sauces forward with one spin.",
+        "image": "/images/pantry.jpg",
+        "fullDescription": "A raised-rim turntable solves the hardest corner of any pantry so tall bottles stop tipping over when you reach behind them.",
+        "highlights": [
+          "One-hand access to oils, vinegars, and jars",
+          "Raised lip prevents bottles from sliding during spins",
+          "Matches wood and warm cream pantry shelving"
+        ],
+        "tradeOff": "Circular shape leaves small unused gaps in square corners; measure shortest shelf edge first.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=wooden+lazy+susan+turntable+pantry+organizer"
       },
       {
+        "id": "expandable-can-riser",
         "name": "3-Tier Expandable Can Riser",
+        "priceNote": "Check current price",
         "note": "Lifts back rows of canned goods into clear sight.",
+        "image": "/images/undersink.jpg",
+        "fullDescription": "Stepped shelf risers keep every row of canned tomatoes, beans, and soup readable at a glance so you stop buying duplicates.",
+        "highlights": [
+          "Expandable width fits mismatched rental shelves",
+          "No tools or permanent mounting required",
+          "Frees front shelf space for daily staples"
+        ],
+        "tradeOff": "Verify vertical clearance above the top step plus your tallest can height.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=3+tier+expandable+pantry+can+shelf+riser"
       }
-    ],
-    "guideSlug": "pantry-organizers"
+    ]
   },
   {
     "slug": "under-sink-cabinet",
     "title": "Clean Under-Sink Cabinet",
     "room": "Kitchen",
-    "budget": "Budget-Friendly",
     "image": "/images/undersink.jpg",
     "imageAlt": "Wooden under-sink kitchen cabinet organized with matte white two-tier sliding baskets and clear bins next to plumbing pipes",
     "summary": "A narrow two-tier pull-out rack beside the P-trap paired with washable clear bins to catch small drips.",
+    "guideSlug": "under-sink-organization",
     "items": [
       {
+        "id": "two-tier-sliding",
         "name": "Two-Tier Sliding Under-Sink Organizer",
+        "priceNote": "Check current price",
         "note": "Uses vertical air on the open side of drain pipes.",
+        "image": "/images/undersink.jpg",
+        "fullDescription": "Measure the clear width to the left or right of your drain pipe first. A slim two-tier sliding rack turns dead vertical height into two pull-out drawers for dish soap, sponges, and sprays.",
+        "highlights": [
+          "Pull-out lower basket reaches deep cabinet walls",
+          "Keeps daily dish supplies separated from backups",
+          "Slatted base lets damp items air out"
+        ],
+        "tradeOff": "Tall refill jugs rarely fit beneath the upper tier; check door hinge clearance.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=two+tier+sliding+under+sink+organizer+kitchen+cabinet"
       },
       {
+        "id": "clear-floor-bins",
         "name": "Clear Handled Washable Storage Bins",
+        "priceNote": "Check current price",
         "note": "Contains small soap leaks and pulls out for easy rinsing.",
+        "image": "/images/undersink.jpg",
+        "fullDescription": "Every under-sink cabinet sees an occasional drip. Solid-bottom clear bins keep moisture off wood floors and pull out like portable cleaning caddies.",
+        "highlights": [
+          "Easy to rinse directly in the sink if soap spills",
+          "Clear walls show remaining dishwasher pods instantly",
+          "Integrated handles slide cleanly past hinges"
+        ],
+        "tradeOff": "Uses floor space only—pair with a vertical rack for full height.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=clear+handled+under+sink+storage+bins+kitchen"
       },
       {
+        "id": "expandable-u-shelf",
         "name": "Expandable U-Shaped Pipe Shelf",
+        "priceNote": "Check current price",
         "note": "Useful when centered garbage disposals split the cabinet.",
+        "image": "/images/drawer.jpg",
+        "fullDescription": "If plumbing sits straight down the middle with less than 8 inches of clear width on either side, an expandable shelf with removable panels bridges around the pipe.",
+        "highlights": [
+          "Adjustable width fits awkward older cabinets",
+          "Creates a second deck around curved P-traps",
+          "Zero drilling required for rental kitchens"
+        ],
+        "tradeOff": "Removable slats leave small gaps around pipes; verify load limits.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=expandable+under+sink+shelf+organizer+around+pipes"
       }
-    ],
-    "guideSlug": "under-sink-organization"
+    ]
   },
   {
     "slug": "calm-cutlery-drawer",
     "title": "Slip-Free Kitchen Drawer",
     "room": "Kitchen",
-    "budget": "Budget-Friendly",
     "image": "/images/drawer.jpg",
     "imageAlt": "Open wood kitchen drawer neatly divided with expandable bamboo tray holding stainless cutlery, wooden spoons, and linen towels",
     "summary": "Expandable bamboo cutlery trays and tension dividers that adjust snugly to interior drawer widths.",
+    "guideSlug": "drawer-organizers",
     "items": [
       {
+        "id": "expandable-bamboo-tray",
         "name": "Expandable Bamboo Cutlery Tray",
+        "priceNote": "Check current price",
         "note": "Side wings expand for a built-in look without carpentry.",
+        "image": "/images/drawer.jpg",
+        "fullDescription": "Adjustable bamboo wings expand outward to brace against your drawer walls, keeping everyday forks, knives, and long wooden spoons cleanly separated.",
+        "highlights": [
+          "Warm natural bamboo finish matches wood drawers",
+          "Long outer slots fit serving spoons and spatulas",
+          "Measures cleanly inside standard kitchen drawers"
+        ],
+        "tradeOff": "Wipe dry only—never soak bamboo. Measure interior height to avoid catching trim.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=expandable+bamboo+kitchen+drawer+organizer+tray"
       },
       {
+        "id": "spring-bamboo-dividers",
         "name": "Spring-Loaded Bamboo Dividers",
+        "priceNote": "Check current price",
         "note": "Creates clean lanes for folded tea towels and foil boxes.",
+        "image": "/images/drawer.jpg",
+        "fullDescription": "For deep drawers where trays waste space, thin spring-loaded dividers carve crisp rows while preserving the entire drawer floor.",
+        "highlights": [
+          "Tool-free installation with foam-padded ends",
+          "Easy to reposition as drawer contents change",
+          "Ideal for rolled linens, parchment, and tools"
+        ],
+        "tradeOff": "Not suited for tiny loose items like clips or tea bags.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=spring+loaded+bamboo+drawer+dividers+kitchen"
       },
       {
+        "id": "modular-clear-bins",
         "name": "Modular Interlocking Clear Bins",
+        "priceNote": "Check current price",
         "note": "Locks miscellaneous clips, ties, and tools in place.",
+        "image": "/images/undersink.jpg",
+        "fullDescription": "Build a tight puzzle grid inside junk drawers or narrow bathroom drawers so small objects stay put when you close the drawer.",
+        "highlights": [
+          "Interlocking tabs reduce shifting",
+          "Single bins lift out easily to dump crumbs",
+          "Clear acrylic makes tiny accessories easy to spot"
+        ],
+        "tradeOff": "Pair with a thin non-slip liner if empty margins remain.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=clear+modular+interlocking+drawer+organizer+bins"
       }
-    ],
-    "guideSlug": "drawer-organizers"
+    ]
   },
   {
     "slug": "small-closet-reset",
     "title": "Compact Reach-In Closet",
     "room": "Renter-Friendly",
-    "budget": "Mid-Range",
     "image": "/images/closet.jpg",
     "imageAlt": "Calm bedroom reach-in closet with matching wooden hangers, neatly folded neutral sweaters, and woven upper-shelf bins",
-    "summary": "Zero-drill vertical storage using matching hangers and handled upper-shelf bins for awkward rental closets.",
+    "summary": "Zero-drill vertical storage using padded door hooks and handled upper-shelf bins for awkward rental closets.",
+    "guideSlug": "window-insulation",
     "items": [
       {
+        "id": "over-door-hooks",
         "name": "Padded Over-the-Door Hook Organizer",
+        "priceNote": "Check current price",
         "note": "Reclaims door-back vertical space with zero drilling.",
+        "image": "/images/closet.jpg",
+        "fullDescription": "Turns the unused back of a closet or bedroom door into hanging storage for bags, robes, and jackets—just add felt pads and verify your top door gap first.",
+        "highlights": [
+          "Zero glue, suction cups, or screw holes",
+          "Transfers cleanly to your next apartment",
+          "Holds more daily weight than adhesive hooks"
+        ],
+        "tradeOff": "Check top frame clearance—thick brackets can stop tight doors from latching.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=over+the+door+hook+organizer+padded+no+drill+renter"
       },
       {
+        "id": "closet-shelf-bins",
         "name": "Woven Upper-Shelf Storage Bins",
+        "priceNote": "Check current price",
         "note": "Groups off-season sweaters and scarves cleanly out of sight.",
+        "image": "/images/pantry.jpg",
+        "fullDescription": "High closet shelves turn messy quickly when sweaters are stacked loose. Matching handled bins keep lightweight seasonal layers easy to pull down.",
+        "highlights": [
+          "Label windows keep seasonal stacks organized",
+          "Lightweight enough for high overhead shelves",
+          "Creates a calm uniform look across open closets"
+        ],
+        "tradeOff": "Measure shelf depth carefully so bins do not block sliding closet doors.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=woven+closet+shelf+storage+bins+with+labels"
       }
-    ],
-    "guideSlug": "window-insulation"
+    ]
   },
   {
     "slug": "apartment-herb-corner",
     "title": "Apartment Herb & Light Corner",
     "room": "Gardening",
-    "budget": "Mid-Range",
     "image": "/images/gardening.svg",
     "imageAlt": "Warm editorial illustration of indoor apartment herb shelf with overhead grow light",
     "summary": "Compact vertical shelving paired with white full-spectrum under-shelf LED bars for dim apartment windows.",
+    "guideSlug": "grow-lights",
     "items": [
       {
+        "id": "under-shelf-grow-bars",
         "name": "Under-Shelf Full-Spectrum LED Bars",
+        "priceNote": "Check current price",
         "note": "Even light spread across herb trays on narrow bookshelves.",
+        "image": "/images/gardening.svg",
+        "fullDescription": "Slim white full-spectrum bars tuck beneath bookcase shelves without harsh purple glare—verify actual drawn wattage, timer limits, and UL/ETL certification before buying.",
+        "highlights": [
+          "Even coverage across rectangular herb and seed trays",
+          "Neutral white light looks natural in living rooms",
+          "Linkable cords reduce wall outlet clutter"
+        ],
+        "tradeOff": "Adhesive mounting strips can loosen on dusty or warm wood undersides.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=under+shelf+led+grow+light+bars+full+spectrum+linkable"
       },
       {
+        "id": "halo-grow-light",
         "name": "Adjustable Halo Plant Grow Light",
+        "priceNote": "Check current price",
         "note": "Blends into small counters for a single basil or herb pot.",
+        "image": "/images/gardening.svg",
+        "fullDescription": "For a single kitchen-counter herb pot or trailing houseplant, a compact stake-mounted halo LED adds gentle overhead light with minimal footprint.",
+        "highlights": [
+          "Built-in daily timer reduces manual switching",
+          "Compact enough for narrow apartment sills",
+          "Warm neutral tone blends into home decor"
+        ],
+        "tradeOff": "Narrow coverage—not enough for wide trays or fruiting crops.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=full+spectrum+led+halo+grow+light+timer+indoor+plants"
       },
       {
+        "id": "tiered-planter-stand",
         "name": "Freestanding Tiered Planter Stand",
+        "priceNote": "Check current price",
         "note": "Maximizes balcony height without drilling or rail clamps.",
+        "image": "/images/gardening.svg",
+        "fullDescription": "When HOA or lease rules prohibit hanging boxes outside railings, a stair-stepped freestanding stand keeps herbs raised into better light with drip saucers underneath.",
+        "highlights": [
+          "Lease-safe freestanding design—no railing clamps",
+          "Uses vertical height instead of eating floor width",
+          "Easy to pull inside during severe storms"
+        ],
+        "tradeOff": "Verify rust-resistant coating and lower-tier sun shade.",
         "amazonSearchUrl": "https://www.amazon.com/s?k=tiered+vertical+planter+stand+balcony+garden+outdoor"
       }
-    ],
-    "guideSlug": "grow-lights"
+    ]
   }
 ]

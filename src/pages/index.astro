@@ -31,13 +31,13 @@ const featuredLooks = shopCollections.slice(0, 3);
       </div>
 
       <div class="hero-strip" aria-label="Featured room setups">
-        <a class="hero-strip-item" href={withBase('/shop/#renter-entryway')} data-track="internal" aria-label="Shop Calm Renter Entryway">
+        <a class="hero-strip-item" href={withBase('/shop/renter-entryway/')} data-track="internal" aria-label="Shop Calm Renter Entryway">
           <img src={withBase('/images/entryway.jpg')} alt="Small entryway with walnut bench and wall hooks" width="1080" height="810" />
         </a>
-        <a class="hero-strip-item" href={withBase('/shop/#under-sink-cabinet')} data-track="internal" aria-label="Shop Clean Under-Sink Cabinet">
+        <a class="hero-strip-item" href={withBase('/shop/under-sink-cabinet/')} data-track="internal" aria-label="Shop Clean Under-Sink Cabinet">
           <img src={withBase('/images/undersink.jpg')} alt="Organized under-sink kitchen cabinet with pull-out baskets" width="1080" height="810" />
         </a>
-        <a class="hero-strip-item" href={withBase('/shop/#organized-pantry')} data-track="internal" aria-label="Shop Deep Corner Pantry">
+        <a class="hero-strip-item" href={withBase('/shop/organized-pantry/')} data-track="internal" aria-label="Shop Deep Corner Pantry">
           <img src={withBase('/images/pantry.jpg')} alt="Organized corner pantry with clear canisters and woven baskets" width="1080" height="810" />
         </a>
       </div>
@@ -65,36 +65,36 @@ const featuredLooks = shopCollections.slice(0, 3);
         })}
         <a class="topic-card" href={withBase('/shop/')} data-track="internal">
           <span class="topic-icon" aria-hidden="true">🛍️</span>
-          <strong>Shop the Room</strong>
-          <span>{shopCollections.length} curated setups →</span>
+          <strong>Shop the Look</strong>
+          <span>{shopCollections.length} curated rooms →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Shop the Room Preview Section (NEW!) -->
+  <!-- Shop the Look Preview Section -->
   <section class="section section-linen" id="shop-preview" aria-labelledby="shop-heading">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Shop the Room</span>
+          <span class="eyebrow">Shop the Look</span>
           <h2 id="shop-heading" style="margin-bottom: 0;">Curated setups by space</h2>
         </div>
         <a href={withBase('/shop/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-          View all {shopCollections.length} rooms →
+          View all {shopCollections.length} looks →
         </a>
       </div>
       <div class="grid-3">
         {featuredLooks.map((look) => {
           const count = look.items.length;
           return (
-            <a class="shop-card" href={withBase(`/shop/#${look.slug}`)} data-track="internal" style="text-decoration: none;">
-              <div class="shop-media">
+            <a class="look-card" href={withBase(`/shop/${look.slug}/`)} data-track="internal">
+              <div class="look-card-media">
                 <img src={withBase(look.image)} alt={look.imageAlt} width="1080" height="810" loading="lazy" />
-                <div class="shop-scrim">
-                  <span class="shop-badge">{look.room} · {count} {count === 1 ? 'pick' : 'picks'}</span>
-                  <h3>{look.title}</h3>
-                </div>
+              </div>
+              <div class="look-card-scrim">
+                <h3>{look.title}</h3>
+                <span class="look-count-pill">{count} {count === 1 ? 'product' : 'products'} →</span>
               </div>
             </a>
           );

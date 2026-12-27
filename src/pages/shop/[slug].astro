@@ -1,0 +1,214 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import shopCollections from '../../data/shop.json';
+import { withBase, toCanonical } from '../../utils/url';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  return shopCollections.map((look) => ({
+    params: { slug: look.slug },
+    props: { look },
+  }));
+}
+
+const { look } = Astro.props;
+const itemCount = look.items.length;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: toCanonical('/', site.siteOrigin) },
+    { '@type': 'ListItem', position: 2, name: 'Shop', item: toCanonical('/shop/', site.siteOrigin) },
+    { '@type': 'ListItem', position: 3, name: look.title, item: toCanonical(`/shop/${look.slug}/`, site.siteOrigin) },
+  ],
+};
+---
+
+<BaseLayout
+  title={look.title}
+  description={look.summary}
+  canonicalPath={`/shop/${look.slug}/`}
+  ogImage={look.image.endsWith('.svg') ? '/images/entryway.jpg' : look.image}
+  jsonLd={breadcrumbSchema}
+>
+  <section class="section shop-detail-section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/shop/')} data-track="internal">Shop</a>
+        <span aria-hidden="true">/</span>
+        <span style="color: var(--charcoal); font-weight: 500;">{look.title}</span>
+      </nav>
+
+      <header class="shop-detail-header">
+        <h1>{look.title}</h1>
+        <p class="shop-detail-summary">{look.summary}</p>
+        <p class="shop-detail-helper">Every product in this room is linked in the panel — tap any card for the full breakdown.</p>
+      </header>
+
+      <!-- Exact RentVibe 2-col split: sticky photo left + 380px Shop the look panel right -->
+      <div class="shop-split">
+        <div class="shop-sticky-photo">
+          <img src={withBase(look.image)} alt={look.imageAlt} width="1080" height="810" />
+        </div>
+
+        <aside class="shop-panel" id="shop-the-look" aria-labelledby="panel-title">
+          <div class="shop-panel-head">
+            <h2 id="panel-title">Shop the look</h2>
+            <span>{itemCount} {itemCount === 1 ? 'product' : 'products'} in this room</span>
+          </div>
+
+          <div class="shop-panel-list">
+            {look.items.map((item, idx) => (
+              <div
+                class="panel-product"
+                role="button"
+                tabindex="0"
+                data-open-modal={`modal-${look.slug}-${idx}`}
+                aria-label={`View details for ${item.name}`}
+              >
+                <div class="panel-thumb">
+                  <img src={withBase(item.image)} alt={item.name} width="96" height="96" loading="lazy" />
+                </div>
+                <div class="panel-info">
+                  <div class="panel-title">{item.name}</div>
+                  <div class="panel-price">{item.priceNote}</div>
+                  <p class="panel-desc">{item.note}</p>
+                  <a
+                    class="panel-shop-btn"
+                    href={item.amazonSearchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    data-track="amazon"
+                    data-label={`Panel Shop: ${item.name}`}
+                    onclick="event.stopPropagation();"
+                  >
+                    Shop
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="shop-panel-foot">
+            Preview mode: placeholder Amazon search links only. Not yet enrolled in Amazon Associates.
+          </div>
+        </aside>
+      </div>
+
+      <!-- Lower section: About the products in this look -->
+      <section class="shop-about-section" aria-labelledby="about-products-heading">
+        <h2 id="about-products-heading">About the products in this look</h2>
+        <div class="shop-about-list">
+          {look.items.map((item, idx) => (
+            <article class="shop-about-item" id={item.id}>
+              <h3>{idx + 1}. {item.name}</h3>
+              <p>{item.fullDescription}</p>
+              <ul class="shop-check-list">
+                {item.highlights.map((h) => (
+                  <li><span aria-hidden="true">✓</span> <span>{h}</span></li>
+                ))}
+              </ul>
+              <p class="shop-tradeoff"><strong>Honest trade-off:</strong> {item.tradeOff}</p>
+              <a
+                class="shop-text-link"
+                href={item.amazonSearchUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                data-track="amazon"
+                data-label={`About Shop: ${item.name}`}
+              >
+                Search on Amazon →
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="callout" style="margin-top: 2rem;">
+          <p style="margin-bottom: 0.5rem;"><strong>Want the full measurement checklist &amp; FAQ?</strong></p>
+          <a class="btn btn-primary" href={withBase(`/guides/${look.guideSlug}/`)} data-track="internal">
+            Read the full fit guide →
+          </a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- Mobile floating anchor CTA -->
+  <a href="#shop-the-look" class="mobile-shop-fab" aria-label="Jump to Shop the look panel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+    <span>Shop the look</span>
+  </a>
+
+  <!-- Product Detail Modals (native <dialog>) -->
+  {look.items.map((item, idx) => (
+    <dialog class="product-modal" id={`modal-${look.slug}-${idx}`} aria-labelledby={`modal-title-${idx}`}>
+      <div class="modal-inner">
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+        <div class="modal-image">
+          <img src={withBase(item.image)} alt={item.name} width="480" height="360" />
+        </div>
+        <div class="modal-body">
+          <div class="modal-head">
+            <h3 id={`modal-title-${idx}`}>{item.name}</h3>
+            <span class="modal-price-pill">{item.priceNote}</span>
+          </div>
+          <p>{item.fullDescription}</p>
+          <ul class="shop-check-list">
+            {item.highlights.map((h) => (
+              <li><span aria-hidden="true">✓</span> <span>{h}</span></li>
+            ))}
+          </ul>
+          <p class="shop-tradeoff"><strong>Trade-off:</strong> {item.tradeOff}</p>
+          <a
+            class="btn btn-primary"
+            style="width: 100%; margin-top: 0.5rem;"
+            href={item.amazonSearchUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            data-track="amazon"
+            data-label={`Modal Shop: ${item.name}`}
+          >
+            Search on Amazon →
+          </a>
+        </div>
+      </div>
+    </dialog>
+  ))}
+
+  <script is:inline>
+    (function () {
+      var triggers = document.querySelectorAll('[data-open-modal]');
+      triggers.forEach(function (card) {
+        function open() {
+          var id = card.getAttribute('data-open-modal');
+          var dlg = id ? document.getElementById(id) : null;
+          if (dlg && typeof dlg.showModal === 'function') {
+            dlg.showModal();
+          }
+        }
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            open();
+          }
+        });
+      });
+
+      document.querySelectorAll('.product-modal').forEach(function (dlg) {
+        var closeBtn = dlg.querySelector('[data-close-modal]');
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function () { dlg.close(); });
+        }
+        dlg.addEventListener('click', function (e) {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

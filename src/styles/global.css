@@ -708,3 +708,294 @@ main { padding-bottom: 2rem; }
   font-size: 0.88rem;
   font-weight: 600;
 }
+
+/* === RentVibe-matching /shop/ Index & /shop/[slug]/ Detail Page === */
+.shop-index-section { padding: 3rem 0 4rem; }
+.shop-index-header { max-width: 580px; margin-bottom: 2.5rem; text-align: left; }
+.shop-index-header h1 { font-style: normal; font-size: clamp(2rem, 3.8vw, 2.45rem); margin-bottom: 0.7rem; }
+.shop-index-header p { font-size: 1.08rem; color: var(--taupe); margin: 0; line-height: 1.55; }
+
+.shop-index-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  .shop-index-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.look-card {
+  position: relative;
+  display: block;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--linen);
+  border: 1px solid var(--linen);
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+.look-card:hover {
+  border-color: var(--sand);
+  box-shadow: 0 12px 28px rgba(30, 27, 24, 0.12);
+}
+.look-card-media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--linen);
+}
+.look-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.look-card:hover .look-card-media img { transform: scale(1.05); }
+.look-card-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 1.25rem;
+  background: linear-gradient(0deg, rgba(30, 27, 24, 0.72) 0%, rgba(30, 27, 24, 0.18) 48%, rgba(30, 27, 24, 0) 100%);
+}
+.look-card-scrim h2,
+.look-card-scrim h3 {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 0;
+}
+.look-card-scrim p {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  margin: 0.3rem 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.look-count-pill {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 0.28rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+/* Detail Split Layout */
+.shop-detail-section { padding: 2.25rem 0 4rem; }
+.shop-detail-header { max-width: 720px; margin-bottom: 2rem; }
+.shop-detail-header h1 { font-style: normal; font-size: clamp(1.9rem, 3.8vw, 2.4rem); margin-bottom: 0.45rem; }
+.shop-detail-summary { font-size: 1.06rem; color: var(--taupe); margin: 0; }
+.shop-detail-helper { font-size: 0.88rem; color: var(--taupe); opacity: 0.82; margin: 0.45rem 0 0; }
+
+.shop-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+@media (min-width: 980px) {
+  .shop-split { grid-template-columns: minmax(0, 1fr) 380px; }
+}
+.shop-sticky-photo {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--linen);
+  border: 1px solid var(--sand);
+}
+@media (min-width: 980px) {
+  .shop-sticky-photo { position: sticky; top: 88px; }
+}
+.shop-sticky-photo img { width: 100%; height: auto; display: block; object-fit: cover; }
+
+.shop-panel {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  scroll-margin-top: 88px;
+}
+.shop-panel-head {
+  padding: 1.25rem 1.25rem 0.85rem;
+  border-bottom: 1px solid var(--linen);
+}
+.shop-panel-head h2 { font-size: 1.15rem; margin: 0; }
+.shop-panel-head span { display: block; font-size: 0.78rem; color: var(--taupe); margin-top: 0.15rem; }
+
+.shop-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.75rem;
+}
+.panel-product {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.65rem;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.panel-product:hover,
+.panel-product:focus-visible {
+  background: var(--linen);
+  border-color: var(--sand);
+  outline: none;
+}
+.panel-thumb {
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  background: #fff;
+  border: 1px solid var(--linen);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.panel-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.panel-info { display: flex; flex-direction: column; min-width: 0; gap: 0.2rem; }
+.panel-title { font-size: 0.89rem; font-weight: 600; color: var(--charcoal); line-height: 1.3; }
+.panel-price { font-size: 0.75rem; color: var(--taupe); }
+.panel-desc {
+  font-size: 0.77rem;
+  color: var(--charcoal-soft);
+  line-height: 1.4;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.panel-shop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: 0.28rem;
+  background: var(--charcoal);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.35rem 0.9rem;
+  min-height: 30px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.panel-shop-btn:hover { background: var(--accent); color: #fff; }
+
+.shop-panel-foot {
+  font-size: 0.72rem;
+  color: var(--taupe);
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--linen);
+}
+
+/* About the products below split layout */
+.shop-about-section {
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--linen);
+  max-width: 780px;
+}
+.shop-about-list { display: grid; gap: 2rem; margin-top: 1.25rem; }
+.shop-about-item h3 { font-size: 1.22rem; margin-bottom: 0.45rem; }
+.shop-check-list { list-style: none; margin: 0.75rem 0; padding: 0; display: grid; gap: 0.35rem; font-size: 0.9rem; color: var(--charcoal-soft); }
+.shop-check-list li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.shop-tradeoff { font-size: 0.88rem; color: var(--taupe); background: var(--linen); padding: 0.65rem 0.9rem; border-radius: 8px; margin: 0.75rem 0; }
+.shop-text-link { font-size: 0.9rem; font-weight: 600; color: var(--charcoal); text-decoration: underline; }
+.shop-text-link:hover { color: var(--accent); }
+
+/* Mobile Floating Anchor Pill */
+.mobile-shop-fab {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--charcoal);
+  color: #fff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(30, 27, 24, 0.28);
+}
+.mobile-shop-fab:hover { background: var(--accent); color: #fff; }
+@media (min-width: 980px) { .mobile-shop-fab { display: none; } }
+
+/* Native Product Detail <dialog> Modal */
+.product-modal {
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  max-width: 520px;
+  width: calc(100% - 2rem);
+  max-height: 90vh;
+  box-shadow: 0 24px 48px rgba(30, 27, 24, 0.28);
+}
+.product-modal::backdrop {
+  background: rgba(30, 27, 24, 0.68);
+  backdrop-filter: blur(2px);
+}
+.modal-inner {
+  position: relative;
+  background: var(--cream);
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+  max-height: 90vh;
+}
+.modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--sand);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--charcoal);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.modal-image {
+  background: var(--linen);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.modal-image img { width: 100%; height: 100%; object-fit: cover; }
+.modal-body { padding: 1.35rem; }
+.modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.modal-head h3 { font-size: 1.25rem; margin: 0; }
+.modal-price-pill {
+  background: var(--sand);
+  color: var(--charcoal);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import shopCollections from '../../data/shop.json';
+import { withBase } from '../../utils/url';
+---
+
+<BaseLayout
+  title="Shop the Look"
+  description="Browse curated room looks and click any space to explore product picks, fit checks, and trade-offs—zero affiliate tracking in preview mode."
+  canonicalPath="/shop/"
+>
+  <section class="section shop-index-section">
+    <div class="container">
+      <div class="shop-index-header">
+        <h1>Shop the Look</h1>
+        <p>Click any room to explore every curated product pick, fit note, and honest trade-off.</p>
+      </div>
+
+      <div class="shop-index-grid">
+        {shopCollections.map((look) => {
+          const count = look.items.length;
+          return (
+            <a class="look-card" href={withBase(`/shop/${look.slug}/`)} data-track="internal">
+              <div class="look-card-media">
+                <img src={withBase(look.image)} alt={look.imageAlt} width="1080" height="810" loading="lazy" />
+              </div>
+              <div class="look-card-scrim">
+                <h2>{look.title}</h2>
+                <p>{look.summary}</p>
+                <span class="look-count-pill">
+                  {count} {count === 1 ? 'product' : 'products'} →
+                </span>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
