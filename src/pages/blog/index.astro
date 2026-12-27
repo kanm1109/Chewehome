@@ -1,9 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import GuideCard from '../components/GuideCard.astro';
-import site from '../data/site.json';
-import { withBase } from '../utils/url';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideCard from '../../components/GuideCard.astro';
+import site from '../../data/site.json';
+import { withBase } from '../../utils/url';
 
 const allGuides = await getCollection('guides');
 const sorted = [...allGuides].sort((a, b) => (a.data.title > b.data.title ? 1 : -1));
