@@ -128,10 +128,11 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <div class="footer-col">
             <h3>Explore</h3>
             <ul>
-              <li><a href={withBase('/guides/')} data-track="internal">All Guides</a></li>
+              <li><a href={withBase('/blog/')} data-track="internal">All Blog Posts</a></li>
+              <li><a href={withBase('/shop/')} data-track="internal">Shop the Room</a></li>
               {site.categories.map((cat) => (
                 <li>
-                  <a href={withBase(`/guides/?category=${cat.slug}`)} data-track="internal">
+                  <a href={withBase(`/blog/?category=${cat.slug}`)} data-track="internal">
                     {cat.shortName}
                   </a>
                 </li>

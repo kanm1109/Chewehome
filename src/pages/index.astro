@@ -3,10 +3,12 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideCard from '../components/GuideCard.astro';
 import site from '../data/site.json';
+import shopCollections from '../data/shop.json';
 import { withBase } from '../utils/url';
 
 const allGuides = await getCollection('guides');
 const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
+const featuredLooks = shopCollections.slice(0, 3);
 ---
 
 <BaseLayout
@@ -15,73 +17,102 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
   canonicalPath="/"
   ogImage="/images/pantry.jpg"
 >
-  <!-- Centered Editorial Hero (RentVibe-inspired + balanced 3-photo strip) -->
+  <!-- Centered Editorial Hero -->
   <section class="hero-editorial">
     <div class="container">
       <div class="hero-inner">
         <span class="eyebrow">Calm, Practical Home Guides</span>
         <h1>Upgrade Your Space <em>Without the Guesswork</em></h1>
-        <p class="hero-lead">
-          {site.description}
-        </p>
+        <p class="hero-lead">{site.description}</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/guides/')} data-track="internal">Browse All Guides</a>
-          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">Our Standards</a>
+          <a class="btn btn-primary" href={withBase('/blog/')} data-track="internal">Explore the Blog</a>
+          <a class="btn btn-outline" href={withBase('/shop/')} data-track="internal">Shop the Room</a>
         </div>
       </div>
 
-      <div class="hero-strip" aria-label="Featured home spaces">
-        <a class="hero-strip-item" href={withBase('/category/renter-friendly/')} data-track="internal" aria-label="Renter-friendly entryway">
+      <div class="hero-strip" aria-label="Featured room setups">
+        <a class="hero-strip-item" href={withBase('/shop/#renter-entryway')} data-track="internal" aria-label="Shop Calm Renter Entryway">
           <img src={withBase('/images/entryway.jpg')} alt="Small entryway with walnut bench and wall hooks" width="1080" height="810" />
         </a>
-        <a class="hero-strip-item" href={withBase('/category/kitchen/')} data-track="internal" aria-label="Under-sink kitchen organization">
+        <a class="hero-strip-item" href={withBase('/shop/#under-sink-cabinet')} data-track="internal" aria-label="Shop Clean Under-Sink Cabinet">
           <img src={withBase('/images/undersink.jpg')} alt="Organized under-sink kitchen cabinet with pull-out baskets" width="1080" height="810" />
         </a>
-        <a class="hero-strip-item" href={withBase('/category/pantry/')} data-track="internal" aria-label="Organized pantry shelves">
+        <a class="hero-strip-item" href={withBase('/shop/#organized-pantry')} data-track="internal" aria-label="Shop Deep Corner Pantry">
           <img src={withBase('/images/pantry.jpg')} alt="Organized corner pantry with clear canisters and woven baskets" width="1080" height="810" />
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Symmetrical 6-Card Topic Grid (2x3 mobile, 3x2 desktop — zero orphans!) -->
+  <!-- Symmetrical 6-Card Topic Grid linking to /blog/?category=... -->
   <section class="section" aria-labelledby="topics-heading">
     <div class="container">
       <div class="section-head-center">
         <span class="eyebrow">Explore by Topic</span>
         <h2 id="topics-heading">What are you working on?</h2>
-        <p style="margin-bottom: 0; color: var(--taupe);">Jump straight into practical checklists and comparisons filtered by room or problem.</p>
+        <p style="margin-bottom: 0; color: var(--taupe);">Filter the blog directly by room or problem.</p>
       </div>
       <div class="topic-grid">
         {site.categories.map((cat) => {
           const count = allGuides.filter((g) => g.data.category === cat.slug).length;
           return (
-            <a class="topic-card" href={withBase(`/guides/?category=${cat.slug}`)} data-track="internal">
+            <a class="topic-card" href={withBase(`/blog/?category=${cat.slug}`)} data-track="internal">
               <span class="topic-icon" aria-hidden="true">{cat.icon}</span>
               <strong>{cat.shortName}</strong>
-              <span>{count} {count === 1 ? 'guide' : 'guides'} →</span>
+              <span>{count} {count === 1 ? 'post' : 'posts'} →</span>
             </a>
           );
         })}
-        <a class="topic-card" href={withBase('/guides/')} data-track="internal">
-          <span class="topic-icon" aria-hidden="true">✦</span>
-          <strong>All Guides</strong>
-          <span>Browse all {allGuides.length} guides →</span>
+        <a class="topic-card" href={withBase('/shop/')} data-track="internal">
+          <span class="topic-icon" aria-hidden="true">🛍️</span>
+          <strong>Shop the Room</strong>
+          <span>{shopCollections.length} curated setups →</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Featured Guides Grid -->
-  <section class="section section-linen" id="featured-guides" aria-labelledby="featured-heading">
+  <!-- Shop the Room Preview Section (NEW!) -->
+  <section class="section section-linen" id="shop-preview" aria-labelledby="shop-heading">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Fresh Guides</span>
-          <h2 id="featured-heading" style="margin-bottom: 0;">Start with our practical picks</h2>
+          <span class="eyebrow">Shop the Room</span>
+          <h2 id="shop-heading" style="margin-bottom: 0;">Curated setups by space</h2>
         </div>
-        <a href={withBase('/guides/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-          View all {allGuides.length} guides →
+        <a href={withBase('/shop/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
+          View all {shopCollections.length} rooms →
+        </a>
+      </div>
+      <div class="grid-3">
+        {featuredLooks.map((look) => {
+          const count = look.items.length;
+          return (
+            <a class="shop-card" href={withBase(`/shop/#${look.slug}`)} data-track="internal" style="text-decoration: none;">
+              <div class="shop-media">
+                <img src={withBase(look.image)} alt={look.imageAlt} width="1080" height="810" loading="lazy" />
+                <div class="shop-scrim">
+                  <span class="shop-badge">{look.room} · {count} {count === 1 ? 'pick' : 'picks'}</span>
+                  <h3>{look.title}</h3>
+                </div>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest From the Blog -->
+  <section class="section" id="latest-blog" aria-labelledby="blog-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Latest From the Blog</span>
+          <h2 id="blog-heading" style="margin-bottom: 0;">Practical guides &amp; checklists</h2>
+        </div>
+        <a href={withBase('/blog/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
+          View all {allGuides.length} posts →
         </a>
       </div>
       <div class="grid-3">
@@ -100,7 +131,7 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
     </div>
   </section>
 
-  <!-- Editorial Manifesto Band -->
+  <!-- Dark Manifesto Band -->
   <section class="manifesto">
     <div class="container">
       <span class="eyebrow" style="color: #cbbba8;">Editorial Philosophy</span>
@@ -114,49 +145,18 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
     </div>
   </section>
 
-  <!-- Interactive 5-Step Checklist -->
-  <section class="section" id="measure-checklist" aria-labelledby="checklist-heading">
-    <div class="container">
-      <div class="section-head-center">
-        <span class="eyebrow">Before You Buy</span>
-        <h2 id="checklist-heading">5-step fit &amp; spec checklist</h2>
-        <p style="margin-bottom: 0; color: var(--taupe);">Check off each step while standing at your cabinet, wall, or shelf. Progress saves automatically in your browser.</p>
-      </div>
-      <div class="checklist-card" style="max-width: 780px; margin: 0 auto;" data-checklist-root>
-        <div class="checklist-progress">
-          <span id="checklist-status">0 of {site.measureChecklist.length} steps checked</span>
-          <button type="button" class="btn btn-outline" id="checklist-reset" style="min-height: 38px; padding: 0.35rem 0.9rem; font-size: 0.84rem;">Reset</button>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" id="checklist-bar"></div>
-        </div>
-        <ul class="check-list">
-          {site.measureChecklist.map((item) => (
-            <li class="check-item">
-              <label>
-                <input type="checkbox" data-step={item.step} />
-                <span class="check-copy">
-                  <strong>Step {item.step}: {item.title}</strong>
-                  <span>{item.detail}</span>
-                </span>
-              </label>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Newsletter / Updates Preview Box (honest preview behavior) -->
-  <section class="section section-linen" aria-labelledby="newsletter-heading">
+  <!-- Prominent Email Signup Box -->
+  <section class="section section-linen" id="newsletter" aria-labelledby="newsletter-heading">
     <div class="container">
       <div class="newsletter-box">
         <span class="eyebrow">Stay Updated</span>
-        <h2 id="newsletter-heading">Practical guides, straight to your inbox</h2>
-        <p style="color: var(--taupe); margin-bottom: 0;">Occasional notes on renter-friendly upgrades, storage fit checks, and new buyer guides. No fluff, no spam.</p>
+        <h2 id="newsletter-heading">Practical finds, straight to your inbox</h2>
+        <p style="color: var(--taupe); margin-bottom: 0;">
+          Get weekly renter-friendly upgrades, curated room lists, and new fit checklists. No fluff, no spam.
+        </p>
         <form class="newsletter-form" id="newsletter-form">
           <input type="email" id="newsletter-email" placeholder="you@example.com" aria-label="Email address" required />
-          <button type="submit" class="btn btn-primary">Notify Me</button>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
         </form>
         <p class="newsletter-note" id="newsletter-feedback">Preview mode: no emails are collected or stored yet.</p>
       </div>
@@ -165,47 +165,6 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
 
   <script is:inline>
     (function () {
-      var KEY = 'chewehome_measure_steps_v1';
-      var root = document.querySelector('[data-checklist-root]');
-      if (root) {
-        var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
-        var status = document.getElementById('checklist-status');
-        var bar = document.getElementById('checklist-bar');
-        var resetBtn = document.getElementById('checklist-reset');
-
-        function loadState() {
-          try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : {}; } catch (_) { return {}; }
-        }
-        function saveState(state) {
-          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
-        }
-        function render() {
-          var done = boxes.filter(function (b) { return b.checked; }).length;
-          var total = boxes.length;
-          if (status) status.textContent = done + ' of ' + total + ' steps checked';
-          if (bar) bar.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + '%';
-        }
-        var saved = loadState();
-        boxes.forEach(function (box) {
-          var step = box.getAttribute('data-step');
-          if (step && saved[step]) box.checked = true;
-          box.addEventListener('change', function () {
-            var next = loadState();
-            if (step) next[step] = box.checked;
-            saveState(next);
-            render();
-          });
-        });
-        if (resetBtn) {
-          resetBtn.addEventListener('click', function () {
-            boxes.forEach(function (b) { b.checked = false; });
-            saveState({});
-            render();
-          });
-        }
-        render();
-      }
-
       var form = document.getElementById('newsletter-form');
       var feedback = document.getElementById('newsletter-feedback');
       var emailInput = document.getElementById('newsletter-email');

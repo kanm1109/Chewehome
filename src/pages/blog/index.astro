@@ -1,0 +1,155 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import GuideCard from '../components/GuideCard.astro';
+import site from '../data/site.json';
+import { withBase } from '../utils/url';
+
+const allGuides = await getCollection('guides');
+const sorted = [...allGuides].sort((a, b) => (a.data.title > b.data.title ? 1 : -1));
+---
+
+<BaseLayout
+  title="Blog"
+  description="Browse all Chewehome articles, fit guides, and renter-friendly checklists. Search by problem or filter by topic."
+  canonicalPath="/blog/"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href={withBase('/')} data-track="internal">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Blog</span>
+      </nav>
+
+      <div class="article-header">
+        <span class="eyebrow">The Blog</span>
+        <h1>Ideas &amp; Guides for <em>Real Homes</em></h1>
+        <p class="hero-lead" style="margin: 0; text-align: left;">
+          Search by room or problem. Every post separates strengths, trade-offs, and dimensions to verify before buying.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <input
+          type="search"
+          id="blog-search"
+          class="search-input"
+          placeholder="Search posts (e.g., drawers, grow lights, leak, no-drill)…"
+          aria-label="Search blog posts"
+        />
+        <div class="filter-pills" role="group" aria-label="Filter posts by category">
+          <button type="button" class="filter-pill active" data-filter="all">All ({sorted.length})</button>
+          {site.categories.map((cat) => {
+            const count = sorted.filter((g) => g.data.category === cat.slug).length;
+            return (
+              <button type="button" class="filter-pill" data-filter={cat.slug}>
+                {cat.shortName} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <p id="blog-count" style="font-size: 0.88rem; color: var(--taupe); margin-bottom: 1.15rem;">
+        Showing {sorted.length} posts
+      </p>
+
+      <div class="grid-3" id="blog-grid">
+        {sorted.map((guide) => (
+          <GuideCard
+            slug={guide.id}
+            title={guide.data.title}
+            description={guide.data.description}
+            category={guide.data.category}
+            readTime={guide.data.readTime}
+            image={guide.data.image}
+            imageAlt={guide.data.imageAlt}
+          />
+        ))}
+      </div>
+
+      <div id="blog-empty" class="callout" style="display: none; margin-top: 1.5rem;">
+        <p style="margin-bottom: 0;">No posts match that filter. Try clearing the search box or clicking <strong>All</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Newsletter Box on /blog/ -->
+  <section class="section section-linen" aria-labelledby="blog-newsletter-heading">
+    <div class="container">
+      <div class="newsletter-box">
+        <span class="eyebrow">Stay Updated</span>
+        <h2 id="blog-newsletter-heading">New guides, straight to your inbox</h2>
+        <p style="color: var(--taupe); margin-bottom: 0;">Practical renter-friendly finds, storage checklists, and buying guides—no fluff, no spam.</p>
+        <form class="newsletter-form" data-newsletter-form>
+          <input type="email" placeholder="you@example.com" aria-label="Email address" required />
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+        <p class="newsletter-note" data-newsletter-feedback>Preview mode: no emails are collected or stored yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var searchInput = document.getElementById('blog-search');
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#blog-grid .card'));
+      var countEl = document.getElementById('blog-count');
+      var emptyEl = document.getElementById('blog-empty');
+
+      var params = new URLSearchParams(window.location.search);
+      var activeFilter = params.get('category') || 'all';
+      if (!pills.some(function (p) { return p.getAttribute('data-filter') === activeFilter; })) {
+        activeFilter = 'all';
+      }
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visible = 0;
+
+        pills.forEach(function (pill) {
+          pill.classList.toggle('active', pill.getAttribute('data-filter') === activeFilter);
+        });
+
+        cards.forEach(function (card) {
+          var cat = card.getAttribute('data-category') || '';
+          var hay = card.getAttribute('data-search') || '';
+          var matchCat = activeFilter === 'all' || cat === activeFilter;
+          var matchText = !q || hay.indexOf(q) !== -1;
+          var show = matchCat && matchText;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (countEl) countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' post' : ' posts');
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      pills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeFilter = pill.getAttribute('data-filter') || 'all';
+          var nextUrl = new URL(window.location.href);
+          if (activeFilter === 'all') nextUrl.searchParams.delete('category');
+          else nextUrl.searchParams.set('category', activeFilter);
+          window.history.replaceState({}, '', nextUrl.toString());
+          applyFilters();
+        });
+      });
+
+      if (searchInput) searchInput.addEventListener('input', applyFilters);
+      applyFilters();
+
+      var form = document.querySelector('[data-newsletter-form]');
+      var fb = document.querySelector('[data-newsletter-feedback]');
+      if (form && fb) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          fb.textContent = 'Preview mode: sign-up is disabled and no email address was stored.';
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

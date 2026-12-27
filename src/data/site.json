@@ -13,11 +13,10 @@
     "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission from links on this preview site."
   },
   "nav": [
-    { "label": "All Guides", "href": "/guides/" },
-    { "label": "Renter-Friendly", "href": "/category/renter-friendly/" },
-    { "label": "Kitchen", "href": "/category/kitchen/" },
-    { "label": "Gardening", "href": "/category/gardening/" },
-    { "label": "About", "href": "/about/" }
+    { "label": "Blog", "href": "/blog/" },
+    { "label": "Shop", "href": "/shop/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Contact", "href": "/contact/" }
   ],
   "footerLinks": [
     { "label": "About", "href": "/about/" },

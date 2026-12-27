@@ -609,3 +609,102 @@ main { padding-bottom: 2rem; }
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
   font-size: 0.82rem; color: var(--charcoal-soft);
 }
+
+/* Shop the Room Cards (with dark gradient scrim for readable text!) */
+.shop-card {
+  background: var(--card);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.shop-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--linen);
+}
+.shop-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.shop-card:hover .shop-media img { transform: scale(1.03); }
+.shop-scrim {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.15rem 1.25rem;
+  background: linear-gradient(180deg, rgba(30, 27, 24, 0) 35%, rgba(30, 27, 24, 0.78) 100%);
+  color: #fff;
+}
+.shop-scrim h2, .shop-scrim h3 {
+  color: #fff;
+  margin: 0.25rem 0 0;
+  font-size: 1.3rem;
+}
+.shop-badge {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(250, 248, 244, 0.92);
+  color: var(--charcoal);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+.shop-body {
+  padding: 1.15rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.shop-items {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+.shop-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.85rem;
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-sm);
+}
+.shop-items li strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--charcoal);
+  line-height: 1.3;
+}
+.shop-items li span {
+  display: block;
+  font-size: 0.79rem;
+  color: var(--taupe);
+  margin-top: 0.1rem;
+}
+.shop-items .btn {
+  min-height: 36px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.shop-footer {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--linen);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
