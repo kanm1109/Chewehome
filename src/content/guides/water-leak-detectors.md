@@ -33,15 +33,15 @@ topPicks:
 comparisonTable:
 - product: Standalone Audible Leak Alarm
   bestFor: Low-cost coverage under sinks or near basement stairs
-  dimensionsToCheck: Alarm volume (dB), IP waterproof rating, battery type [CẦN KIỂM TRA]
+  dimensionsToCheck: Alarm volume (dB), IP waterproof rating, battery type (verify before buying)
   weakness: Zero remote alert if you are away from home or asleep upstairs
 - product: Direct Wi-Fi Leak Sensor
   bestFor: 1–3 high-risk spots where basement Wi-Fi signal is strong
-  dimensionsToCheck: 2.4 GHz requirement, battery drain, offline alert behavior [CẦN KIỂM TRA]
+  dimensionsToCheck: 2.4 GHz requirement, battery drain, offline alert behavior (verify before buying)
   weakness: Shorter battery life than low-power hubs; drops out if router goes down
 - product: Hub-Based Multi-Sensor Kit
   bestFor: 'Whole-basement monitoring (5+ locations: heater, sump, pipes, washer)'
-  dimensionsToCheck: Radio protocol range through concrete, subscription fees, max sensors [CẦN KIỂM TRA]
+  dimensionsToCheck: Radio protocol range through concrete, subscription fees, max sensors (verify before buying)
   weakness: Higher upfront setup; requires keeping hub plugged in
 measurementChecklist:
 - Test Wi-Fi signal strength directly on the basement floor next to the water heater and sump pit.
@@ -60,10 +60,10 @@ products:
   - Easy to place in multiple corners economically
   cons:
   - Useless if you are out of town or cannot hear it through basement doors
-  - Alarm decibel rating and corrosion resistance vary [CẦN KIỂM TRA]
+  - Alarm decibel rating and corrosion resistance vary (verify before buying)
   whoShouldSkip: Skip audible-only alarms as your sole protection if you travel frequently or live in a noisy multi-story
     home.
-  priceNote: Price varies by pack count [CẦN KIỂM TRA]
+  priceNote: Price varies by pack count (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=standalone+audible+water+leak+detector+alarm+basement
 - id: wi-fi-smart-water-leak-sensor
   badge: Remote Alerts · Small Setup
@@ -75,9 +75,9 @@ products:
   - Simple starter setup if basement Wi-Fi is strong
   cons:
   - Depends on home power and Wi-Fi staying online
-  - Battery life and app reliability differ sharply across brands [CẦN KIỂM TRA]
+  - Battery life and app reliability differ sharply across brands (verify before buying)
   whoShouldSkip: Skip direct Wi-Fi pucks in thick-concrete basements where your phone shows 1 bar or drops signal.
-  priceNote: Price varies by brand and pack size [CẦN KIỂM TRA]
+  priceNote: Price varies by brand and pack size (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=wifi+smart+water+leak+sensor+phone+alert+basement
 - id: sub-ghz-hub-based-water-leak-sen
   badge: Whole Basement · Hub
@@ -86,13 +86,13 @@ products:
     low-power sensors across a large basement.
   pros:
   - Often stronger signal reach in basements and crawl spaces
-  - Usually longer battery life than direct Wi-Fi sensors [CẦN KIỂM TRA]
+  - Usually longer battery life than direct Wi-Fi sensors (verify before buying)
   - One app monitors heater, washer, sump, and utility sinks together
   cons:
   - Higher initial cost than standalone alarms
   - Check app privacy terms and offline warning behavior before buying
   whoShouldSkip: Skip multi-sensor kits if you only need one alarm under a single kitchen sink.
-  priceNote: Price varies by hub and sensor count [CẦN KIỂM TRA]
+  priceNote: Price varies by hub and sensor count (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=smart+water+leak+detector+hub+kit+long+range+basement
 faqs:
 - question: Where should I place water leak sensors in a basement?
@@ -104,7 +104,7 @@ faqs:
 relatedGuides:
 - dehumidifiers
 safetyNote: Leak detectors provide early warning only—they do NOT stop flooding or replace proper plumbing repairs, sump pump
-  maintenance, or grading/drainage work. Test alarms periodically and keep spares on hand [CẦN KIỂM TRA].
+  maintenance, or grading/drainage work. Test alarms periodically and keep spares on hand (verify before buying).
 ---
 
-This guide focuses on alert reliability, concrete-wall signal checks, and realistic warning limits. No hands-on lab testing or fabricated reliability scores are included—verify battery type, IP rating, and warranty terms directly before purchasing `[CẦN KIỂM TRA]`.
+This guide focuses on alert reliability, concrete-wall signal checks, and realistic warning limits. No hands-on lab testing or fabricated reliability scores are included—verify battery type, IP rating, and warranty terms directly before purchasing (verify before buying).

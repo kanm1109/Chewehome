@@ -1,11 +1,14 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../utils/url';
+
+const guideCount = (await getCollection('guides')).length;
 ---
 
 <BaseLayout
   title="About"
-  description="How Chewehome plans measurement-first home organization guides without fabricated reviews or sponsored rankings."
+  description="How Chewehome researches measurement-first home guides without fabricated reviews or sponsored rankings."
   canonicalPath="/about/"
 >
   <section class="section">
@@ -18,17 +21,20 @@ import { withBase } from '../utils/url';
       <span class="eyebrow">Editorial Standard</span>
       <h1>About Chewehome</h1>
       <p>
-        Chewehome is a quiet, measurement-first home organization resource built for real cabinets, awkward rental shelves, and narrow kitchen drawers—not staged showrooms.
+        Chewehome is a calm, measurement-first home guide built for real apartments, awkward rental shelves, and narrow cabinets—not staged showrooms.
       </p>
       <h2>How our guides are written</h2>
       <ul>
-        <li><strong>Dimensions first:</strong> Every guide highlights the interior widths, hinge clearances, and heights to check before buying anything.</li>
-        <li><strong>Honest trade-offs:</strong> We list weaknesses and who should skip each product type right next to its strengths.</li>
-        <li><strong>No fabricated facts:</strong> We do not invent prices, star ratings, purchase counts, or claim hands-on testing we did not perform. Unverified specs are explicitly marked <span class="check-tag">[CẦN KIỂM TRA]</span> during preview review.</li>
+        <li><strong>Dimensions &amp; compatibility first:</strong> Every guide highlights interior widths, hinge clearances, wall finishes, and operating limits before recommending a product type.</li>
+        <li><strong>Honest trade-offs:</strong> We list weaknesses and who should skip each option right beside its strengths.</li>
+        <li><strong>No fabricated facts:</strong> We do not invent prices, star ratings, purchase counts, or claim hands-on testing we did not perform. Unverified specs are flagged plainly during preview review.</li>
       </ul>
       <h2>Preview status</h2>
       <p>
-        This site is currently an indexed-blocked preview build (<code>noindex, nofollow</code>) used to review structure and mobile reading experience before adding the first batch of guides.
+        This site is currently a <code>noindex, nofollow</code> preview build featuring <strong>{guideCount} starter guides</strong> across Renter-Friendly Upgrades, Kitchen, Pantry, Small-Space Gardening, and Basement Moisture Protection.
+      </p>
+      <p style="margin-top: 1.5rem;">
+        <a class="btn btn-primary" href={withBase('/guides/')} data-track="internal">Browse All {guideCount} Guides →</a>
       </p>
     </div>
   </section>

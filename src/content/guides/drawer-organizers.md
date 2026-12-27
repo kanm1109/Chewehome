@@ -26,15 +26,15 @@ topPicks:
 comparisonTable:
   - product: "Expandable Bamboo Tray"
     bestFor: "Forks, knives, spoons, and long wooden cooking utensils"
-    dimensionsToCheck: "Interior width (min–max), depth, and height minus 0.5 in [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Interior width (min–max), depth, and height minus 0.5 in (verify before buying)"
     weakness: "Center slots can still leave small gaps on extra-deep drawers"
   - product: "Spring-Loaded Dividers"
     bestFor: "Deep drawers holding linens, baking tools, or large wraps"
-    dimensionsToCheck: "Exact front-to-back interior length & drawer wall height [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Exact front-to-back interior length & drawer wall height (verify before buying)"
     weakness: "Not ideal for tiny loose items like clips or tea bags"
   - product: "Modular Clear Bins"
     bestFor: "Small mixed items in awkward or narrow drawers"
-    dimensionsToCheck: "Drawer height & combined grid footprint [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Drawer height & combined grid footprint (verify before buying)"
     weakness: "Can slide slightly if you leave empty margin without non-slip liner"
 measurementChecklist:
   - "Measure interior drawer WIDTH inside the side walls—not the wider decorative drawer front."
@@ -53,9 +53,9 @@ products:
       - "Dedicated long compartments keep wooden spoons separate from everyday forks"
     cons:
       - "Requires occasional dry wiping—do not soak bamboo in water"
-      - "Exact min/max expansion range and compartment depth vary by listing [CẦN KIỂM TRA]"
+      - "Exact min/max expansion range and compartment depth vary by listing (verify before buying)"
     whoShouldSkip: "Skip solid bamboo trays in very damp utility drawers or extremely shallow older drawers under 2 inches tall."
-    priceNote: "Price varies by width and slot count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by width and slot count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=expandable+bamboo+kitchen+drawer+organizer+tray"
   - id: "spring-dividers"
     badge: "Top Pick · Deep Drawers"
@@ -67,9 +67,9 @@ products:
       - "Ideal for bulky textiles, rolling pins, and wrap boxes"
     cons:
       - "Cannot contain tiny scattered items on their own"
-      - "Tension strength and height options vary by brand [CẦN KIỂM TRA]"
+      - "Tension strength and height options vary by brand (verify before buying)"
     whoShouldSkip: "Skip spring dividers for flimsy plastic drawer sides that bow outward under pressure."
-    priceNote: "Price varies by pack count and height [CẦN KIỂM TRA]"
+    priceNote: "Price varies by pack count and height (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=spring+loaded+bamboo+drawer+dividers+kitchen"
   - id: "modular-bins"
     badge: "Top Pick · Small Items"
@@ -81,9 +81,9 @@ products:
       - "Clear walls make small clips, ties, and spices easy to spot"
     cons:
       - "Non-interlocking sets shift when drawers slam shut"
-      - "Exact plastic clarity and foot pads differ by seller [CẦN KIỂM TRA]"
+      - "Exact plastic clarity and foot pads differ by seller (verify before buying)"
     whoShouldSkip: "Skip clear modular sets for heavy metal knives or long cooking ladles that outgrow small rectangular trays."
-    priceNote: "Price varies by piece count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by piece count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=clear+modular+interlocking+drawer+organizer+bins"
 faqs:
   - question: "How do I stop my drawer organizer from sliding backward?"
@@ -97,4 +97,4 @@ relatedGuides:
   - "pantry-organizers"
 ---
 
-This guide prioritizes real interior drawer clearances so you buy once and avoid jammed tracks. No affiliate tracking links or fabricated ratings are used here—confirm exact dimensions and current pricing on the retailer listing before ordering `[CẦN KIỂM TRA]`.
+This guide prioritizes real interior drawer clearances so you buy once and avoid jammed tracks. No affiliate tracking links or fabricated ratings are used here—confirm exact dimensions and current pricing on the retailer listing before ordering (verify before buying).

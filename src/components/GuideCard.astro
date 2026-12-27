@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../utils/url';
+import site from '../data/site.json';
 
 interface Props {
   slug: string;
@@ -13,14 +14,16 @@ interface Props {
 
 const { slug, title, description, category, readTime, image, imageAlt } = Astro.props;
 const guideUrl = withBase(`/guides/${slug}/`);
+const catInfo = site.categories.find((c) => c.slug === category);
+const catLabel = catInfo ? catInfo.shortName : category;
 ---
 
-<article class="card">
+<article class="card" data-category={category} data-search={`${title} ${description} ${catLabel}`.toLowerCase()}>
   <a class="card-media" href={guideUrl} data-track="internal" aria-label={title}>
     <img src={withBase(image)} alt={imageAlt} width="1080" height="810" loading="lazy" />
   </a>
   <div class="card-body">
-    <span class="badge">{category}</span>
+    <span class="pill">{catLabel}</span>
     <h3 class="card-title">
       <a href={guideUrl} data-track="internal">{title}</a>
     </h3>

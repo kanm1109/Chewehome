@@ -26,19 +26,19 @@ topPicks:
 comparisonTable:
   - product: "Clear Airtight Canisters"
     bestFor: "Visible dry-goods storage on eye-level shelves"
-    dimensionsToCheck: "Shelf height + 1.5 in lid clearance; confirm exact capacity [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Shelf height + 1.5 in lid clearance; confirm exact capacity (verify before buying)"
     weakness: "Decanting takes time and tall cylinders waste corner space"
   - product: "Woven Seagrass Baskets"
     bestFor: "Grouping loose bags on deep or lower shelves"
-    dimensionsToCheck: "Interior shelf depth & width minus 0.5 in pull room [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Interior shelf depth & width minus 0.5 in pull room (verify before buying)"
     weakness: "Opaque sides hide contents unless labeled; avoid wet spills"
   - product: "Lazy Susan Turntable"
     bestFor: "Oils, sauces, and jars trapped in corner zones"
-    dimensionsToCheck: "Diameter must be at least 1 in smaller than shortest shelf edge [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Diameter must be at least 1 in smaller than shortest shelf edge (verify before buying)"
     weakness: "Leaves dead triangle space in square corners"
   - product: "3-Tier Expandable Shelf Riser"
     bestFor: "Canned goods and short spice jars"
-    dimensionsToCheck: "Upper-tier height plus tallest can height [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Upper-tier height plus tallest can height (verify before buying)"
     weakness: "Wobbly if overloaded with heavy glass jars"
 measurementChecklist:
   - "Measure shelf depth from the back wall to the front lip (standard pantries vary from 10 in to 20 in)."
@@ -57,9 +57,9 @@ products:
       - "Easy to wipe clean when storing baking ingredients"
     cons:
       - "Requires regular decanting and washing between different foods"
-      - "Exact seal strength, glass vs. plastic thickness, and dishwasher safety vary by brand [CẦN KIỂM TRA]"
+      - "Exact seal strength, glass vs. plastic thickness, and dishwasher safety vary by brand (verify before buying)"
     whoShouldSkip: "Skip large canister sets if you prefer keeping original manufacturer bags for expiry dates, or if your pantry gets very frequent bulk Costco refills that exceed container volume."
-    priceNote: "Price varies by material and piece count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by material and piece count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=clear+airtight+pantry+food+storage+canisters+bpa+free"
   - id: "woven-baskets"
     badge: "Top Pick · Deep Shelves"
@@ -71,9 +71,9 @@ products:
       - "Adds warm natural texture without plastic shine"
     cons:
       - "Solid woven walls hide what is inside without clip-on tags"
-      - "Not sealed against spills, crumbs, or pantry moisture; exact dimensions vary by listing [CẦN KIỂM TRA]"
+      - "Not sealed against spills, crumbs, or pantry moisture; exact dimensions vary by listing (verify before buying)"
     whoShouldSkip: "Skip woven fibers for open flour, cooking oils, or damp root vegetables—use washable acrylic or lined wire bins in spill-prone zones."
-    priceNote: "Price varies by basket size and pack count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by basket size and pack count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=woven+seagrass+pantry+storage+baskets+with+handles"
   - id: "lazy-susan"
     badge: "Top Pick · Corners"
@@ -85,9 +85,9 @@ products:
       - "Pairs visually with wood and cream pantry shelving"
     cons:
       - "Circular shape does not fill square corners completely"
-      - "Bearing smoothness and load limit depend on model [CẦN KIỂM TRA]"
+      - "Bearing smoothness and load limit depend on model (verify before buying)"
     whoShouldSkip: "Skip turntables on shelves shallower than 10 inches—a narrow turntable holds too few bottles to justify the dead corner space."
-    priceNote: "Price varies by diameter and tier count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by diameter and tier count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=wooden+lazy+susan+turntable+pantry+organizer"
   - id: "tier-riser"
     badge: "Budget Helper · Cans"
@@ -98,16 +98,16 @@ products:
       - "Expandable width adapts to mismatched rental cabinets"
       - "No drilling or permanent mounting required"
     cons:
-      - "Can flex slightly under heavy stacked jars [CẦN KIỂM TRA]"
+      - "Can flex slightly under heavy stacked jars (verify before buying)"
       - "Only useful when shelf clearance fits the riser height plus your tallest can"
     whoShouldSkip: "Skip risers if your shelves are tightly spaced vertically—you will have to tilt cans sideways just to pull them out."
-    priceNote: "Price varies by width and material [CẦN KIỂM TRA]"
+    priceNote: "Price varies by width and material (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=3+tier+expandable+pantry+can+shelf+riser"
 faqs:
   - question: "Should I buy a matching 20-piece canister set right away?"
     answer: "Usually no. Most households only decant 6 to 10 high-use staples regularly. Start with a smaller mixed set, live with it for two weeks, and add extra sizes only where you still have loose bags."
   - question: "What is the minimum shelf depth for a lazy susan?"
-    answer: "Measure your shortest shelf edge first and subtract at least 1 inch so the turntable rotates without scraping the wall or door frame. Exact diameters vary by brand [CẦN KIỂM TRA]."
+    answer: "Measure your shortest shelf edge first and subtract at least 1 inch so the turntable rotates without scraping the wall or door frame. Exact diameters vary by brand (verify before buying)."
   - question: "How do I keep woven baskets looking tidy without over-spending?"
     answer: "Assign one broad category per basket—such as breakfast, baking backups, or snacks—rather than micro-sorting every brand. Simple clip-on labels help everyone in the house return items to the right spot."
 relatedGuides:
@@ -115,4 +115,4 @@ relatedGuides:
   - "drawer-organizers"
 ---
 
-This guide focuses on practical, measurement-first planning rather than showroom staging. No hands-on lab testing or sponsored placements are included here—always verify exact interior measurements, material specs, and current prices directly on the retailer page before ordering `[CẦN KIỂM TRA]`.
+This guide focuses on practical, measurement-first planning rather than showroom staging. No hands-on lab testing or sponsored placements are included here—always verify exact interior measurements, material specs, and current prices directly on the retailer page before ordering (verify before buying).

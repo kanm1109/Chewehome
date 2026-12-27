@@ -32,15 +32,15 @@ topPicks:
 comparisonTable:
 - product: Clip-on / Desk Halo LED
   bestFor: 1–3 small herbs or trailing plants on a counter
-  dimensionsToCheck: Actual wattage, distance-to-canopy guide, built-in timer [CẦN KIỂM TRA]
+  dimensionsToCheck: Actual wattage, distance-to-canopy guide, built-in timer (verify before buying)
   weakness: Narrow light spread; rarely covers a wide tray evenly
 - product: Under-Shelf Full-Spectrum Bars
   bestFor: Multi-tier bookshelves or seed-starting racks
-  dimensionsToCheck: Bar length, mounting clips vs. screws, daisy-chain limit [CẦN KIỂM TRA]
+  dimensionsToCheck: Bar length, mounting clips vs. screws, daisy-chain limit (verify before buying)
   weakness: Requires overhead shelf clearance above tall plants
 - product: Adjustable Floor Grow Lamp
   bestFor: Corner floor plants in dim apartments
-  dimensionsToCheck: Pole height range, base stability, bulb replacement type [CẦN KIỂM TRA]
+  dimensionsToCheck: Pole height range, base stability, bulb replacement type (verify before buying)
   weakness: Takes floor footprint and focuses on one taller plant
 measurementChecklist:
 - Measure how much natural daylight the spot gets (north-facing vs. south-facing window).
@@ -59,10 +59,10 @@ products:
   - Warm or neutral white light is easier on the eyes than purple grow bulbs
   - Built-in daily timers reduce manual switching
   cons:
-  - Not strong enough for full-sun fruiting plants like tomatoes [CẦN KIỂM TRA]
+  - Not strong enough for full-sun fruiting plants like tomatoes (verify before buying)
   - Clip stability varies on thick or rounded tabletops
   whoShouldSkip: Skip single-head clip lights if you want to cover an entire 24-inch shelf of seedlings evenly.
-  priceNote: Price varies by head count and wattage [CẦN KIỂM TRA]
+  priceNote: Price varies by head count and wattage (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=full+spectrum+led+halo+grow+light+timer+indoor+plants
 - id: linkable-under-shelf-led-grow-li
   badge: Bookshelf · Multi-Plant
@@ -74,10 +74,10 @@ products:
   - Linkable power cords reduce wall outlet clutter
   - Renter-friendly mounting tape or zip ties work on many wire racks
   cons:
-  - Adhesive strips can loosen on dusty or warm wood undersides [CẦN KIỂM TRA]
+  - Adhesive strips can loosen on dusty or warm wood undersides (verify before buying)
   - Check heat output and UL/ETL certification before enclosing in tight cabinets
   whoShouldSkip: Skip fixed under-shelf bars for tall plants that quickly grow into the fixture.
-  priceNote: Price varies by bar length and pack count [CẦN KIỂM TRA]
+  priceNote: Price varies by bar length and pack count (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=under+shelf+led+grow+light+bars+full+spectrum+linkable
 - id: height-adjustable-stand-grow-lig
   badge: Seed Starting · Rack
@@ -89,21 +89,21 @@ products:
   - Freestanding frame avoids sticking tape onto rental walls or cabinets
   cons:
   - Takes dedicated table or floor depth
-  - Frame sturdiness and PPFD output vary widely across brands [CẦN KIỂM TRA]
+  - Frame sturdiness and PPFD output vary widely across brands (verify before buying)
   whoShouldSkip: Skip bulky freestanding rigs if you only need supplemental winter light for two houseplants.
-  priceNote: Price varies by stand width and fixture output [CẦN KIỂM TRA]
+  priceNote: Price varies by stand width and fixture output (verify before buying)
   amazonSearchUrl: https://www.amazon.com/s?k=adjustable+stand+grow+light+seed+starting+indoor
 faqs:
 - question: Do LED grow lights work for leafy herbs indoors?
   answer: Leafy greens and culinary herbs generally need less light intensity than fruiting plants, though exact output depends
-    on fixture distance, runtime hours, and real PPFD specs—always verify manufacturer data [CẦN KIỂM TRA].
+    on fixture distance, runtime hours, and real PPFD specs—always verify manufacturer data (verify before buying).
 - question: Why look for full-spectrum white instead of red/blue purple lights?
   answer: White full-spectrum LEDs still supply plant-usable light while looking natural inside living rooms and kitchens,
     making it much easier to inspect leaves for dryness or pests.
 relatedGuides:
 - balcony-gardening
 safetyNote: Keep LED grow light fixtures away from water spray and verify cord length, timer limits, and UL/ETL electrical
-  safety listing on the actual product page [CẦN KIỂM TRA].
+  safety listing on the actual product page (verify before buying).
 ---
 
-This buying guide focuses on matching fixture geometry to small apartment spaces rather than chasing marketing wattage claims. Verify actual drawn wattage, safety certification, and mounting hardware before ordering `[CẦN KIỂM TRA]`.
+This buying guide focuses on matching fixture geometry to small apartment spaces rather than chasing marketing wattage claims. Verify actual drawn wattage, safety certification, and mounting hardware before ordering (verify before buying).

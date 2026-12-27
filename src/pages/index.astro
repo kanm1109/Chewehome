@@ -15,73 +15,74 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
   canonicalPath="/"
   ogImage="/images/pantry.jpg"
 >
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Calm, Measured Home Guides</span>
-        <h1>Pick home solutions that fit the first time.</h1>
+  <!-- Centered Editorial Hero (RentVibe-inspired + balanced 3-photo strip) -->
+  <section class="hero-editorial">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="eyebrow">Calm, Practical Home Guides</span>
+        <h1>Upgrade Your Space <em>Without the Guesswork</em></h1>
         <p class="hero-lead">
-          {site.description} No cluttered roundups, no fake ratings, and clear dimension, surface &amp; safety checks before you buy.
+          {site.description}
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#featured-guides" data-track="internal">Browse featured guides</a>
-          <a class="btn btn-secondary" href="#measure-checklist" data-track="internal">5-step measure checklist</a>
+          <a class="btn btn-primary" href={withBase('/guides/')} data-track="internal">Browse All Guides</a>
+          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">Our Standards</a>
         </div>
       </div>
-      <div class="hero-media">
-        <img
-          src={withBase('/images/pantry.jpg')}
-          alt="Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
-          width="1080"
-          height="810"
-        />
+
+      <div class="hero-strip" aria-label="Featured home spaces">
+        <a class="hero-strip-item" href={withBase('/category/renter-friendly/')} data-track="internal" aria-label="Renter-friendly entryway">
+          <img src={withBase('/images/entryway.jpg')} alt="Small entryway with walnut bench and wall hooks" width="1080" height="810" />
+        </a>
+        <a class="hero-strip-item" href={withBase('/category/kitchen/')} data-track="internal" aria-label="Under-sink kitchen organization">
+          <img src={withBase('/images/undersink.jpg')} alt="Organized under-sink kitchen cabinet with pull-out baskets" width="1080" height="810" />
+        </a>
+        <a class="hero-strip-item" href={withBase('/category/pantry/')} data-track="internal" aria-label="Organized pantry shelves">
+          <img src={withBase('/images/pantry.jpg')} alt="Organized corner pantry with clear canisters and woven baskets" width="1080" height="810" />
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" aria-labelledby="rooms-heading">
+  <!-- Symmetrical 6-Card Topic Grid (2x3 mobile, 3x2 desktop — zero orphans!) -->
+  <section class="section" aria-labelledby="topics-heading">
     <div class="container">
-      <div class="section-header">
+      <div class="section-head-center">
         <span class="eyebrow">Explore by Topic</span>
-        <h2 id="rooms-heading">Core pillars &amp; active guides</h2>
+        <h2 id="topics-heading">What are you working on?</h2>
+        <p style="margin-bottom: 0; color: var(--taupe);">Jump straight into practical checklists and comparisons filtered by room or problem.</p>
       </div>
-      <div class="grid-3">
+      <div class="topic-grid">
         {site.categories.map((cat) => {
-          const catUrl = withBase(`/category/${cat.slug}/`);
           const count = allGuides.filter((g) => g.data.category === cat.slug).length;
           return (
-            <article class="card">
-              <a class="card-media" href={catUrl} data-track="internal" aria-label={`${cat.name} guides`}>
-                <img
-                  src={withBase(cat.image)}
-                  alt={cat.imageAlt}
-                  width="1080"
-                  height="810"
-                  loading="lazy"
-                />
-              </a>
-              <div class="card-body">
-                <h3 class="card-title">
-                  <a href={catUrl} data-track="internal">{cat.name}</a>
-                </h3>
-                <p class="card-text">{cat.shortDescription}</p>
-                <div class="card-meta">
-                  <span>{count} {count === 1 ? 'guide' : 'guides'}</span>
-                  <a href={catUrl} data-track="internal">Explore →</a>
-                </div>
-              </div>
-            </article>
+            <a class="topic-card" href={withBase(`/guides/?category=${cat.slug}`)} data-track="internal">
+              <span class="topic-icon" aria-hidden="true">{cat.icon}</span>
+              <strong>{cat.shortName}</strong>
+              <span>{count} {count === 1 ? 'guide' : 'guides'} →</span>
+            </a>
           );
         })}
+        <a class="topic-card" href={withBase('/guides/')} data-track="internal">
+          <span class="topic-icon" aria-hidden="true">✦</span>
+          <strong>All Guides</strong>
+          <span>Browse all {allGuides.length} guides →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section" id="featured-guides" aria-labelledby="featured-heading">
+  <!-- Featured Guides Grid -->
+  <section class="section section-linen" id="featured-guides" aria-labelledby="featured-heading">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Featured Guides</span>
-        <h2 id="featured-heading">Practical starting points across our core pillars</h2>
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Fresh Guides</span>
+          <h2 id="featured-heading" style="margin-bottom: 0;">Start with our practical picks</h2>
+        </div>
+        <a href={withBase('/guides/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
+          View all {allGuides.length} guides →
+        </a>
       </div>
       <div class="grid-3">
         {featuredGuides.map((guide) => (
@@ -99,17 +100,32 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
     </div>
   </section>
 
-  <section class="section section-alt" id="measure-checklist" aria-labelledby="checklist-heading">
+  <!-- Editorial Manifesto Band -->
+  <section class="manifesto">
     <div class="container">
-      <div class="section-header">
+      <span class="eyebrow" style="color: #cbbba8;">Editorial Philosophy</span>
+      <h2>Measured choices. <em>Real-home standards.</em></h2>
+      <p>
+        We do not invent prices, star ratings, or fake hands-on testing claims. Every guide breaks down what fits, what trades off, and who should skip it before you spend a dollar.
+      </p>
+      <a class="btn btn-outline" href={withBase('/about/')} data-track="internal" style="color: var(--cream); border-color: rgba(250,248,244,0.4);">
+        Read how we research →
+      </a>
+    </div>
+  </section>
+
+  <!-- Interactive 5-Step Checklist -->
+  <section class="section" id="measure-checklist" aria-labelledby="checklist-heading">
+    <div class="container">
+      <div class="section-head-center">
         <span class="eyebrow">Before You Buy</span>
-        <h2 id="checklist-heading">5-step measurement checklist</h2>
-        <p>Check off each step while standing at your cabinet, pantry, or drawer. Saved automatically in your browser.</p>
+        <h2 id="checklist-heading">5-step fit &amp; spec checklist</h2>
+        <p style="margin-bottom: 0; color: var(--taupe);">Check off each step while standing at your cabinet, wall, or shelf. Progress saves automatically in your browser.</p>
       </div>
-      <div class="checklist-card" data-checklist-root>
+      <div class="checklist-card" style="max-width: 780px; margin: 0 auto;" data-checklist-root>
         <div class="checklist-progress">
           <span id="checklist-status">0 of {site.measureChecklist.length} steps checked</span>
-          <button type="button" class="btn btn-secondary" id="checklist-reset">Reset</button>
+          <button type="button" class="btn btn-outline" id="checklist-reset" style="min-height: 38px; padding: 0.35rem 0.9rem; font-size: 0.84rem;">Reset</button>
         </div>
         <div class="progress-track" aria-hidden="true">
           <div class="progress-fill" id="checklist-bar"></div>
@@ -131,60 +147,75 @@ const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
     </div>
   </section>
 
+  <!-- Newsletter / Updates Preview Box (honest preview behavior) -->
+  <section class="section section-linen" aria-labelledby="newsletter-heading">
+    <div class="container">
+      <div class="newsletter-box">
+        <span class="eyebrow">Stay Updated</span>
+        <h2 id="newsletter-heading">Practical guides, straight to your inbox</h2>
+        <p style="color: var(--taupe); margin-bottom: 0;">Occasional notes on renter-friendly upgrades, storage fit checks, and new buyer guides. No fluff, no spam.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" id="newsletter-email" placeholder="you@example.com" aria-label="Email address" required />
+          <button type="submit" class="btn btn-primary">Notify Me</button>
+        </form>
+        <p class="newsletter-note" id="newsletter-feedback">Preview mode: no emails are collected or stored yet.</p>
+      </div>
+    </div>
+  </section>
+
   <script is:inline>
     (function () {
       var KEY = 'chewehome_measure_steps_v1';
       var root = document.querySelector('[data-checklist-root]');
-      if (!root) return;
-      var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
-      var status = document.getElementById('checklist-status');
-      var bar = document.getElementById('checklist-bar');
-      var resetBtn = document.getElementById('checklist-reset');
+      if (root) {
+        var boxes = Array.prototype.slice.call(root.querySelectorAll('input[type="checkbox"]'));
+        var status = document.getElementById('checklist-status');
+        var bar = document.getElementById('checklist-bar');
+        var resetBtn = document.getElementById('checklist-reset');
 
-      function loadState() {
-        try {
-          var raw = localStorage.getItem(KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (_) {
-          return {};
+        function loadState() {
+          try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : {}; } catch (_) { return {}; }
         }
-      }
-
-      function saveState(state) {
-        try {
-          localStorage.setItem(KEY, JSON.stringify(state));
-        } catch (_) {}
-      }
-
-      function render() {
-        var done = boxes.filter(function (b) { return b.checked; }).length;
-        var total = boxes.length;
-        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
-        if (status) status.textContent = done + ' of ' + total + ' steps checked';
-        if (bar) bar.style.width = pct + '%';
-      }
-
-      var saved = loadState();
-      boxes.forEach(function (box) {
-        var step = box.getAttribute('data-step');
-        if (step && saved[step]) box.checked = true;
-        box.addEventListener('change', function () {
-          var next = loadState();
-          if (step) next[step] = box.checked;
-          saveState(next);
-          render();
+        function saveState(state) {
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
+        }
+        function render() {
+          var done = boxes.filter(function (b) { return b.checked; }).length;
+          var total = boxes.length;
+          if (status) status.textContent = done + ' of ' + total + ' steps checked';
+          if (bar) bar.style.width = (total > 0 ? Math.round((done / total) * 100) : 0) + '%';
+        }
+        var saved = loadState();
+        boxes.forEach(function (box) {
+          var step = box.getAttribute('data-step');
+          if (step && saved[step]) box.checked = true;
+          box.addEventListener('change', function () {
+            var next = loadState();
+            if (step) next[step] = box.checked;
+            saveState(next);
+            render();
+          });
         });
-      });
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', function () {
-          boxes.forEach(function (b) { b.checked = false; });
-          saveState({});
-          render();
-        });
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            boxes.forEach(function (b) { b.checked = false; });
+            saveState({});
+            render();
+          });
+        }
+        render();
       }
 
-      render();
+      var form = document.getElementById('newsletter-form');
+      var feedback = document.getElementById('newsletter-feedback');
+      var emailInput = document.getElementById('newsletter-email');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.textContent = 'Preview mode: sign-up form is disabled and no email address was stored.';
+          if (emailInput) emailInput.value = '';
+        });
+      }
     })();
   </script>
 </BaseLayout>

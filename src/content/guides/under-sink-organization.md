@@ -26,20 +26,20 @@ topPicks:
 comparisonTable:
   - product: "Two-Tier Sliding Organizer"
     bestFor: "Open space to the left or right of drain pipes"
-    dimensionsToCheck: "Width beside pipe, height under sink basin, hinge clearance [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Width beside pipe, height under sink basin, hinge clearance (verify before buying)"
     weakness: "Top basket can hit the sink bowl or supply lines if pushed too deep"
   - product: "Clear Handled Floor Bins"
     bestFor: "Quick grab-and-go cleaning items & leak containment"
-    dimensionsToCheck: "Base footprint & tallest bottle height inside bin [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Base footprint & tallest bottle height inside bin (verify before buying)"
     weakness: "Uses floor space only—no vertical stacking on its own"
   - product: "Expandable Pipe Shelf"
     bestFor: "Cabinets blocked in the center by disposal units"
-    dimensionsToCheck: "Total cabinet width & exact pipe positions [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Total cabinet width & exact pipe positions (verify before buying)"
     weakness: "Removable slats still leave awkward gaps around curved P-traps"
   - product: "Cabinet Door Caddy"
     bestFor: "Tiny under-sink spaces holding only flat items"
-    dimensionsToCheck: "Inner door width & whether caddy hits interior racks when shut [CẦN KIỂM TRA]"
-    weakness: "Adhesive strips can loosen in humid cabinets [CẦN KIỂM TRA]"
+    dimensionsToCheck: "Inner door width & whether caddy hits interior racks when shut (verify before buying)"
+    weakness: "Adhesive strips can loosen in humid cabinets (verify before buying)"
 measurementChecklist:
   - "Measure the unobstructed floor width on BOTH the left and right sides of the drain pipe."
   - "Measure the clear height from the cabinet floor straight up to the lowest point of the sink basin."
@@ -57,9 +57,9 @@ products:
       - "Wire or slatted trays make it easy to spot stray sponges"
     cons:
       - "Tall refill jugs rarely fit on the bottom tier"
-      - "Exact rail smoothness, steel coating, and max load vary by seller [CẦN KIỂM TRA]"
+      - "Exact rail smoothness, steel coating, and max load vary by seller (verify before buying)"
     whoShouldSkip: "Skip two-tier racks if your garbage disposal or plumbing fills the center and leaves less than 8 inches of clear width on either side."
-    priceNote: "Price varies by finish and tier width [CẦN KIỂM TRA]"
+    priceNote: "Price varies by finish and tier width (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=two+tier+sliding+under+sink+organizer+kitchen+cabinet"
   - id: "clear-floor-bins"
     badge: "Top Pick · Drip-Safe"
@@ -71,9 +71,9 @@ products:
       - "Clear sides let you see remaining dishwasher pods at a glance"
     cons:
       - "Does not utilize vertical space unless paired with a rack"
-      - "Plastic thickness and crack resistance depend on brand [CẦN KIỂM TRA]"
+      - "Plastic thickness and crack resistance depend on brand (verify before buying)"
     whoShouldSkip: "Skip oversized bins that force you to lift out heavy bottles just to slide past the cabinet hinge."
-    priceNote: "Price varies by size and pack count [CẦN KIỂM TRA]"
+    priceNote: "Price varies by size and pack count (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=clear+handled+under+sink+storage+bins+kitchen"
   - id: "expandable-u-shelf"
     badge: "Alternative · Center Pipe"
@@ -85,9 +85,9 @@ products:
       - "No screws or cabinet damage required"
     cons:
       - "Small items can slip through slatted gaps"
-      - "Weight capacity and shelf stability vary widely [CẦN KIỂM TRA]"
+      - "Weight capacity and shelf stability vary widely (verify before buying)"
     whoShouldSkip: "Skip expandable shelves if your cabinet already has a clean open side wide enough for a true sliding two-tier basket."
-    priceNote: "Price varies by span width [CẦN KIỂM TRA]"
+    priceNote: "Price varies by span width (verify before buying)"
     amazonSearchUrl: "https://www.amazon.com/s?k=expandable+under+sink+shelf+organizer+around+pipes"
 faqs:
   - question: "Should I put a silicone mat under my sink organizers?"
@@ -101,4 +101,4 @@ relatedGuides:
   - "drawer-organizers"
 ---
 
-This guide is built around universal plumbing clearance checks rather than sponsored product picks. No claims of hands-on testing, prices, or review counts are fabricated here—double-check exact dimensions and retailer specs before purchasing `[CẦN KIỂM TRA]`.
+This guide is built around universal plumbing clearance checks rather than sponsored product picks. No claims of hands-on testing, prices, or review counts are fabricated here—double-check exact dimensions and retailer specs before purchasing (verify before buying).

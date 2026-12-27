@@ -21,11 +21,10 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title === site.name ? `${site.name} — Measured Home Organization Guides` : `${title} | ${site.name}`;
+const fullTitle = title === site.name ? `${site.name} — Calm, Practical Home & Rental Guides` : `${title} | ${site.name}`;
 const canonicalUrl = toCanonical(canonicalPath, site.siteOrigin);
 const ogImageUrl = toCanonical(ogImage, site.siteOrigin);
 const currentPath = Astro.url.pathname;
-
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
@@ -38,7 +37,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239E5D40'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23FAF5EE'%3EC%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1B18'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23FAF8F4'%3EC%3C/text%3E%3C/svg%3E" />
 
     <!-- Open Graph -->
     <meta property="og:site_name" content={site.name} />
@@ -56,7 +55,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -69,7 +68,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
     {site.previewMode && (
       <div class="preview-banner" role="note">
-        <strong>Preview Build (noindex)</strong> — Official domain not yet connected. Placeholder Amazon search links only; no affiliate tracking active.
+        <strong>Preview Build (noindex)</strong> — Not indexed, placeholder Amazon search links only, no affiliate tracking active.
       </div>
     )}
 
@@ -79,7 +78,23 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <span class="brand-mark" aria-hidden="true">C</span>
           <span>{site.name}</span>
         </a>
-        <nav class="site-nav" aria-label="Primary navigation">
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="site-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           {site.nav.map((item) => {
             const target = withBase(item.href);
             const isCurrent = currentPath === target || (item.href !== '/' && currentPath.startsWith(target));
@@ -107,25 +122,60 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <div>
             <div class="footer-brand">{site.name}</div>
             <p class="footer-note">
-              {site.tagline} Currently in preview mode (<code>noindex, nofollow</code>) — not yet connected to the official domain and not yet enrolled in Amazon Associates.
+              {site.tagline} Currently in preview mode (<code>noindex, nofollow</code>) and <strong>not yet enrolled in Amazon Associates</strong>.
             </p>
           </div>
-          <nav class="footer-links" aria-label="Footer navigation">
-            {site.footerLinks.map((item) => (
-              <a href={withBase(item.href)} data-track="internal">{item.label}</a>
-            ))}
-          </nav>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul>
+              <li><a href={withBase('/guides/')} data-track="internal">All Guides</a></li>
+              {site.categories.map((cat) => (
+                <li>
+                  <a href={withBase(`/guides/?category=${cat.slug}`)} data-track="internal">
+                    {cat.shortName}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Company</h3>
+            <ul>
+              {site.footerLinks.map((item) => (
+                <li>
+                  <a href={withBase(item.href)} data-track="internal">{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div class="footer-bottom">
-          © 2026 {site.name}. Preview build hosted for editorial review.
+          <span>© 2026 {site.name}. Preview build for editorial review.</span>
+          <span>Zero affiliate tracking tags active.</span>
         </div>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
-        window.dataLayer = window.dataLayer || [];
+        // Mobile hamburger drawer toggle
+        var toggle = document.getElementById('nav-toggle');
+        var nav = document.getElementById('site-nav');
+        if (toggle && nav) {
+          toggle.addEventListener('click', function () {
+            var isOpen = nav.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('open')) {
+              nav.classList.remove('open');
+              toggle.setAttribute('aria-expanded', 'false');
+            }
+          });
+        }
 
+        // Analytics click hooks
+        window.dataLayer = window.dataLayer || [];
         function emitClick(eventName, detail) {
           var payload = Object.assign(
             {
@@ -142,26 +192,16 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
         document.addEventListener('click', function (e) {
           var link = e.target && e.target.closest ? e.target.closest('a') : null;
           if (!link) return;
-
           var trackType = link.getAttribute('data-track');
           var href = link.getAttribute('href') || '';
           var label = (link.getAttribute('data-label') || link.textContent || '').trim().slice(0, 100);
 
           if (trackType === 'amazon' || /amazon\.com/i.test(href)) {
-            emitClick('chewehome_amazon_outbound_click', {
-              destination: href,
-              label: label,
-            });
+            emitClick('chewehome_amazon_outbound_click', { destination: href, label: label });
           } else if (trackType === 'pinterest' || /pinterest\.com\/pin\/create/i.test(href)) {
-            emitClick('chewehome_pinterest_save_click', {
-              destination: href,
-              label: label,
-            });
+            emitClick('chewehome_pinterest_save_click', { destination: href, label: label });
           } else if (trackType === 'internal' || (href.startsWith('/') && !href.startsWith('//'))) {
-            emitClick('chewehome_internal_click', {
-              destination: href,
-              label: label,
-            });
+            emitClick('chewehome_internal_click', { destination: href, label: label });
           }
         });
       })();

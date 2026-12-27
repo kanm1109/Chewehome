@@ -19,14 +19,20 @@ import { withBase } from '../utils/url';
       <span class="eyebrow">Get in Touch</span>
       <h1>Contact Chewehome</h1>
       <p>
-        Spotted a missing dimension check or a broken placeholder link? Send a note to our editorial inbox once the live domain email is connected:
+        Spotted a dimension correction, broken link, or suggestion for our next guide? Reach out once the live domain email is active:
       </p>
-      <div class="callout">
-        <p style="margin-bottom: 0.35rem;"><strong>Placeholder email:</strong> <code>{site.contactEmail}</code> <span class="check-tag">[CẦN KIỂM TRA]</span></p>
-        <p style="margin-bottom: 0;">Replace with the official contact address before removing preview mode.</p>
+      <div class="grid-2" style="margin: 1.5rem 0;">
+        <div class="sidebar-card">
+          <h3>Editorial &amp; General</h3>
+          <p style="margin-bottom: 0;"><code>{site.contactEmail}</code></p>
+        </div>
+        <div class="sidebar-card">
+          <h3>Partnerships</h3>
+          <p style="margin-bottom: 0;"><code>{site.editorialEmail}</code></p>
+        </div>
       </div>
-      <p>
-        Note: We do not accept paid placements or sponsored rankings that override our measurement-first checklist format.
+      <p style="font-size: 0.9rem; color: var(--taupe);">
+        Note: These placeholder addresses will be replaced with official domain emails before removing preview mode. We do not accept paid placements that override our honest trade-offs format.
       </p>
     </div>
   </section>

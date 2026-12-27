@@ -1,12 +1,11 @@
 {
   "name": "Chewehome",
-  "tagline": "Practical guides to small-space gardening, renter-friendly improvements, basement moisture protection, and calm home organization.",
-  "description": "Practical, measurement-first home guides built to help you solve real problems in gardens, rentals, basements, kitchens, and pantries before you buy.",
+  "tagline": "Practical, measurement-first guides for renters, small spaces, and calmer homes.",
+  "description": "Independent Home & Living buying guides and fit checklists for renters, small kitchens, pantries, and indoor gardens—no fluff, no fabricated ratings.",
   "previewMode": true,
-  "previewBanner": "Official domain not yet connected. Placeholder Amazon search links only; no affiliate tracking active.",
-  "canonicalOrigin": "https://kanm1109.github.io/Chewehome",
   "siteOrigin": "https://kanm1109.github.io",
   "contactEmail": "hello@chewehome.example",
+  "editorialEmail": "editorial@chewehome.example",
   "pinterestProfileUrl": "https://www.pinterest.com/",
   "affiliateStatus": {
     "enrolled": false,
@@ -14,11 +13,10 @@
     "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission from links on this preview site."
   },
   "nav": [
-    { "label": "Gardening", "href": "/category/gardening/" },
+    { "label": "All Guides", "href": "/guides/" },
     { "label": "Renter-Friendly", "href": "/category/renter-friendly/" },
-    { "label": "Basement", "href": "/category/basement-protection/" },
     { "label": "Kitchen", "href": "/category/kitchen/" },
-    { "label": "Pantry", "href": "/category/pantry/" },
+    { "label": "Gardening", "href": "/category/gardening/" },
     { "label": "About", "href": "/about/" }
   ],
   "footerLinks": [
@@ -29,39 +27,54 @@
   ],
   "categories": [
     {
-      "slug": "gardening",
-      "name": "Small-Space Gardening",
-      "shortDescription": "Indoor herb shelves, balcony vertical planters, full-spectrum grow lights, and compact setups sized for apartments.",
-      "image": "/images/gardening.svg",
-      "imageAlt": "Illustration of a compact indoor garden shelf with potted herbs and an overhead LED grow light"
-    },
-    {
       "slug": "renter-friendly",
-      "name": "Renter-Friendly",
-      "shortDescription": "No-drill shelves, removable wall hooks, window insulation, and draft prevention—with surface & load-limit checks.",
-      "image": "/images/renter-friendly.svg",
-      "imageAlt": "Illustration of a renter-friendly hallway with no-drill wall hooks, tension shelf, and insulated window"
-    },
-    {
-      "slug": "basement-protection",
-      "name": "Basement Protection",
-      "shortDescription": "Dehumidifier sizing, water leak detectors, moisture monitors, and practical checks to reduce basement dampness.",
-      "image": "/images/basement-protection.svg",
-      "imageAlt": "Illustration of a dry basement corner with a compact dehumidifier, moisture monitor, and floor water leak sensor"
+      "name": "Renter-Friendly Upgrades",
+      "shortName": "Renter-Friendly",
+      "icon": "🪝",
+      "ctaPhrase": "plan your next rental upgrade",
+      "shortDescription": "No-drill shelves, removable wall hooks, window insulation, and draft prevention—with honest surface & load-limit checks.",
+      "image": "/images/entryway.jpg",
+      "imageAlt": "Warm small entryway with walnut bench, woven shoe baskets, and wall hooks holding a tote bag and linen jacket"
     },
     {
       "slug": "kitchen",
-      "name": "Kitchen",
+      "name": "Kitchen Organization",
+      "shortName": "Kitchen",
+      "icon": "🍳",
+      "ctaPhrase": "organize your kitchen",
       "shortDescription": "Under-sink racks, drawer dividers, and cabinet storage sized around real plumbing and narrow drawers.",
       "image": "/images/undersink.jpg",
       "imageAlt": "Organized wooden under-sink kitchen cabinet with matte white two-tier sliding baskets and clear bins next to plumbing pipes"
     },
     {
       "slug": "pantry",
-      "name": "Pantry",
+      "name": "Pantry Organization",
+      "shortName": "Pantry",
+      "icon": "🧺",
+      "ctaPhrase": "organize your pantry",
       "shortDescription": "Airtight dry-goods canisters, woven shelf baskets, and lazy susans that stop food from getting lost in deep corners.",
       "image": "/images/pantry.jpg",
       "imageAlt": "Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
+    },
+    {
+      "slug": "gardening",
+      "name": "Small-Space Gardening",
+      "shortName": "Gardening",
+      "icon": "🌿",
+      "ctaPhrase": "plan your small-space garden",
+      "shortDescription": "Indoor herb shelves, balcony vertical planters, full-spectrum grow lights, and compact setups sized for apartments.",
+      "image": "/images/gardening.svg",
+      "imageAlt": "Warm illustration of a compact indoor garden shelf with potted herbs and an overhead LED grow light"
+    },
+    {
+      "slug": "basement-protection",
+      "name": "Basement Moisture Protection",
+      "shortName": "Basement",
+      "icon": "💧",
+      "ctaPhrase": "protect your basement from moisture",
+      "shortDescription": "Dehumidifier sizing, water leak detectors, moisture monitors, and practical checks to reduce basement dampness.",
+      "image": "/images/basement-protection.svg",
+      "imageAlt": "Warm illustration of a dry home corner with a compact dehumidifier, moisture monitor, and floor water leak sensor"
     }
   ],
   "measureChecklist": [
