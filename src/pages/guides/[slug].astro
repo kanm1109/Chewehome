@@ -11,8 +11,6 @@ const productFiles = import.meta.glob('../../data/products/*.json', { eager: tru
   {
     default: {
       guide_slug: string;
-      test_data?: boolean;
-      note?: string;
       products: Array<{
         brand: string;
         model: string;
@@ -20,6 +18,7 @@ const productFiles = import.meta.glob('../../data/products/*.json', { eager: tru
         specs: Record<string, string | number | boolean | null | undefined>;
         best_for?: string;
         skip_if?: string;
+        data_note?: string;
         source_url: string;
         checked_date: string;
         sold_on_amazon_us: boolean;
@@ -50,7 +49,7 @@ const columns = data.specColumns ?? [];
 const nicheInfo = site.niches.find((n) => n.slug === data.category);
 const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
 
-const widthGroups = ['6–8 in', '9 in+'];
+const widthGroups = ['6.75-7.9 in wide', '9 in and wider'];
 const groupedProducts = widthGroups
   .map((group) => ({
     group,
@@ -63,6 +62,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: data.title,
   description: data.description,
+  image: data.coverImage ? [toCanonical(data.coverImage, site.siteOrigin)] : undefined,
   datePublished: data.publishDate,
   dateModified: data.updatedDate,
   author: { '@type': 'Organization', name: `${site.name} Editorial Team` },
@@ -96,13 +96,12 @@ const breadcrumbSchema = {
 };
 
 const tocItems = [
-  { id: 'quick-answer', label: '1. Quick Answer' },
-  { id: 'spec-table', label: '2. Spec Comparison Table' },
-  { id: 'measure-diagram', label: '3. Measurement Diagrams (4 SVG)' },
-  { id: 'fit-cases', label: '4. Width Groups & Fit Cases' },
-  { id: 'who-should-skip', label: '5. Who Should Skip' },
-  { id: 'safety-limits', label: '6. Safety Limits' },
-  { id: 'faq', label: '7. FAQ' },
+  { id: 'quick-answer', label: 'Quick Answer' },
+  { id: 'measure-diagram', label: '5 Ways to Measure' },
+  { id: 'spec-table', label: 'Comparison Table' },
+  { id: 'products', label: 'Models by Width' },
+  { id: 'safety-limits', label: 'Safety' },
+  { id: 'faq', label: 'FAQ' },
 ];
 ---
 
@@ -110,6 +109,7 @@ const tocItems = [
   title={data.title}
   description={data.description}
   canonicalPath={`/guides/${guide.id}/`}
+  ogImage={data.coverImage}
   ogType="article"
   jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}
 >
@@ -130,9 +130,9 @@ const tocItems = [
         <h1>{data.title}</h1>
         <p class="hero-lead" style="margin: 0; text-align: left;">{data.description}</p>
         <div class="article-meta">
-          <span>Checked 2026-12-28</span>
+          <span>Checked {data.updatedDate}</span>
           <span>·</span>
-          <span>By {site.name} Editorial Team (published specs, not hands-on tested)</span>
+          <span>By {site.name} Editorial Team</span>
         </div>
       </header>
 
@@ -158,121 +158,85 @@ const tocItems = [
 
           <!-- 1. Quick Answer -->
           <section class="verdict-box" id="quick-answer" aria-labelledby="quick-answer-heading">
-            <span class="eyebrow">1. Quick Answer</span>
-            <h2 id="quick-answer-heading">Start with cabinet opening width</h2>
-            <p style="margin-bottom: 0;">{data.quickAnswer}</p>
-          </section>
-
-          <!-- 2. Spec Comparison Table + Mandatory Data Notes -->
-          <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
-            <span class="eyebrow">2. Spec Comparison Table</span>
-            <h2 id="spec-table-heading">Published dimensions, max load, tiers &amp; wheels</h2>
-
-            {data.dataNotes && data.dataNotes.length > 0 && (
-              <div class="callout" style="margin-top: 0; margin-bottom: 1.25rem;" role="note">
-                <strong style="display: block; margin-bottom: 0.45rem;">Important data notes:</strong>
-                <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem;">
-                  {data.dataNotes.map((n) => (
-                    <li style="margin-top: 0.25rem;">{n}</li>
-                  ))}
-                </ul>
-              </div>
+            <span class="eyebrow">Quick Answer</span>
+            <h2 id="quick-answer-heading">Which organizer fits your gap</h2>
+            <p>{data.quickAnswer}</p>
+            {data.quickAnswerBullets && data.quickAnswerBullets.length > 0 && (
+              <ul class="quick-list">
+                {data.quickAnswerBullets.map((b) => <li>{b}</li>)}
+              </ul>
             )}
-
-            {productData && columns.length > 0 ? (
-              <SpecTable
-                columns={columns}
-                products={products}
-                isTestData={productData.test_data}
-                note={productData.note}
-              />
-            ) : (
-              <div class="callout">
-                <p style="margin-bottom: 0;">No product JSON dataset found for this guide.</p>
-              </div>
+            {data.quickAnswerFooter && (
+              <p style="margin-bottom: 0; font-weight: 600;">{data.quickAnswerFooter}</p>
             )}
           </section>
 
-          <!-- 3. Four SVG Measurement Diagrams -->
+          <!-- 2. 5 Ways to Measure (SVG Diagrams A-E) -->
           {data.diagramType && data.diagramType !== 'none' && (
             <section class="article-section" id="measure-diagram" aria-labelledby="measure-diagram-heading">
-              <span class="eyebrow">3. How to Measure</span>
-              <h2 id="measure-diagram-heading">4 cabinet measurement diagrams</h2>
+              <span class="eyebrow">Measure First</span>
+              <h2 id="measure-diagram-heading">5 ways to measure your cabinet</h2>
               <MeasureDiagram type={data.diagramType} />
             </section>
           )}
 
-          <!-- 4. Grouped by Width -->
-          <section class="article-section" id="fit-cases" aria-labelledby="fit-cases-heading">
-            <span class="eyebrow">4. Grouped by Width</span>
-            <h2 id="fit-cases-heading">Which model fits each opening width</h2>
-            <p>
-              Your cabinet opening must be <strong>wider than the number listed in the table</strong>, measured at the narrowest point (hinge edge to pipe or frame). No arbitrary minimum clearance gap is assumed.
-            </p>
+          <!-- 3. Comparison Table (no long data-notes wall above!) -->
+          <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
+            <span class="eyebrow">Comparison Table</span>
+            <h2 id="spec-table-heading">Published specs side by side</h2>
+            {productData && columns.length > 0 && (
+              <SpecTable columns={columns} products={products} />
+            )}
+          </section>
+
+          <!-- 4. Merged Product Cards (1 card per model: fits + skip if + model-specific data note) -->
+          <section class="article-section" id="products" aria-labelledby="products-heading">
+            <span class="eyebrow">Model Breakdown</span>
+            <h2 id="products-heading">Models by product width</h2>
+            {guide.id === 'under-sink-organization' && (
+              <p class="section-intro">
+                Group headings show the organizer&apos;s own width, not the cabinet gap. Choose a model narrower than your narrowest opening. We found no currently confirmed model under 6.75 in wide.
+              </p>
+            )}
             {groupedProducts.map((grp) => (
               <div class="width-group-block">
-                <h3 class="width-group-heading">Opening width: {grp.group}</h3>
+                <h3 class="width-group-heading">{grp.group}</h3>
                 <div class="grid-2">
                   {grp.items.map((p) => (
-                    <div class="product-card" style="margin-top: 0;">
+                    <article class="product-card" style="margin-top: 0;">
                       <span class="pill">{p.brand}{p.model_number && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
                       <h4>{p.model}</h4>
-                      <p style="font-size: 0.88rem; margin-bottom: 0.65rem;">
-                        <strong>W × D × H:</strong> {p.specs.width_in} × {p.specs.depth_in} × {p.specs.height_in} in
-                        &nbsp;·&nbsp; <strong>Tiers:</strong> {p.specs.tiers ?? 'Not published'}
-                        &nbsp;·&nbsp; <strong>Wheels:</strong> {p.specs.wheels ?? 'Not published'}
-                      </p>
-                      <p style="font-size: 0.88rem; margin-bottom: 0.75rem;">{p.best_for || 'Not published'}</p>
+                      <p style="font-size: 0.92rem; margin-bottom: 0.55rem;"><strong>Fits:</strong> {p.best_for}</p>
+                      <p style="font-size: 0.92rem; margin-bottom: 0.7rem;"><strong>Skip if:</strong> {p.skip_if}</p>
+                      {p.data_note && (
+                        <p class="card-data-note">{p.data_note}</p>
+                      )}
                       <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
-                        Source ({p.checked_date}) ↗
+                        Brand spec ({p.checked_date}) ↗
                       </a>
-                    </div>
+                    </article>
                   ))}
                 </div>
               </div>
             ))}
           </section>
 
-          <!-- 5. Who Should Skip -->
-          <section class="article-section" id="who-should-skip" aria-labelledby="skip-heading">
-            <span class="eyebrow">5. Limitations</span>
-            <h2 id="skip-heading">Who should skip each model</h2>
-            <ul class="skip-list">
-              {products.map((p) => (
-                <li>
-                  <strong>{p.brand} {p.model}{p.model_number && p.model_number !== 'Not published' ? ` (${p.model_number})` : ''}:</strong> {p.skip_if || 'Not published'}
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <!-- 6. Mandatory Safety Limits -->
+          <!-- 5. Safety -->
           <section class="article-section" id="safety-limits" aria-labelledby="safety-heading">
-            <span class="eyebrow">6. Safety Limits</span>
-            <h2 id="safety-heading">Documented safety &amp; installation limits</h2>
+            <span class="eyebrow">Safety</span>
+            <h2 id="safety-heading">Safety &amp; clearance reminders</h2>
             <div class="safety-grid">
               {(data.safetyLimits ?? []).map((item) => (
                 <div class="safety-note" style="margin-bottom: 0;">
                   <strong>{item.label}:</strong> {item.detail}
-                  {item.sourceUrl && (
-                    <div style="margin-top: 0.35rem; font-size: 0.82rem;">
-                      Source: <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceName || item.sourceUrl} ↗</a>
-                    </div>
-                  )}
                 </div>
               ))}
             </div>
           </section>
 
-          <section class="article-section">
-            <div class="callout">
-              <Content />
-            </div>
-          </section>
-
-          <!-- 7. FAQ -->
+          <!-- 6. FAQ -->
           <section class="article-section" id="faq" aria-labelledby="faq-heading">
-            <span class="eyebrow">7. FAQ</span>
+            <span class="eyebrow">FAQ</span>
             <h2 id="faq-heading">Frequently asked questions</h2>
             <div class="faq-list">
               {data.faqs.map((faq) => (
@@ -292,7 +256,7 @@ const tocItems = [
               <div>
                 <strong style="display: block; margin-bottom: 0.2rem;">{site.name} Editorial Team</strong>
                 <p style="font-size: 0.88rem; margin: 0; color: var(--taupe);">
-                  We compare published manufacturer specifications; we have not hands-on tested these products. No prices, customer review quotes, or affiliate tags are shown. <a href={withBase('/about/')} data-track="internal">Read our methodology →</a>
+                  We compared published specs and have not tested these products.
                 </p>
               </div>
             </div>
@@ -309,7 +273,7 @@ const tocItems = [
           <div class="sidebar-card" style="background: var(--linen);">
             <h3>Disclosure</h3>
             <p style="font-size: 0.82rem; color: var(--charcoal-soft); margin-bottom: 0;">
-              Not enrolled in Amazon Associates. No buy buttons, prices, or tracking tags are active. <a href={withBase('/affiliate-disclosure/')} data-track="internal">Details →</a>
+              We compared published specs and have not tested these products. No affiliate links are active.
             </p>
           </div>
         </aside>

@@ -13,6 +13,7 @@ interface ProductItem {
   specs: Record<string, string | number | boolean | null | undefined>;
   best_for?: string;
   skip_if?: string;
+  data_note?: string;
   source_url: string;
   checked_date: string;
   sold_on_amazon_us: boolean;
@@ -22,38 +23,47 @@ interface ProductItem {
 interface Props {
   columns: SpecColumn[];
   products: ProductItem[];
-  isTestData?: boolean;
-  note?: string;
 }
 
-const { columns, products, isTestData = false, note } = Astro.props;
+const { columns, products } = Astro.props;
 
-function formatDimensionIn(val: unknown): { both: string; inch: string; cm: string } | null {
+function formatDimension(
+  colKey: string,
+  specs: Record<string, string | number | boolean | null | undefined>
+): { both: string; inch: string; cm: string } | null {
+  const val = specs[colKey];
   if (val === null || val === undefined || val === '') return null;
   const num = Number(val);
   if (Number.isNaN(num)) return null;
-  const cm = (num * 2.54).toFixed(1);
-  return { both: `${num} in (${cm} cm)`, inch: `${num} in`, cm: `${cm} cm` };
+
+  // Use exact manufacturer-published cm if present; do NOT auto-convert from inch when brand provides cm
+  const cmKey = colKey.replace(/_in$/, '_cm');
+  const brandCm = specs[cmKey];
+  if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
+    return {
+      both: `${num} in (${brandCm} cm)`,
+      inch: `${num} in`,
+      cm: `${brandCm} cm`,
+    };
+  }
+  return {
+    both: `${num} in`,
+    inch: `${num} in`,
+    cm: `${num} in (no cm published)`,
+  };
 }
 
 function formatWeightLb(val: unknown): string {
   if (val === null || val === undefined || val === '') return 'Not published';
   const num = Number(val);
   if (Number.isNaN(num)) return 'Not published';
-  const kg = (num * 0.453592).toFixed(1);
-  return `${num} lb (${kg} kg)`;
+  return `${num} lb`;
 }
 
 function formatCell(col: SpecColumn, val: unknown): string {
   if (val === null || val === undefined || val === '') return 'Not published';
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
-  if (col.unit === 'dimension_in') {
-    const d = formatDimensionIn(val);
-    return d ? d.both : 'Not published';
-  }
-  if (col.unit === 'weight_lb') {
-    return formatWeightLb(val);
-  }
+  if (col.unit === 'weight_lb') return formatWeightLb(val);
   return String(val);
 }
 
@@ -78,19 +88,9 @@ function buildFilterAttrs(item: ProductItem) {
   }
   return attrs;
 }
-function hasValidProductUrl(item: ProductItem): boolean {
-  return typeof item.product_url === 'string' && /^https?:\/\//i.test(item.product_url);
-}
-const showLinkCol = products.some(hasValidProductUrl);
 ---
 
 <div class="spec-framework" data-spec-table-root>
-  {isTestData && (
-    <div class="test-banner" role="note">
-      <strong>TEST DATA:</strong> {note || 'Mock rows used to verify the shared spec-table framework. Do not publish to preview.'}
-    </div>
-  )}
-
   <div class="spec-controls" role="region" aria-label="Filter and unit controls">
     {filterOptions.map((opt) => (
       <div class="spec-control-group">
@@ -131,13 +131,11 @@ const showLinkCol = products.some(hasValidProductUrl);
             <th scope="col">{col.label}</th>
           ))}
           <th scope="col">Source &amp; Checked</th>
-          {showLinkCol && <th scope="col">Link</th>}
         </tr>
       </thead>
       <tbody>
         {products.map((item) => {
           const filterAttrs = buildFilterAttrs(item);
-          const hasExactProductUrl = hasValidProductUrl(item);
           return (
             <tr data-spec-row {...filterAttrs}>
               <td>
@@ -146,9 +144,8 @@ const showLinkCol = products.some(hasValidProductUrl);
                 <code class="model-code">{item.model_number}</code>
               </td>
               {columns.map((col) => {
-                const raw = item.specs[col.key];
                 if (col.unit === 'dimension_in') {
-                  const d = formatDimensionIn(raw);
+                  const d = formatDimension(col.key, item.specs);
                   return (
                     <td
                       data-dim-cell={d ? '1' : undefined}
@@ -160,7 +157,7 @@ const showLinkCol = products.some(hasValidProductUrl);
                     </td>
                   );
                 }
-                const formatted = formatCell(col, raw);
+                const formatted = formatCell(col, item.specs[col.key]);
                 return (
                   <td>
                     {formatted === 'Not published' ? <span class="not-published">Not published</span> : formatted}
@@ -171,23 +168,6 @@ const showLinkCol = products.some(hasValidProductUrl);
                 <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a><br />
                 <span class="checked-date">{item.checked_date}</span>
               </td>
-              {showLinkCol && (
-                <td>
-                  {hasExactProductUrl ? (
-                    <a
-                      class="btn btn-primary spec-buy-btn"
-                      href={item.product_url!}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      data-track="product"
-                    >
-                      View product
-                    </a>
-                  ) : (
-                    <span class="not-published">No direct link</span>
-                  )}
-                </td>
-              )}
             </tr>
           );
         })}
@@ -234,16 +214,12 @@ const showLinkCol = products.some(hasValidProductUrl);
         });
       }
 
-      selects.forEach(function (sel) {
-        sel.addEventListener('change', applyFilters);
-      });
-
+      selects.forEach(function (sel) { sel.addEventListener('change', applyFilters); });
       unitBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           applyUnit(btn.getAttribute('data-unit-mode') || 'both');
         });
       });
-
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           selects.forEach(function (sel) { sel.value = ''; });

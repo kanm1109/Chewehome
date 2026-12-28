@@ -19,6 +19,8 @@ const guides = defineCollection({
     coverCaption: z.string().optional(),
     dataNotes: z.array(z.string()).optional(),
     quickAnswer: z.string().optional(),
+    quickAnswerBullets: z.array(z.string()).optional(),
+    quickAnswerFooter: z.string().optional(),
     specColumns: z
       .array(
         z.object({

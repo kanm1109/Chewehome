@@ -8,6 +8,7 @@ interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
+  ogImage?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -16,6 +17,7 @@ const {
   title,
   description = site.description,
   canonicalPath = Astro.url.pathname,
+  ogImage,
   ogType = 'website',
   jsonLd,
 } = Astro.props;
@@ -27,6 +29,7 @@ const activeNiches = site.niches.filter((n) =>
 
 const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
 const canonicalUrl = toCanonical(canonicalPath, site.siteOrigin);
+const ogImageUrl = ogImage ? toCanonical(ogImage, site.siteOrigin) : null;
 const currentPath = Astro.url.pathname;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -47,6 +50,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,10 +65,6 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
-
-    <div class="preview-banner" role="note">
-      <strong>Preview (noindex)</strong> — Published manufacturer specs only; not hands-on tested. No Amazon affiliate tags.
-    </div>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -121,13 +121,13 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <div>
             <div class="footer-brand">{site.name}</div>
             <p class="footer-note">
-              {site.tagline} By <strong>{site.name} Editorial Team</strong> — comparing published specs, not hands-on tested. Not enrolled in Amazon Associates.
+              {site.tagline} We compared published specs and have not tested these products.
             </p>
           </div>
           <div class="footer-col">
-            <h3>Published Niches</h3>
+            <h3>Explore</h3>
             <ul>
-              <li><a href={withBase('/blog/')} data-track="internal">All Published Guides</a></li>
+              <li><a href={withBase('/blog/')} data-track="internal">All Guides</a></li>
               {activeNiches.map((niche) => (
                 <li>
                   <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">{niche.name}</a>
@@ -147,8 +147,8 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 {site.name}. Branch <code>refactor/spec-framework</code> (noindex).</span>
-          <span>Zero Amazon tracking tags active.</span>
+          <span>© 2026 {site.name}.</span>
+          <span>No affiliate links are active.</span>
         </div>
       </div>
     </footer>

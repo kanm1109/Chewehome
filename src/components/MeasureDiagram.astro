@@ -7,110 +7,117 @@ const { type } = Astro.props;
 
 {type === 'under-sink' && (
   <div class="diagram-grid">
-    <!-- Diagram 1: Narrowest Width (W) -->
+    <!-- A: Narrowest Width Beside Pipe -->
     <figure class="measure-diagram">
-      <svg viewBox="0 0 640 340" role="img" aria-labelledby="d1-t d1-d">
-        <title id="d1-t">Diagram 1: Narrowest clear width beside drain pipe</title>
-        <desc id="d1-d">Front view of under-sink cabinet showing measurement A at the narrowest gap between the inner hinge/frame edge and the drain pipe or shutoff valve.</desc>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="da-t da-d">
+        <title id="da-t">A: Narrowest gap between pipe and cabinet wall</title>
+        <desc id="da-d">Front view of under-sink cabinet showing measurement A between the inner side wall or hinge and the closest drain pipe edge.</desc>
         <rect width="640" height="340" rx="12" fill="#F2EDE5" stroke="#E5DBCD" stroke-width="2" />
         <rect x="60" y="36" width="520" height="248" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
         <path d="M190 36 L450 36 L438 106 Q434 120 416 120 L224 120 Q206 120 202 106 Z" fill="#E5DBCD" stroke="#665A4F" stroke-width="2" />
         <rect x="308" y="120" width="24" height="104" fill="#CFC6B8" stroke="#665A4F" stroke-width="2" />
         <path d="M308 214 Q308 250 342 250 Q376 250 376 214 L376 188 L412 188 L412 208 L398 208 L398 220 Q398 268 342 268 Q286 268 286 220 Z" fill="#CFC6B8" stroke="#665A4F" stroke-width="2" />
-        <rect x="60" y="96" width="22" height="34" fill="#9A563B" />
-        <rect x="60" y="218" width="22" height="34" fill="#9A563B" />
-        <rect x="558" y="96" width="22" height="34" fill="#9A563B" />
-        <rect x="558" y="218" width="22" height="34" fill="#9A563B" />
-        <line x1="86" y1="235" x2="282" y2="235" stroke="#1E1B18" stroke-width="2.5" />
-        <polygon points="86,235 96,230 96,240" fill="#1E1B18" />
-        <polygon points="282,235 272,230 272,240" fill="#1E1B18" />
-        <rect x="132" y="219" width="104" height="30" rx="6" fill="#1E1B18" />
-        <text x="184" y="239" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">W · Narrowest</text>
-        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">1. Width (W): measure between hinge edge and pipe</text>
+        <line x1="66" y1="236" x2="282" y2="236" stroke="#1E1B18" stroke-width="2.5" />
+        <polygon points="66,236 76,231 76,241" fill="#1E1B18" />
+        <polygon points="282,236 272,231 272,241" fill="#1E1B18" />
+        <rect x="130" y="220" width="88" height="30" rx="6" fill="#1E1B18" />
+        <text x="174" y="240" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">A · Gap</text>
+        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">A. Narrowest gap beside the pipe</text>
       </svg>
-      <figcaption><strong>Diagram 1 — Width (W):</strong> Measure at the narrowest horizontal point between the inner face-frame/hinge edge and the pipe or P-trap. The opening must be wider than the table value.</figcaption>
+      <figcaption><strong>A. Width beside the pipe:</strong> Measure the narrowest horizontal gap between the cabinet wall (or face frame) and the drain pipe.</figcaption>
     </figure>
 
-    <!-- Diagram 2: Clear Height (H) + Tallest Bottle -->
+    <!-- B: Door Hinge & Face-Frame Protrusion -->
     <figure class="measure-diagram">
-      <svg viewBox="0 0 640 340" role="img" aria-labelledby="d2-t d2-d">
-        <title id="d2-t">Diagram 2: Clear interior height and tallest bottle</title>
-        <desc id="d2-d">Side cutaway comparing cabinet clear height from floor to bottom of sink basin against a low tray plus the tallest bottle placed inside it.</desc>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="db-t db-d">
+        <title id="db-t">B: Door hinge and face-frame protrusion</title>
+        <desc id="db-d">Front opening view highlighting left and right hinges that protrude inside the cabinet doorway and reduce the opening width for pulling a caddy out.</desc>
         <rect width="640" height="340" rx="12" fill="#F2EDE5" stroke="#E5DBCD" stroke-width="2" />
-        <rect x="60" y="36" width="520" height="248" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
-        <path d="M160 36 L480 36 L468 112 Q462 126 446 126 L194 126 Q178 126 172 112 Z" fill="#E5DBCD" stroke="#665A4F" stroke-width="2" />
-        <!-- Low tray + bottle -->
-        <rect x="170" y="242" width="150" height="40" rx="4" fill="#E5DBCD" stroke="#1E1B18" stroke-width="2" />
-        <text x="245" y="266" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1E1B18">Low tray (4.3–5.3 in)</text>
-        <rect x="225" y="150" width="40" height="92" rx="4" fill="#9A563B" opacity="0.22" stroke="#9A563B" stroke-width="2" stroke-dasharray="5 3" />
-        <text x="245" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7F442D">Bottle</text>
-        <!-- Vertical height arrow -->
-        <line x1="430" y1="128" x2="430" y2="281" stroke="#4A6654" stroke-width="2.5" />
-        <polygon points="430,128 425,138 435,138" fill="#4A6654" />
-        <polygon points="430,281 425,271 435,271" fill="#4A6654" />
-        <rect x="382" y="190" width="96" height="30" rx="6" fill="#4A6654" />
-        <text x="430" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#FAF8F4">H · Clear</text>
-        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">2. Height (H): floor to sink bowl, plus tallest bottle</text>
+        <rect x="80" y="40" width="480" height="244" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
+        <!-- Inner frame lip -->
+        <rect x="80" y="40" width="30" height="244" fill="#E5DBCD" stroke="#665A4F" stroke-width="1.5" />
+        <rect x="530" y="40" width="30" height="244" fill="#E5DBCD" stroke="#665A4F" stroke-width="1.5" />
+        <!-- Hinges -->
+        <rect x="110" y="88" width="28" height="44" rx="3" fill="#9A563B" />
+        <rect x="110" y="196" width="28" height="44" rx="3" fill="#9A563B" />
+        <rect x="502" y="88" width="28" height="44" rx="3" fill="#9A563B" />
+        <rect x="502" y="196" width="28" height="44" rx="3" fill="#9A563B" />
+        <!-- Pull-out arrow -->
+        <line x1="142" y1="162" x2="498" y2="162" stroke="#9A563B" stroke-width="2.5" stroke-dasharray="6 4" />
+        <polygon points="142,162 152,157 152,167" fill="#9A563B" />
+        <polygon points="498,162 488,157 488,167" fill="#9A563B" />
+        <rect x="234" y="146" width="172" height="30" rx="6" fill="#9A563B" />
+        <text x="320" y="166" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FAF8F4">B · Hinge Opening</text>
+        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">B. Account for hinges &amp; frame lip</text>
       </svg>
-      <figcaption><strong>Diagram 2 — Height (H):</strong> Low trays (~4.3–5.3 in / 10.9–13.5 cm) do <strong>not</strong> include bottle height. Measure your tallest bottle standing inside the tray against the sink bowl bottom.</figcaption>
+      <figcaption><strong>B. Door hinge clearance:</strong> Measure past protruding hinges and face-frame lips so a caddy slides straight out without catching.</figcaption>
     </figure>
 
-    <!-- Diagram 3: Depth (D) & Closed Door + Basket Extension -->
+    <!-- C: Depth With Closed Door -->
     <figure class="measure-diagram">
-      <svg viewBox="0 0 640 340" role="img" aria-labelledby="d3-t d3-d">
-        <title id="d3-t">Diagram 3: Interior depth with closed door and hanging basket</title>
-        <desc id="d3-d">Side view showing usable interior depth from the back wall to the closed cabinet door, including dashed extension illustrating the RollOut hanging basket total depth of 21.3 inches.</desc>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="dc-t dc-d">
+        <title id="dc-t">C: Interior depth with closed door</title>
+        <desc id="dc-d">Side cutaway showing usable depth from back wall to inner face of closed door, plus dashed extension for hanging baskets like RollOut 8 inch at 21.3 in.</desc>
         <rect width="640" height="340" rx="12" fill="#F2EDE5" stroke="#E5DBCD" stroke-width="2" />
         <rect x="90" y="36" width="460" height="248" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
-        <!-- Back wall label -->
         <text x="72" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#665A4F" transform="rotate(-90 72 160)">Back Wall</text>
-        <!-- Closed door -->
         <rect x="546" y="36" width="14" height="248" fill="#665A4F" />
         <text x="578" y="160" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#665A4F" transform="rotate(90 578 160)">Closed Door</text>
-        <!-- Caddy body -->
         <rect x="120" y="206" width="286" height="74" rx="5" fill="#E5DBCD" stroke="#1E1B18" stroke-width="2" />
-        <text x="263" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Base Depth (D)</text>
-        <!-- Attached hanging basket extension -->
+        <text x="263" y="248" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#1E1B18">Caddy Depth (D)</text>
         <rect x="406" y="206" width="84" height="58" rx="4" fill="#F8EFE9" stroke="#9A563B" stroke-width="2" stroke-dasharray="5 3" />
         <text x="448" y="238" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" fill="#7F442D">+ Basket</text>
-        <!-- Depth arrow -->
         <line x1="96" y1="158" x2="542" y2="158" stroke="#1E1B18" stroke-width="2.5" />
         <polygon points="96,158 106,153 106,163" fill="#1E1B18" />
         <polygon points="542,158 532,153 532,163" fill="#1E1B18" />
         <rect x="234" y="142" width="170" height="30" rx="6" fill="#1E1B18" />
-        <text x="319" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FAF8F4">D · Back wall → Door</text>
-        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">3. Depth (D): include hanging basket (21.3 in on RollOut 8")</text>
+        <text x="319" y="162" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FAF8F4">C · Closed-door D</text>
+        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">C. Depth from back wall to closed door</text>
       </svg>
-      <figcaption><strong>Diagram 3 — Depth (D):</strong> Measure from the back wall to the inner face of the closed door. For YouCopia RollOut 8", depth reaches <strong>21.3 in (54.1 cm)</strong> when the hanging basket is attached.</figcaption>
+      <figcaption><strong>C. Depth with door closed:</strong> Measure from the back wall to the inside face of the closed door. For YouCopia RollOut 8", include the attached basket (<strong>21.3 in</strong>).</figcaption>
     </figure>
 
-    <!-- Diagram 4: Top-Down Obstacles & Valve Access -->
+    <!-- D: Clear Height + Tallest Bottle (Draft A-E placeholder) -->
     <figure class="measure-diagram">
-      <svg viewBox="0 0 640 340" role="img" aria-labelledby="d4-t d4-d">
-        <title id="d4-t">Diagram 4: Overhead layout of hinges, valves, and drain pipe</title>
-        <desc id="d4-d">Top-down floor plan of an under-sink cabinet marking left and right door hinges, centered drain pipe, rear shutoff valves, and usable side bay footprints.</desc>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="dd-t dd-d">
+        <title id="dd-t">D: Clear height under sink bowl and tallest bottle</title>
+        <desc id="dd-d">Side cutaway comparing cabinet clear height from floor to lowest point of sink bowl against a low tray plus the tallest bottle placed inside it.</desc>
         <rect width="640" height="340" rx="12" fill="#F2EDE5" stroke="#E5DBCD" stroke-width="2" />
-        <rect x="80" y="36" width="480" height="248" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
-        <!-- Rear shutoff valves -->
-        <circle cx="250" cy="64" r="11" fill="#9A563B" />
-        <circle cx="390" cy="64" r="11" fill="#9A563B" />
-        <text x="320" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7F442D">Shutoff valves</text>
-        <!-- Center drain/disposal zone -->
-        <circle cx="320" cy="146" r="38" fill="#CFC6B8" stroke="#665A4F" stroke-width="2" />
-        <text x="320" y="150" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1E1B18">Drain</text>
-        <!-- Left & right side bays -->
-        <rect x="108" y="96" width="142" height="156" rx="6" fill="#EDF2EE" stroke="#4A6654" stroke-width="2" stroke-dasharray="6 4" />
-        <text x="179" y="178" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2F473B">Left bay</text>
-        <rect x="390" y="96" width="142" height="156" rx="6" fill="#EDF2EE" stroke="#4A6654" stroke-width="2" stroke-dasharray="6 4" />
-        <text x="461" y="178" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2F473B">Right bay</text>
-        <!-- Hinges on front edge -->
-        <rect x="80" y="256" width="28" height="28" fill="#9A563B" />
-        <rect x="532" y="256" width="28" height="28" fill="#9A563B" />
-        <text x="150" y="276" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#665A4F">Hinge</text>
-        <text x="490" y="276" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#665A4F">Hinge</text>
-        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">4. Top-down plan: hinges, drain, and valve access</text>
+        <rect x="60" y="36" width="520" height="248" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
+        <path d="M160 36 L480 36 L468 112 Q462 126 446 126 L194 126 Q178 126 172 112 Z" fill="#E5DBCD" stroke="#665A4F" stroke-width="2" />
+        <rect x="170" y="242" width="150" height="40" rx="4" fill="#E5DBCD" stroke="#1E1B18" stroke-width="2" />
+        <text x="245" y="266" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1E1B18">Low tray (4.3–5.3 in)</text>
+        <rect x="225" y="150" width="40" height="92" rx="4" fill="#9A563B" opacity="0.22" stroke="#9A563B" stroke-width="2" stroke-dasharray="5 3" />
+        <text x="245" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7F442D">Bottle</text>
+        <line x1="430" y1="128" x2="430" y2="281" stroke="#4A6654" stroke-width="2.5" />
+        <polygon points="430,128 425,138 435,138" fill="#4A6654" />
+        <polygon points="430,281 425,271 435,271" fill="#4A6654" />
+        <rect x="372" y="190" width="116" height="30" rx="6" fill="#4A6654" />
+        <text x="430" y="210" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="#FAF8F4">D · Clear Height</text>
+        <text x="320" y="314" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">D. Clear height including your tallest bottle</text>
       </svg>
-      <figcaption><strong>Diagram 4 — Overhead Plan:</strong> Map both side bays, door hinges protruding into the opening, and keep shutoff valves accessible by hand without moving heavy items.</figcaption>
+      <figcaption><strong>D. Height under sink bowl:</strong> Published height on low trays (4.3–5.3 in) does not include bottles. Measure your tallest bottle standing inside the tray.</figcaption>
+    </figure>
+
+    <!-- E: Rear Valves & Pipe Layout (Top-Down) -->
+    <figure class="measure-diagram diagram-span-2">
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="de-t de-d">
+        <title id="de-t">E: Overhead layout of shutoff valves and side bays</title>
+        <desc id="de-d">Top-down plan showing rear shutoff valves, centered drain zone, and usable left and right floor bays.</desc>
+        <rect width="640" height="280" rx="12" fill="#F2EDE5" stroke="#E5DBCD" stroke-width="2" />
+        <rect x="80" y="30" width="480" height="200" fill="#FFFDF9" stroke="#1E1B18" stroke-width="3" />
+        <circle cx="250" cy="56" r="10" fill="#9A563B" />
+        <circle cx="390" cy="56" r="10" fill="#9A563B" />
+        <text x="320" y="60" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#7F442D">Shutoff valves</text>
+        <circle cx="320" cy="128" r="34" fill="#CFC6B8" stroke="#665A4F" stroke-width="2" />
+        <text x="320" y="132" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="#1E1B18">Drain</text>
+        <rect x="108" y="84" width="142" height="126" rx="6" fill="#EDF2EE" stroke="#4A6654" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="179" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2F473B">Left bay</text>
+        <rect x="390" y="84" width="142" height="126" rx="6" fill="#EDF2EE" stroke="#4A6654" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="461" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700" fill="#2F473B">Right bay</text>
+        <text x="320" y="258" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600" fill="#1E1B18">E. Keep rear shutoff valves easy to reach</text>
+      </svg>
+      <figcaption><strong>E. Valve access &amp; floor plan:</strong> Map both side bays from above and leave shutoff valves accessible without unloading heavy supplies.</figcaption>
     </figure>
   </div>
 )}

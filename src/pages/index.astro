@@ -11,66 +11,40 @@ const activeNiches = site.niches.filter((n) =>
 );
 ---
 
-<BaseLayout title={site.name} description={site.description} canonicalPath="/">
+<BaseLayout
+  title={site.name}
+  description={site.description}
+  canonicalPath="/"
+  ogImage="/images/under-sink-cover.webp"
+>
   <section class="hero-editorial">
     <div class="container">
       <div class="hero-inner">
-        <span class="eyebrow">Published Spec Comparisons</span>
+        <span class="eyebrow">Small-Home Guides</span>
         <h1>Small-home products that fit, <em>compared by published specs</em></h1>
         <p class="hero-lead">
-          We compare manufacturer dimensions, compatibility limits, and documented safety notes across three equal focus areas: Kitchen &amp; Pantry, Small-Space Gardening, and Renter-Friendly. No hands-on testing claims, no AI product images, and no Amazon tracking tags.
+          We compared published specs and have not tested these products. Check exact widths, depths, heights, and weight limits before you buy.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/blog/')} data-track="internal">Browse Published Guides</a>
-          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">Methodology &amp; Disclosure</a>
+          <a class="btn btn-primary" href={withBase('/guides/under-sink-organization/')} data-track="internal">Read Under-Sink Guide</a>
+          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">About Chewehome</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Only niches with >= 1 published (non-draft) guide are shown -->
-  <section class="section" aria-labelledby="niches-heading">
-    <div class="container">
-      <div class="section-head-center">
-        <span class="eyebrow">Active Focus Areas</span>
-        <h2 id="niches-heading">Published niches</h2>
-        <p style="margin-bottom: 0; color: var(--taupe);">
-          A niche appears here only after at least one guide passes spec verification and leaves draft status. Currently showing {activeNiches.length} of {site.niches.length} focus areas.
-        </p>
-      </div>
-      <div class="grid-3">
-        {activeNiches.map((niche) => {
-          const count = publishedGuides.filter((g) => g.data.category === niche.slug).length;
-          return (
-            <article class="card">
-              <div class="card-body">
-                <span class="pill">{count} {count === 1 ? 'guide' : 'guides'} published</span>
-                <h3 class="card-title">
-                  <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">{niche.name}</a>
-                </h3>
-                <p class="card-text">{niche.shortDescription}</p>
-                <div class="card-meta">
-                  <span>Active niche</span>
-                  <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">View guides →</a>
-                </div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-linen" aria-labelledby="guides-heading">
+  <section class="section" aria-labelledby="guides-heading">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Published Guides</span>
-          <h2 id="guides-heading" style="margin-bottom: 0;">Framework demonstration</h2>
+          <span class="eyebrow">Latest Guides</span>
+          <h2 id="guides-heading" style="margin-bottom: 0;">Compare dimensions before buying</h2>
         </div>
-        <a href={withBase('/blog/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-          View all ({publishedGuides.length}) →
-        </a>
+        {activeNiches.length > 0 && (
+          <a href={withBase('/blog/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
+            View all →
+          </a>
+        )}
       </div>
       <div class="grid-3">
         {publishedGuides.map((guide) => (
@@ -82,27 +56,6 @@ const activeNiches = site.niches.filter((n) =>
             updatedDate={guide.data.updatedDate}
           />
         ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="standards-heading">
-    <div class="container" style="max-width: 780px;">
-      <div class="section-head-center">
-        <span class="eyebrow">Three Equal Pillars</span>
-        <h2 id="standards-heading">Our scope &amp; editorial standard</h2>
-      </div>
-      <div class="grid-3">
-        {site.niches.map((niche) => {
-          const isLive = publishedGuides.some((g) => g.data.category === niche.slug);
-          return (
-            <div class="sidebar-card">
-              <span class="pill">{isLive ? 'Active' : 'In draft'}</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--charcoal);">{niche.name}</h3>
-              <p style="font-size: 0.85rem; margin-bottom: 0; color: var(--taupe);">{niche.safetyFocus}</p>
-            </div>
-          );
-        })}
       </div>
     </div>
   </section>
