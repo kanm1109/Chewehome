@@ -376,6 +376,14 @@ const tocItems = [
               {(data.safetyLimits ?? []).map((item) => (
                 <div class="safety-note" style="margin-bottom: 0;">
                   <strong>{item.label}:</strong> {item.detail}
+                  {item.sourceUrl && (
+                    <>
+                      {' '}
+                      <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                        {item.sourceName ?? 'Source'} ↗
+                      </a>
+                    </>
+                  )}
                 </div>
               ))}
             </div>

@@ -57,10 +57,10 @@ function formatDimension(
       const n1 = Number(stackedMatch[1]);
       const n2 = Number(stackedMatch[2]);
       const label = stackedMatch[3].trim();
-      const approx = `≈${toApproxCm(n1)} (${toApproxCm(n2)}) cm`;
+      const approx = `≈${toApproxCm(n1)} cm\n(${toApproxCm(n2)} ${label})`;
       return {
-        both: `${n1} in (${n2} ${label}) / ${approx}`,
-        inch: `${n1} in (${n2} ${label})`,
+        both: `${n1} in (${n2} ${label})\n≈${toApproxCm(n1)} (${toApproxCm(n2)}) cm`,
+        inch: `${n1} in\n(${n2} ${label})`,
         cm: approx,
       };
     }
