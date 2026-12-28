@@ -7,7 +7,7 @@
       "model": "CupboardStore Easy-Access Storage Caddy",
       "model_number": "85197",
       "specs": {
-        "width_group": "6.75-7.9 in wide",
+        "width_group": "6.75–7.9 in wide",
         "width_in": 6.75,
         "width_cm": 17.1,
         "depth_in": 18.2,
@@ -31,7 +31,7 @@
       "model": "SinkSuite Cleaning Caddy",
       "model_number": "",
       "specs": {
-        "width_group": "6.75-7.9 in wide",
+        "width_group": "6.75–7.9 in wide",
         "width_in": 7.5,
         "width_cm": null,
         "depth_in": 15.0,
@@ -43,7 +43,7 @@
         "wheels": "No"
       },
       "best_for": "Carrying heavy cleaning bottles from room to room in a shallower cabinet with a 20 lb published limit.",
-      "skip_if": "you want rolling wheels or have less than 12.3 in of height under the sink basin.",
+      "skip_if": "you want rolling wheels or have 12.3 in or less of height under the sink basin.",
       "data_note": "YouCopia's 2023 press release listed width as 8.0 in; this table uses the 2025 figure of 7.5 in.",
       "source_url": "https://youcopia.com/blogs/press-releases/free-up-valuable-under-sink-space-with-youcopia%C2%AE-organizers-1",
       "checked_date": "2026-12-28",
@@ -55,7 +55,7 @@
       "model": "RollOut Under Sink Caddy 8\"",
       "model_number": "",
       "specs": {
-        "width_group": "6.75-7.9 in wide",
+        "width_group": "6.75–7.9 in wide",
         "width_in": 7.7,
         "width_cm": null,
         "depth_in": 16.4,
@@ -79,7 +79,7 @@
       "model": "CupboardStore 2-Tier Storage Caddy",
       "model_number": "8500001",
       "specs": {
-        "width_group": "6.75-7.9 in wide",
+        "width_group": "6.75–7.9 in wide",
         "width_in": 7.9,
         "width_cm": 20,
         "depth_in": 18.5,
@@ -91,7 +91,7 @@
         "wheels": "Yes"
       },
       "best_for": "An 8 in gap when you want two rolling storage levels instead of one low tray.",
-      "skip_if": "your cabinet is shallower than 18.5 in or lower than 13.2 in beneath the sink basin.",
+      "skip_if": "your cabinet is 18.5 in or less deep or 13.2 in or less beneath the sink basin.",
       "data_note": "",
       "source_url": "https://us.josephjoseph.com/products/cupboardstore-2-tier-easy-access-storage-caddy-stone",
       "checked_date": "2026-12-28",
@@ -114,7 +114,7 @@
         "tiers": "2",
         "wheels": "No (slide-out bins)"
       },
-      "best_for": "Shallow cabinets needing two levels of slide-out access in a 9 in wide bay.",
+      "best_for": "gaps wider than 9 in when you want two slide-out levels in a shallow cabinet.",
       "skip_if": "your gap is 9 in or narrower, or you need a published weight rating.",
       "data_note": "Non-slip silicone pads and slide-out bins. Availability not confirmed on the brand site when checked.",
       "source_url": "https://www.sevilleclassics.com/products/2-tier-acacia-sliding-baskets",

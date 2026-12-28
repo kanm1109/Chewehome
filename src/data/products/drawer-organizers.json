@@ -85,7 +85,7 @@
         "group": "expandable depth",
         "min_width_in": 6.7,
         "max_width_in": 6.7,
-        "depth_in": "13.5-21.6",
+        "depth_in": "13.5–21.6",
         "height_in": 2.2,
         "min_drawer_height_in": null,
         "rotatable": false
@@ -106,7 +106,7 @@
         "group": "expandable depth",
         "min_width_in": 13.0,
         "max_width_in": 13.0,
-        "depth_in": "13.5-21.6",
+        "depth_in": "13.5–21.6",
         "height_in": 2.2,
         "min_drawer_height_in": null,
         "rotatable": false
@@ -238,7 +238,7 @@
         "group": "deep drawer",
         "min_width_in": 6,
         "max_width_in": 6,
-        "depth_in": "21.65-24.90",
+        "depth_in": "21.65–24.90",
         "height_in": 4,
         "min_drawer_height_in": null,
         "rotatable": false

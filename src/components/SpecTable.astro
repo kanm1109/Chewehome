@@ -76,15 +76,16 @@ function formatDimension(
     return { both: `${clean} in`, inch: `${clean} in`, cm: `${clean} in` };
   }
 
-  // Range strings like "13.5-21.6" or "21.65-24.90"
-  if (typeof val === 'string' && val.includes('-')) {
-    const clean = val.trim();
-    const parts = clean.split('-').map((p) => Number(p.trim()));
+  // Range strings like "13.5–21.6" or "21.65-24.90"
+  if (typeof val === 'string' && /[-–]/.test(val)) {
+    const raw = val.trim();
+    const clean = raw.replace(/-/g, '–');
+    const parts = raw.split(/[-–]/).map((p) => Number(p.trim()));
     if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
       return {
-        both: `${clean} in (${String(brandCm).trim()} cm)`,
+        both: `${clean} in (${String(brandCm).trim().replace(/-/g, '–')} cm)`,
         inch: `${clean} in`,
-        cm: `${String(brandCm).trim()} cm`,
+        cm: `${String(brandCm).trim().replace(/-/g, '–')} cm`,
       };
     }
     if (parts.length === 2 && !parts.some(Number.isNaN)) {

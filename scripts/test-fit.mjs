@@ -188,4 +188,39 @@ assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 4), true);
 assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 6), true);
 assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 5.5), false, 'HC Companies must reject 5.5 in');
 
-console.log('[test-fit] OK — drawer, pantry, lazy-susan, grow-lights (9 listed / 3 Not stated), and railing-planters (9 models, discrete/inclusive) verified.');
+// 7. Automated guard: best_for ("Fits:") must NOT cite a number equal to the product's own width/depth
+// as a fitting gap/bay/cabinet size (e.g. "9 in wide bay" or "12 in cabinets" without "wider than"/"larger than"/"over")
+const spaceFiles = [
+  'under-sink-organization.json',
+  'lazy-susan-turntables.json',
+  'drawer-organizers.json',
+  'pantry-bins-by-shelf-depth.json',
+];
+const badFits = [];
+const spaceWordRe = /(?:^|[\s,(])(\d+(?:\.\d+)?)\s*in(?:\s+wide)?\s+(?:gap|bay|cabinet|cabinets|drawer|drawers|shelf|shelves)\b/gi;
+for (const file of spaceFiles) {
+  const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'src/data/products', file), 'utf-8'));
+  for (const p of data.products) {
+    const text = p.best_for || '';
+    const dims = [
+      p.specs.width_in,
+      p.specs.min_width_in,
+      p.specs.depth_in,
+    ]
+      .filter((v) => typeof v === 'number' && !Number.isNaN(v))
+      .map(Number);
+
+    for (const m of text.matchAll(spaceWordRe)) {
+      const val = Number(m[1]);
+      const prefix = text.slice(Math.max(0, m.index - 18), m.index).toLowerCase();
+      // Skip safe qualifiers like "wider than ", "larger than ", "over ", "more than ", "at least "
+      if (/(?:wider than|larger than|deeper than|over|more than|at least)\s*$/.test(prefix)) continue;
+      if (dims.includes(val)) {
+        badFits.push(`${file} :: ${p.brand} ${p.model}: "${m[0].trim()}" equals product dimension ${val} in`);
+      }
+    }
+  }
+}
+assert.equal(badFits.length, 0, `best_for cites exact product dimension as a fitting space:\n  - ${badFits.join('\n  - ')}`);
+
+console.log('[test-fit] OK — drawer, pantry, lazy-susan, grow-lights (9 listed / 3 Not stated), railing-planters, and Fits contradiction guard verified.');

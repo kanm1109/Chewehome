@@ -1336,6 +1336,17 @@ thead .col-sticky-model {
   object-fit: cover;
   display: block;
 }
+.card-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--linen);
+}
+.card-thumb-fallback img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
 
 
 

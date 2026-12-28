@@ -32,7 +32,7 @@ const orgSchema = {
         <span class="eyebrow">Small-Home Guides</span>
         <h1>Small-home products that fit, <em>compared by published specs</em></h1>
         <p class="hero-lead">
-          We compared published specs and have not tested these products. Check exact widths, depths, heights, and weight limits before you buy.
+          Measure your space, then see which products fit. We compare published sizes, rail widths, and weight limits, with a source for every number.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={withBase('/guides/under-sink-organization/')}>Read Under-Sink Guide</a>
@@ -46,7 +46,6 @@ const orgSchema = {
     <div class="container">
       <div class="section-head">
         <h2>Browse by category</h2>
-        <p>Categories appear here once they have published guides.</p>
       </div>
       <div class="grid-3">
         {activeNiches.map((niche) => (
@@ -65,7 +64,6 @@ const orgSchema = {
     <div class="container">
       <div class="section-head">
         <h2>Published Guides</h2>
-        <p>Every guide compares manufacturer specifications directly with source links.</p>
       </div>
       <div class="grid-3">
         {publishedGuides.map((guide) => (
