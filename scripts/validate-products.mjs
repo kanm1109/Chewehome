@@ -35,10 +35,13 @@ function validateFile(filePath) {
 
   data.products.forEach((item, idx) => {
     const label = `${rel} -> products[${idx}]`;
-    for (const key of ['brand', 'model', 'model_number']) {
+    for (const key of ['brand', 'model']) {
       if (typeof item[key] !== 'string' || !item[key].trim()) {
         errors.push(`${label}: Missing or empty required string "${key}"`);
       }
+    }
+    if (typeof item.model_number !== 'string') {
+      errors.push(`${label}: Required string field "model_number" must be a string (use "" if not published)`);
     }
     if (!item.specs || typeof item.specs !== 'object' || Array.isArray(item.specs)) {
       errors.push(`${label}: Missing required object "specs"`);

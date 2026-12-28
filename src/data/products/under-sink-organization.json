@@ -29,7 +29,7 @@
     {
       "brand": "YouCopia",
       "model": "SinkSuite Cleaning Caddy",
-      "model_number": "Not published",
+      "model_number": "",
       "specs": {
         "width_group": "6.75-7.9 in wide",
         "width_in": 7.5,
@@ -53,7 +53,7 @@
     {
       "brand": "YouCopia",
       "model": "RollOut Under Sink Caddy 8\"",
-      "model_number": "Not published",
+      "model_number": "",
       "specs": {
         "width_group": "6.75-7.9 in wide",
         "width_in": 7.7,
@@ -153,18 +153,18 @@
       "specs": {
         "width_group": "9 in and wider",
         "width_in": 13.25,
-        "width_cm": 33.655,
+        "width_cm": 33.7,
         "depth_in": 17.75,
-        "depth_cm": 45.085,
+        "depth_cm": 45.1,
         "height_in": 8.875,
-        "height_cm": 22.543,
+        "height_cm": 22.5,
         "max_load_lb": null,
         "tiers": "1",
         "wheels": "No"
       },
       "best_for": "Wide bays where you want one lift-out divided carry tote with higher side walls.",
       "skip_if": "Skip if your side gap is 13.25 in or narrower, or if you want rolling wheels.",
-      "data_note": "Manufacturer lists dimensions as L × W × H (45.085 × 33.655 × 22.543 cm); this table treats L as depth.",
+      "data_note": "Manufacturer lists dimensions as L × W × H (45.1 × 33.7 × 22.5 cm, rounded to 1 decimal place); this table treats L as depth.",
       "source_url": "https://www.sterilite.com/product/divided-ultra-caddy/",
       "checked_date": "2026-12-28",
       "sold_on_amazon_us": false,

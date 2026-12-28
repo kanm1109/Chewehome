@@ -27,23 +27,49 @@ interface Props {
 
 const { columns, products } = Astro.props;
 
+function roundOneDecimal(val: number): string {
+  return String(Number(val.toFixed(1)));
+}
+
 function formatDimension(
   colKey: string,
   specs: Record<string, string | number | boolean | null | undefined>
 ): { both: string; inch: string; cm: string } | null {
   const val = specs[colKey];
   if (val === null || val === undefined || val === '') return null;
+
+  // Support range strings like "13.5-21.6"
+  if (typeof val === 'string' && val.includes('-')) {
+    const clean = val.trim();
+    const cmKey = colKey.replace(/_in$/, '_cm');
+    const brandCm = specs[cmKey];
+    if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
+      return {
+        both: `${clean} in (${String(brandCm).trim()} cm)`,
+        inch: `${clean} in`,
+        cm: `${String(brandCm).trim()} cm`,
+      };
+    }
+    return {
+      both: `${clean} in`,
+      inch: `${clean} in`,
+      cm: `${clean} in (no cm published)`,
+    };
+  }
+
   const num = Number(val);
   if (Number.isNaN(num)) return null;
 
-  // Use exact manufacturer-published cm if present; do NOT auto-convert from inch when brand provides cm
+  // Use manufacturer-published cm rounded to 1 decimal place when present
   const cmKey = colKey.replace(/_in$/, '_cm');
   const brandCm = specs[cmKey];
   if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
+    const cmNum = Number(brandCm);
+    const cmStr = Number.isNaN(cmNum) ? String(brandCm) : roundOneDecimal(cmNum);
     return {
-      both: `${num} in (${brandCm} cm)`,
+      both: `${num} in (${cmStr} cm)`,
       inch: `${num} in`,
-      cm: `${brandCm} cm`,
+      cm: `${cmStr} cm`,
     };
   }
   return {
@@ -140,8 +166,13 @@ function buildFilterAttrs(item: ProductItem) {
             <tr data-spec-row {...filterAttrs}>
               <td>
                 <strong>{item.brand}</strong><br />
-                <span>{item.model}</span><br />
-                <code class="model-code">{item.model_number}</code>
+                <span>{item.model}</span>
+                {item.model_number && item.model_number.trim() && item.model_number !== 'Not published' && (
+                  <>
+                    <br />
+                    <code class="model-code">{item.model_number}</code>
+                  </>
+                )}
               </td>
               {columns.map((col) => {
                 if (col.unit === 'dimension_in') {
