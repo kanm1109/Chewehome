@@ -1060,7 +1060,7 @@ main { padding-bottom: 2rem; }
 .spec-count { font-size: 0.85rem; color: var(--taupe); margin: 0 0 0.65rem; font-weight: 600; }
 
 .spec-table { min-width: 820px; }
-.model-code { font-size: 0.76rem; background: var(--linen); padding: 0.12rem 0.38rem; border-radius: 4px; color: var(--charcoal-soft); }
+.model-code { font-size: 0.76rem; background: var(--linen); padding: 0.12rem 0.38rem; border-radius: 4px; color: var(--charcoal-soft); overflow-wrap: anywhere; word-break: break-word; display: inline-block; max-width: 100%; }
 .not-published { color: var(--taupe); font-style: italic; font-size: 0.83rem; }
 .checked-date { font-size: 0.76rem; color: var(--taupe); }
 .source-note { font-size: 0.74rem; color: var(--charcoal-soft); font-weight: 600; }
