@@ -9,7 +9,9 @@ Every published buying guide on Kaliolab Home follows this structure so readers 
    - Closing sentence stating what does **not** fit any listed model when applicable.
    - When ranges can be computed directly from `src/data/products/{slug}.json` (e.g., rotatable or expandable trays), generate the Quick Answer bullets by code from the JSON data.
 2. **How to Measure** (`#measure-diagram`)
-   - Inline labeled SVG diagrams using the shared `.dg` CSS class (`var(--cream)` card background, `var(--accent)` terracotta callouts, `#e8f0ec` / `#4d6b5f` dashed target zones, shared `<defs>` placed once per page).
+   - Inline labeled SVG diagrams using the shared `.dg` CSS class (`var(--cream)` card background, `var(--accent)` terracotta callouts, `#e8f0ec` / `#4d6b5f` dashed target zones).
+   - **Markers:** Each `<svg>` must contain its own `<defs><marker id="...">` with a **unique `id` per diagram** (e.g., `ar-us-a`, `ar-gl-b`). Never put `marker-start` or `marker-end` in shared CSS (such as `.dg .m`), because CSS overrides SVG presentation attributes and drops arrowheads on pages that lack that marker ID.
+   - **Verification:** For every new article, capture screenshots and visually inspect **every diagram** at both **`375px`** and **`1280px`** before reporting completion.
    - One short plain-English caption beneath each diagram explaining exactly what edge-to-edge distance to measure.
 3. **Comparison Table** (`#spec-table`)
    - Rendered via `SpecTable.astro` from `src/data/products/{slug}.json`.
