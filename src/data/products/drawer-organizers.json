@@ -1,0 +1,255 @@
+{
+  "guide_slug": "drawer-organizers",
+  "test_data": false,
+  "group_order": [
+    "expandable width",
+    "expandable depth",
+    "fixed",
+    "deep drawer"
+  ],
+  "group_labels": {
+    "expandable width": "Expandable width trays",
+    "expandable depth": "Expandable depth trays",
+    "fixed": "Fixed-size & rotatable trays",
+    "deep drawer": "Deep drawer peg organizer (separate category)"
+  },
+  "products": [
+    {
+      "brand": "Joseph Joseph",
+      "model": "DrawerStore Expandable Cutlery Tray",
+      "model_number": "85042",
+      "specs": {
+        "group": "expandable width",
+        "min_width_in": 11.5,
+        "max_width_in": 19,
+        "depth_in": 15,
+        "height_in": 2.09,
+        "min_drawer_height_in": null,
+        "rotatable": false
+      },
+      "best_for": "Standard cutlery drawers between 11.5 and 19 in wide when you need side wings that expand to fill the width.",
+      "skip_if": "Skip if your interior drawer width is narrower than 11.5 in or your drawer depth is under 15 in.",
+      "data_note": "Brand does not publish a minimum drawer height; allow extra clearance above 2.09 in for utensils resting inside.",
+      "source_url": "https://us.josephjoseph.com/products/drawerstore-expanding-organiser-gray",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "DrawerStore Expanding Cutlery, Utensil Organizer",
+      "model_number": "85166",
+      "specs": {
+        "group": "expandable width",
+        "min_width_in": 12.5,
+        "max_width_in": 22.01,
+        "depth_in": 15.75,
+        "height_in": 2.25,
+        "min_drawer_height_in": 3.25,
+        "rotatable": false
+      },
+      "best_for": "Wider drawers (12.5 to 22.01 in) holding both cutlery and longer kitchen utensils with at least 3.25 in of clear height.",
+      "skip_if": "Skip if your drawer is narrower than 12.5 in, shallower than 15.75 in, or lower than 3.25 in inside.",
+      "data_note": "Brand specifies a minimum drawer height of 3.25 in.",
+      "source_url": "https://us.josephjoseph.com/products/drawerstore-expanding-cutlery-utensil-gadgets-organiser-gray?variant=32827101315150",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Seville Classics",
+      "model": "5-Compartment Expandable Acacia Utensil Organizer",
+      "model_number": "BMB17129B",
+      "specs": {
+        "group": "expandable width",
+        "min_width_in": 13,
+        "max_width_in": 23,
+        "depth_in": 18,
+        "height_in": 2.5,
+        "min_drawer_height_in": null,
+        "rotatable": false
+      },
+      "best_for": "Deep, wide kitchen drawers (13 to 23 in wide and at least 18 in deep) where you want the widest expansion range in this group.",
+      "skip_if": "Skip if your drawer depth is under 18 in or your width is under 13 in.",
+      "data_note": "Brand does not publish a minimum drawer height; check utensil height above the 2.5 in tray wall.",
+      "source_url": "https://www.sevilleclassics.com/products/5-compartment-expandable-acacia-utensil-organizer",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "YouCopia",
+      "model": "DrawerFit Expandable Utensil Tray, Small",
+      "model_number": "",
+      "specs": {
+        "group": "expandable depth",
+        "min_width_in": 6.7,
+        "max_width_in": 6.7,
+        "depth_in": "13.5-21.6",
+        "height_in": 2.2,
+        "min_drawer_height_in": null,
+        "rotatable": false
+      },
+      "best_for": "Narrow drawers (from 6.7 in wide) with extra front-to-back depth you want to fill from 13.5 up to 21.6 in.",
+      "skip_if": "Skip if your drawer is narrower than 6.7 in or shallower than 13.5 in front to back.",
+      "data_note": "Expands front to back (13.5-21.6 in depth) rather than side to side. Brand does not publish a model number or minimum drawer height.",
+      "source_url": "https://youcopia.com/products/drawerfit-expandable-utensil-tray-small",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "YouCopia",
+      "model": "DrawerFit Expandable Utensil Tray, Large",
+      "model_number": "",
+      "specs": {
+        "group": "expandable depth",
+        "min_width_in": 13.0,
+        "max_width_in": 13.0,
+        "depth_in": "13.5-21.6",
+        "height_in": 2.2,
+        "min_drawer_height_in": null,
+        "rotatable": false
+      },
+      "best_for": "Drawers at least 13.0 in wide where you want the tray to expand front to back (13.5 to 21.6 in) to prevent sliding.",
+      "skip_if": "Skip if your drawer is narrower than 13.0 in or shallower than 13.5 in front to back.",
+      "data_note": "Expands front to back (13.5-21.6 in depth) rather than side to side. Brand does not publish a model number or minimum drawer height.",
+      "source_url": "https://youcopia.com/products/youcopia-drawerfit-expandable-utensil-tray-large",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "DrawerStore Compact Cutlery Organizer",
+      "model_number": "85119",
+      "specs": {
+        "group": "fixed",
+        "min_width_in": 4.33,
+        "max_width_in": 4.33,
+        "depth_in": 15.55,
+        "height_in": 2.25,
+        "min_drawer_height_in": 3.25,
+        "rotatable": false
+      },
+      "best_for": "Very narrow drawers (at least 4.33 in wide) with at least 15.55 in depth and 3.25 in clear height.",
+      "skip_if": "Skip if your drawer depth is under 15.55 in or clear height is under 3.25 in.",
+      "data_note": "Uses the larger value between the brand's published cm and inch dimensions. Brand specifies a minimum drawer height of 3.25 in.",
+      "source_url": "https://us.josephjoseph.com/products/drawerstore-compact-cutlery-organiser-gray",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "DrawerStore Bamboo Cutlery Organizer",
+      "model_number": "851696",
+      "specs": {
+        "group": "fixed",
+        "min_width_in": 12.6,
+        "max_width_in": 12.6,
+        "depth_in": 15.75,
+        "height_in": 2.68,
+        "min_drawer_height_in": 3.25,
+        "rotatable": false
+      },
+      "best_for": "Drawers at least 12.6 in wide and 15.75 in deep with 3.25 in or more clear height when you prefer the collapsed footprint.",
+      "skip_if": "Skip if you need a published maximum expanded width or have less than 3.25 in clear drawer height.",
+      "data_note": "The brand calls this organizer expanding but does not publish a maximum expanded width; this table uses the collapsed width (12.6 in) only. Uses the larger value between the brand's published cm and inch dimensions.",
+      "source_url": "https://us.josephjoseph.com/products/drawerstore-expanding-cutlery-utensil-gadgets-organiser-bamboo",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "madesmart",
+      "model": "6 Compartment Silverware Tray",
+      "model_number": "29106",
+      "specs": {
+        "group": "fixed",
+        "min_width_in": 12.9,
+        "max_width_in": 12.9,
+        "depth_in": 16.0,
+        "height_in": 1.8,
+        "min_drawer_height_in": null,
+        "rotatable": true,
+        "side_1_in": 16.0,
+        "side_2_in": 12.9
+      },
+      "best_for": "Shallow standard drawers (1.8 in tray height) where you can place the tray 12.9 × 16.0 in or rotated 16.0 × 12.9 in.",
+      "skip_if": "Skip if your shorter interior dimension is under 12.9 in or the longer side is under 16.0 in.",
+      "data_note": "Rotatable tray: fits either 12.9 in wide × 16.0 in deep or 16.0 in wide × 12.9 in deep. Brand PDF does not publish a minimum drawer height.",
+      "source_url": "https://www.madesmart.com/_files/ugd/f6fff3_46e004b8c7234d1db38d48ef56a30581.pdf",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "madesmart",
+      "model": "Mini Silverware Tray",
+      "model_number": "29917",
+      "specs": {
+        "group": "fixed",
+        "min_width_in": 9.0,
+        "max_width_in": 9.0,
+        "depth_in": 12.8,
+        "height_in": 1.8,
+        "min_drawer_height_in": null,
+        "rotatable": true,
+        "side_1_in": 12.8,
+        "side_2_in": 9.0
+      },
+      "best_for": "Small, shallow apartment drawers (1.8 in tray height) with at least 9.0 × 12.8 in or 12.8 × 9.0 in interior space.",
+      "skip_if": "Skip if neither orientation fits inside your drawer width and depth.",
+      "data_note": "Rotatable tray: fits either 9.0 in wide × 12.8 in deep or 12.8 in wide × 9.0 in deep. Brand PDF does not publish a minimum drawer height.",
+      "source_url": "https://www.madesmart.com/_files/ugd/f6fff3_46e004b8c7234d1db38d48ef56a30581.pdf",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Sterilite",
+      "model": "6 Compartment Cutlery Tray",
+      "model_number": "1575",
+      "specs": {
+        "group": "fixed",
+        "min_width_in": 11.875,
+        "max_width_in": 11.875,
+        "depth_in": 14,
+        "height_in": 1.875,
+        "min_drawer_height_in": null,
+        "rotatable": true,
+        "side_1_in": 14,
+        "side_2_in": 11.875
+      },
+      "best_for": "Shorter-depth drawers (at least 14 in deep by 11.875 in wide, or rotated) needing a low 1.875 in silverware tray.",
+      "skip_if": "Skip if your drawer cannot fit 14 × 11.875 in in either orientation.",
+      "data_note": "Rotatable tray: fits either 11.875 in wide × 14 in deep or 14 in wide × 11.875 in deep. Brand does not publish a minimum drawer height.",
+      "source_url": "https://www.sterilite.com/product/6-compartment-cutlery-tray/",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Umbra",
+      "model": "Peggy Drawer Organizers, Set of 2",
+      "model_number": "1004318-149",
+      "specs": {
+        "group": "deep drawer",
+        "min_width_in": 6,
+        "max_width_in": 6,
+        "depth_in": "21.65-24.90",
+        "height_in": 4,
+        "min_drawer_height_in": null,
+        "rotatable": false
+      },
+      "best_for": "Deep kitchen drawers (21.65 to 24.90 in deep) holding lightweight dishes, lids, or containers with adjustable pegs.",
+      "skip_if": "Skip if you are organizing cutlery in a shallow drawer or your front-to-back depth is under 21.65 in.",
+      "data_note": "Pegboard-style organizer for lightweight dishes, sold as a set of 2. Dimensions shown (6 in W × 21.65-24.90 in D × 4 in H) are for a single tray.",
+      "source_url": "https://eu.umbra.com/products/peggy-drawer-organizer",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

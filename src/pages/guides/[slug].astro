@@ -11,6 +11,8 @@ const productFiles = import.meta.glob('../../data/products/*.json', { eager: tru
   {
     default: {
       guide_slug: string;
+      group_order?: string[];
+      group_labels?: Record<string, string>;
       products: Array<{
         brand: string;
         model: string;
@@ -49,13 +51,76 @@ const columns = data.specColumns ?? [];
 const nicheInfo = site.niches.find((n) => n.slug === data.category);
 const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
 
-const widthGroups = ['6.75-7.9 in wide', '9 in and wider'];
-const groupedProducts = widthGroups
-  .map((group) => ({
-    group,
-    items: products.filter((p) => p.specs.width_group === group),
+// Group products dynamically using JSON group_order (fallback to width_group for under-sink)
+const getGroupKey = (p: (typeof products)[number]) =>
+  String(p.specs.group ?? p.specs.width_group ?? 'Other');
+
+const defaultGroupOrder = Array.from(new Set(products.map(getGroupKey)));
+const groupOrder = productData?.group_order ?? defaultGroupOrder;
+const groupLabels = productData?.group_labels ?? {};
+const groupedProducts = groupOrder
+  .map((key) => ({
+    key,
+    group: groupLabels[key] ?? key,
+    items: products.filter((p) => getGroupKey(p) === key),
   }))
   .filter((g) => g.items.length > 0);
+
+// Code-computed Quick Answer bullets for drawer-organizers by interior drawer width
+// Tests BOTH orientations for rotatable fixed trays and keeps Umbra Peggy separate
+function computeDrawerQuickAnswerBullets(): string[] {
+  const cutlery = products.filter((p) => p.specs.group !== 'deep drawer');
+  const fitWidthsFor = (p: (typeof products)[number], drawerW: number): boolean => {
+    if (p.specs.rotatable) {
+      const s1 = Number(p.specs.side_1_in);
+      const s2 = Number(p.specs.side_2_in);
+      // Fits width if either side fits within drawerW (depth still checked separately)
+      return Math.min(s1, s2) <= drawerW;
+    }
+    const minW = Number(p.specs.min_width_in);
+    return !Number.isNaN(minW) && minW <= drawerW;
+  };
+
+  const thresholds = [5, 7, 10, 12, 13, 16];
+  const bullets = thresholds.map((w) => {
+    const matches = cutlery.filter((p) => fitWidthsFor(p, w));
+    if (matches.length === 1) {
+      const m = matches[0];
+      return `${w} in wide: 1 tray fits (${m.brand} ${m.model}${m.model_number ? ` ${m.model_number}` : ''}).`;
+    }
+    const names = matches
+      .slice(0, 3)
+      .map((m) => `${m.brand} ${m.model_number || m.model.split(',')[0]}`)
+      .join(', ');
+    const more = matches.length > 3 ? `, plus ${matches.length - 3} more` : '';
+    const rotatableNote = matches.some((m) => m.specs.rotatable && Number(m.specs.side_1_in) <= w)
+      ? ' (rotatable trays counted in both orientations)'
+      : '';
+    return `${w} in wide: ${matches.length} trays fit by width — ${names}${more}${rotatableNote}.`;
+  });
+
+  const peggy = products.find((p) => p.specs.group === 'deep drawer');
+  if (peggy) {
+    bullets.push(
+      `Deep drawers (dish pegs): ${peggy.brand} ${peggy.model} (${peggy.model_number}) is listed separately below — 6 in wide, 21.65–24.90 in deep, 4 in tall per tray (set of 2).`
+    );
+  }
+  return bullets;
+}
+
+const computedBullets =
+  guide.id === 'drawer-organizers'
+    ? computeDrawerQuickAnswerBullets()
+    : data.quickAnswerBullets ?? [];
+
+const computedFooter =
+  guide.id === 'drawer-organizers'
+    ? (() => {
+        const cutlery = products.filter((p) => p.specs.group !== 'deep drawer');
+        const narrowest = Math.min(...cutlery.map((p) => Number(p.specs.min_width_in)));
+        return `None of the ${cutlery.length} cutlery/utensil trays fits a drawer narrower than ${narrowest} in wide.`;
+      })()
+    : data.quickAnswerFooter;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -97,9 +162,11 @@ const breadcrumbSchema = {
 
 const tocItems = [
   { id: 'quick-answer', label: 'Quick Answer' },
-  { id: 'measure-diagram', label: '5 Ways to Measure' },
+  ...(data.diagramType && data.diagramType !== 'none'
+    ? [{ id: 'measure-diagram', label: data.diagramType === 'drawer' ? '3 Ways to Measure' : '5 Ways to Measure' }]
+    : []),
   { id: 'spec-table', label: 'Comparison Table' },
-  { id: 'products', label: 'Models by Width' },
+  { id: 'products', label: data.productsHeading ?? 'Models by Width' },
   { id: 'safety-limits', label: 'Safety' },
   { id: 'faq', label: 'FAQ' },
 ];
@@ -159,28 +226,28 @@ const tocItems = [
           <!-- 1. Quick Answer -->
           <section class="verdict-box" id="quick-answer" aria-labelledby="quick-answer-heading">
             <span class="eyebrow">Quick Answer</span>
-            <h2 id="quick-answer-heading">Which organizer fits your gap</h2>
+            <h2 id="quick-answer-heading">{data.quickAnswerHeading ?? 'Which organizer fits your gap'}</h2>
             <p>{data.quickAnswer}</p>
-            {data.quickAnswerBullets && data.quickAnswerBullets.length > 0 && (
+            {computedBullets.length > 0 && (
               <ul class="quick-list">
-                {data.quickAnswerBullets.map((b) => <li>{b}</li>)}
+                {computedBullets.map((b) => <li>{b}</li>)}
               </ul>
             )}
-            {data.quickAnswerFooter && (
-              <p style="margin-bottom: 0; font-weight: 600;">{data.quickAnswerFooter}</p>
+            {computedFooter && (
+              <p style="margin-bottom: 0; font-weight: 600;">{computedFooter}</p>
             )}
           </section>
 
-          <!-- 2. 5 Ways to Measure (SVG Diagrams A-E) -->
+          <!-- 2. How to Measure (SVG Diagrams) -->
           {data.diagramType && data.diagramType !== 'none' && (
             <section class="article-section" id="measure-diagram" aria-labelledby="measure-diagram-heading">
               <span class="eyebrow">Measure First</span>
-              <h2 id="measure-diagram-heading">5 ways to measure your cabinet</h2>
+              <h2 id="measure-diagram-heading">{data.diagramHeading ?? (data.diagramType === 'drawer' ? '3 ways to measure your drawer' : '5 ways to measure your cabinet')}</h2>
               <MeasureDiagram type={data.diagramType} />
             </section>
           )}
 
-          <!-- 3. Comparison Table (no long data-notes wall above!) -->
+          <!-- 3. Comparison Table -->
           <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
             <span class="eyebrow">Comparison Table</span>
             <h2 id="spec-table-heading">Published specs side by side</h2>
@@ -192,10 +259,15 @@ const tocItems = [
           <!-- 4. Merged Product Cards (1 card per model: fits + skip if + model-specific data note) -->
           <section class="article-section" id="products" aria-labelledby="products-heading">
             <span class="eyebrow">Model Breakdown</span>
-            <h2 id="products-heading">Models by product width</h2>
+            <h2 id="products-heading">{data.productsHeading ?? 'Models by product width'}</h2>
             {guide.id === 'under-sink-organization' && (
               <p class="section-intro">
                 Group headings show the organizer&apos;s own width, not the cabinet gap. Choose a model narrower than your narrowest opening. We found no currently confirmed model under 6.75 in wide.
+              </p>
+            )}
+            {guide.id === 'drawer-organizers' && (
+              <p class="section-intro">
+                Fixed trays marked rotatable fit in either orientation (width × depth or depth × width). Umbra Peggy is grouped separately because it is a pegboard organizer for lightweight dishes in deep drawers, not a cutlery tray.
               </p>
             )}
             {groupedProducts.map((grp) => (
@@ -204,7 +276,7 @@ const tocItems = [
                 <div class="grid-2">
                   {grp.items.map((p) => (
                     <article class="product-card" style="margin-top: 0;">
-                      <span class="pill">{p.brand}{p.model_number && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
+                      <span class="pill">{p.brand}{p.model_number && p.model_number.trim() && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
                       <h4>{p.model}</h4>
                       <p style="font-size: 0.92rem; margin-bottom: 0.55rem;"><strong>Fits:</strong> {p.best_for}</p>
                       <p style="font-size: 0.92rem; margin-bottom: 0.7rem;"><strong>Skip if:</strong> {p.skip_if}</p>
