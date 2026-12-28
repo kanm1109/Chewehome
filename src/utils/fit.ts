@@ -16,6 +16,15 @@ export function fitsStrictly(productSizeIn: number, openingSizeIn: number): bool
 }
 
 /**
+ * Rule for manufacturer-published minimums (e.g. min_opening, min_drawer_height):
+ * Matching the exact published minimum IS allowed (space >= publishedMin).
+ */
+export function meetsMinimum(spaceSizeIn: number, publishedMinIn: number): boolean {
+  if (Number.isNaN(spaceSizeIn) || Number.isNaN(publishedMinIn)) return false;
+  return spaceSizeIn >= publishedMinIn;
+}
+
+/**
  * Check if a drawer organizer fits an interior drawer width strictly (<).
  * For rotatable trays, tries both orientations (uses the shorter side).
  */

@@ -158,9 +158,7 @@ function computePantryQuickAnswerBullets(): string[] {
 const computedBullets =
   guide.id === 'drawer-organizers'
     ? computeDrawerQuickAnswerBullets()
-    : guide.id === 'pantry-bins-by-shelf-depth'
-      ? computePantryQuickAnswerBullets()
-      : data.quickAnswerBullets ?? [];
+    : data.quickAnswerBullets ?? [];
 
 const computedFooter =
   guide.id === 'drawer-organizers'
@@ -169,9 +167,7 @@ const computedFooter =
         const narrowest = Math.min(...cutlery.map((p) => Number(p.specs.min_width_in)));
         return `None fits a drawer ${narrowest} in wide or less.`;
       })()
-    : guide.id === 'pantry-bins-by-shelf-depth'
-      ? 'None of the 12 options fits a shelf 5 in deep or less. Pull-out organizers require shelves deeper than 20 to 21.5 in and permanent screw installation.'
-      : data.quickAnswerFooter;
+    : data.quickAnswerFooter;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -328,7 +324,7 @@ const tocItems = [
             )}
             {guide.id === 'pantry-bins-by-shelf-depth' && (
               <p class="section-intro">
-                Lift-out bins sit loosely on shelves. Pull-out organizers require permanent screw mounting to the cabinet floor—renters should ask their landlord before installing.
+                Lift-out bins sit loosely on shelves. Pull-out organizers are designed to be installed inside a cabinet. Check the maker&apos;s instructions, and ask your landlord first if you rent.
               </p>
             )}
             {groupedProducts.map((grp) => (

@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Mirror strict < fit logic from src/utils/fit.ts (plain Node ESM, zero deps)
+// Mirror fit logic from src/utils/fit.ts (plain Node ESM, zero deps)
 const fitsStrictly = (productSizeIn, openingSizeIn) =>
   !Number.isNaN(productSizeIn) && !Number.isNaN(openingSizeIn) && productSizeIn < openingSizeIn;
+
+const meetsMinimum = (spaceSizeIn, publishedMinIn) =>
+  !Number.isNaN(spaceSizeIn) && !Number.isNaN(publishedMinIn) && spaceSizeIn >= publishedMinIn;
 
 const fitsDrawerWidth = (item, drawerWidthIn) => {
   if (item.specs.rotatable) {
@@ -18,17 +21,24 @@ const expandsToFillWidth = (item, targetWidthIn) =>
   fitsStrictly(Number(item.specs.min_width_in), targetWidthIn) &&
   fitsStrictly(targetWidthIn, Number(item.specs.max_width_in));
 
-const fitsShelfDepth = (item, shelfDepthIn) => {
-  if (item.specs.rotatable) {
-    return fitsStrictly(Math.min(Number(item.specs.side_1_in), Number(item.specs.side_2_in)), shelfDepthIn);
-  }
-  return fitsStrictly(Number(item.specs.depth_in), shelfDepthIn);
+// Return all valid depths (< shelfDepthIn) for a pantry item (both orientations if rotatable)
+const fittingDepths = (item, shelfDepthIn) => {
+  const candidates = item.specs.rotatable
+    ? [Number(item.specs.side_1_in), Number(item.specs.side_2_in)]
+    : [Number(item.specs.depth_in)];
+  return candidates.filter((d) => fitsStrictly(d, shelfDepthIn));
 };
 
-// 1. Core strict-< boundary checks
-assert.equal(fitsStrictly(13, 13), false, 'Equal measurement MUST NOT fit');
-assert.equal(fitsStrictly(12.9, 13), true, 'Strictly smaller measurement MUST fit');
-assert.equal(fitsStrictly(13.01, 13), false, 'Larger measurement MUST NOT fit');
+// 1. Core boundary checks
+assert.equal(fitsStrictly(13, 13), false, 'Equal product dimension MUST NOT fit');
+assert.equal(fitsStrictly(12.9, 13), true, 'Strictly smaller product dimension MUST fit');
+assert.equal(fitsStrictly(13.01, 13), false, 'Larger product dimension MUST NOT fit');
+
+// Manufacturer-published minimums: equal IS allowed (>=)
+assert.equal(meetsMinimum(12, 12), true, 'Opening equal to published min_opening MUST pass');
+assert.equal(meetsMinimum(11.9, 12), false, 'Opening below published min_opening MUST fail');
+assert.equal(meetsMinimum(3.25, 3.25), true, 'Drawer height equal to published min_drawer_height MUST pass');
+assert.equal(meetsMinimum(3.2, 3.25), false, 'Drawer height below published min_drawer_height MUST fail');
 
 // 2. drawer-organizers threshold verification
 const drawerData = JSON.parse(
@@ -51,16 +61,44 @@ const fills20to22 = cutlery
   .map((p) => p.model_number);
 assert.deepEqual(fills20to22, ['85166', 'BMB17129B'], '20-22 in expand-to-fill mismatch');
 
-// 3. pantry-bins-by-shelf-depth threshold verification
+// 3. pantry-bins-by-shelf-depth deepest-fit verification (named model must have MAX depth among fitting options)
 const pantryData = JSON.parse(
   fs.readFileSync(path.resolve(process.cwd(), 'src/data/products/pantry-bins-by-shelf-depth.json'), 'utf-8')
 );
 assert.equal(pantryData.products.length, 12, 'Expected 12 pantry options');
 
-const pantryExpected = { 5: 0, 11: 8, 14: 9, 16: 9, 18: 9, 24: 12 };
-for (const [d, expectedCount] of Object.entries(pantryExpected)) {
-  const actual = pantryData.products.filter((p) => fitsShelfDepth(p, Number(d))).length;
-  assert.equal(actual, expectedCount, `pantry at ${d} in: expected ${expectedCount}, got ${actual}`);
+const pantryBestAt = {
+  11: { depth: 10.7, models: ['ShelfBin Packet Organizer', 'ShelfBin Snack Organizer'] },
+  14: { depth: 13.125, models: ['Deep Ultra Basket'] },
+  16: { depth: 15.25, models: ['Beverage Bin'] },
+  18: { depth: 16.5, models: ['Large Deep Bin'] },
+  22: { depth: 21.5, models: ['Slide Out Wood Cabinet Organizer'] },
+};
+
+for (const [shelfDepth, expected] of Object.entries(pantryBestAt)) {
+  const sd = Number(shelfDepth);
+  let maxDepth = -1;
+  let winners = [];
+  for (const item of pantryData.products) {
+    const valid = fittingDepths(item, sd);
+    if (valid.length === 0) continue;
+    const itemMax = Math.max(...valid);
+    if (itemMax > maxDepth) {
+      maxDepth = itemMax;
+      winners = [item.model];
+    } else if (itemMax === maxDepth) {
+      winners.push(item.model);
+    }
+  }
+  assert.equal(maxDepth, expected.depth, `pantry ${sd} in: expected max depth ${expected.depth}, got ${maxDepth}`);
+  assert.deepEqual(winners.sort(), [...expected.models].sort(), `pantry ${sd} in winners mismatch`);
 }
 
-console.log('[test-fit] OK — strict < fit verified for drawer-organizers (13 in = 8, 14 in = 10) and pantry-bins-by-shelf-depth.');
+// Verify no option exists between 16.5 and 20 in deep
+const allOrientations = pantryData.products.flatMap((p) =>
+  p.specs.rotatable ? [Number(p.specs.side_1_in), Number(p.specs.side_2_in)] : [Number(p.specs.depth_in)]
+);
+const gapItems = allOrientations.filter((d) => d > 16.5 && d < 20);
+assert.equal(gapItems.length, 0, `Expected no option between 16.5 and 20 in deep, found: ${gapItems}`);
+
+console.log('[test-fit] OK — strict < dims, >= minimums, drawer counts (13=8, 14=10), and pantry deepest-fit verified.');

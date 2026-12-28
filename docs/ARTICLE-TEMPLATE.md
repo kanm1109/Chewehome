@@ -36,15 +36,14 @@ Every published buying guide on Chewehome follows this structure so readers can 
    - All section anchors include `scroll-margin-top: 88px` so jumping from the table of contents never hides headings behind the sticky header.
    - Display dates as **`"Dec 28, 2026"`** (keep ISO `YYYY-MM-DD` in JSON and schema); hide the stray `"·"` separator on mobile.
 
-## 2. Strict Fit Rule (All Guides)
-- **A product must be strictly smaller than the opening/space (`product < opening`).**
-  - Equal measurements do **not** fit.
-  - Always import and use the shared helper in `src/utils/fit.ts` and verify every guide's threshold counts in `scripts/test-fit.mjs` (runs automatically during `npm run build`).
+## 2. Fit & Minimum Rules (All Guides)
+- **Product dimensions vs. space (`product < opening`):**
+  - Equal measurements do **not** fit. Write `"X in or narrower"` / `"X in or less"` in `Skip if:`.
+- **Manufacturer-published minimums (`space >= published_min`):**
+  - Applies to published `min_opening`, `min_drawer_height`, and similar brand minimums. Matching the exact minimum **is** allowed. Write `"narrower than X in"` / `"under X in"` in `Skip if:`.
+- Always import and use the shared helpers in `src/utils/fit.ts` (`fitsStrictly`, `meetsMinimum`) and verify every guide's threshold counts in `scripts/test-fit.mjs` (runs automatically during `npm run build`).
 - **Quick Answer threshold bullets:**
-  - List the total count at each threshold and name **every model newly added** at that threshold.
-  - Never hide models behind `"plus X more"`.
-- **`Skip if:` phrasing:**
-  - Write `"X in or narrower"` / `"X in or less"` (not `"narrower than X in"`), matching the strict `<` rule.
+  - List the total count or deepest-fit match at each threshold and name **every model** directly (never hide models behind `"plus X more"`).
 
 ## 3. Measurement, Rounding & Data Rules
 - **Required fields** in `src/data/products/{slug}.json` (enforced by `scripts/validate-products.mjs`):
