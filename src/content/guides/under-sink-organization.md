@@ -61,7 +61,10 @@ faqs:
     answer: "When a brand does not list a measurement or weight limit on its product page, we leave it as Not published rather than guessing."
   - question: "How were these specifications collected?"
     answer: "We compared published specs and have not tested these products."
-relatedGuides: []
+relatedGuides:
+  - drawer-organizers
+  - pantry-bins-by-shelf-depth
+  - lazy-susan-turntables
 ---
 
 We compared published specs and have not tested these products.

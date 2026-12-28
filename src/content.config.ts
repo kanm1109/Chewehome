@@ -13,7 +13,7 @@ const guides = defineCollection({
     publishDate: z.string(),
     updatedDate: z.string(),
     readTime: z.string().optional(),
-    diagramType: z.enum(['under-sink', 'drawer', 'pantry', 'none']).optional().default('none'),
+    diagramType: z.enum(['under-sink', 'drawer', 'pantry', 'lazy-susan', 'none']).optional().default('none'),
     diagramHeading: z.string().optional(),
     quickAnswerHeading: z.string().optional(),
     productsHeading: z.string().optional(),

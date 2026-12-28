@@ -10,6 +10,9 @@ diagramType: "pantry"
 diagramHeading: "3 ways to measure your pantry shelf"
 quickAnswerHeading: "Which pantry bins fit your shelf depth"
 productsHeading: "Models by organizer type"
+coverImage: "/images/pantry-cover.webp"
+coverAlt: "AI-generated illustration of a kitchen pantry cabinet with clear canisters, woven basket, and pull-out wire shelf"
+coverCaption: "AI-generated illustration, not a specific product"
 quickAnswer: "Measure from the back wall to the inside of the closed door. The best match is a bin that uses most of that depth without touching the door."
 quickAnswerBullets:
   - "11 in deep shelf: YouCopia Packet Organizer or Snack Organizer (10.7 in deep)."
@@ -65,6 +68,7 @@ faqs:
 relatedGuides:
   - under-sink-organization
   - drawer-organizers
+  - lazy-susan-turntables
 ---
 
 We compared published specs and have not tested these products.

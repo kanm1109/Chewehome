@@ -1,0 +1,222 @@
+{
+  "guide_slug": "lazy-susan-turntables",
+  "test_data": false,
+  "group_order": [
+    "cabinets",
+    "refrigerators"
+  ],
+  "group_labels": {
+    "cabinets": "For cabinets",
+    "refrigerators": "For refrigerators"
+  },
+  "products": [
+    {
+      "brand": "YouCopia",
+      "model": "SmoothSpin Turntable with 3 Bins",
+      "model_number": "",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 10.6,
+        "depth_in": 10.6,
+        "height_in": 4.2,
+        "tiers": "1",
+        "max_load_lb": null
+      },
+      "best_for": "Compact 11 in cabinets when you want three removable divider bins on a spinning tray.",
+      "skip_if": "your smaller cabinet side is 10.6 in or less, or tall items above the 4.2 in rim hit the upper shelf.",
+      "data_note": "Includes 3 bins. Rim height (4.2 in) excludes items standing inside.",
+      "source_url": "https://youcopia.com/products/smoothspin-turntable-organizer-with-3-bins",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "YouCopia",
+      "model": "SmoothSpin Turntable with 6 Bins",
+      "model_number": "",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 10.6,
+        "depth_in": 10.6,
+        "height_in": 4.2,
+        "tiers": "1",
+        "max_load_lb": null
+      },
+      "best_for": "Compact 11 in cabinets when you want six smaller divider bins instead of three wider ones.",
+      "skip_if": "your smaller cabinet side is 10.6 in or less, or items above the 4.2 in rim hit the upper shelf.",
+      "data_note": "Includes 6 bins. Rim height (4.2 in) excludes items standing inside.",
+      "source_url": "https://youcopia.com/products/smoothspin-turntable-with-6-bins",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "YouCopia",
+      "model": "SmoothSpin Two-Tier Turntable",
+      "model_number": "",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 10.6,
+        "depth_in": 10.6,
+        "height_in": "7.0-9.0",
+        "tiers": "2",
+        "max_load_lb": null
+      },
+      "best_for": "Compact 11 in cabinets needing two adjustable spinning levels (7.0 to 9.0 in total height).",
+      "skip_if": "your smaller cabinet side is 10.6 in or less, or your shelf spacing cannot clear the height you set plus top-tier items.",
+      "data_note": "Height adjusts from 7.0 to 9.0 in.",
+      "source_url": "https://youcopia.com/products/smoothspin-two-tier-turntable",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "OXO",
+      "model": "Good Grips Turntable, 11 in",
+      "model_number": "1071352",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 11,
+        "depth_in": 11,
+        "height_in": 1.5,
+        "tiers": "1",
+        "max_load_lb": null
+      },
+      "best_for": "Low-clearance shelves (1.5 in base height) in cabinets wider and deeper than 11 in.",
+      "skip_if": "your smaller cabinet side is 11 in or less, or bottles plus 1.5 in exceed shelf height.",
+      "data_note": "Low tray height (1.5 in) excludes bottles.",
+      "source_url": "https://www.acehardware.com/departments/home-and-decor/kitchen-utensils-and-gadgets/lazy-susanne/6164859",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "YouCopia",
+      "model": "SinkSuite Under Sink Turntable",
+      "model_number": "",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 12,
+        "depth_in": 12,
+        "height_in": 3.3,
+        "tiers": "1",
+        "max_load_lb": 30
+      },
+      "best_for": "Heavy bottle clusters in cabinets larger than 12 in on each side with a published 30 lb weight limit.",
+      "skip_if": "your smaller cabinet side is 12 in or less, or bottles plus 3.3 in hit the shelf or pipe above.",
+      "data_note": "Only model in this guide with a published weight limit (30 lb).",
+      "source_url": "https://youcopia.com/products/sinksuite-under-sink-turntable",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Umbra",
+      "model": "Bellwood Lazy Susan",
+      "model_number": "1019936-668",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 12,
+        "depth_in": 12,
+        "height_in": 3.63,
+        "tiers": "1",
+        "max_load_lb": null
+      },
+      "best_for": "Single-tier 12 in cabinets when you want raised 3.63 in walls around spices or jars.",
+      "skip_if": "your smaller cabinet side is 12 in or less, or you need a published weight limit.",
+      "data_note": "",
+      "source_url": "https://www.umbra.com/products/bellwood-lazy-susan",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Copco",
+      "model": "Non-Skid 2-Tier Turntable, 12 in",
+      "model_number": "2555-0187",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 12,
+        "depth_in": 12,
+        "height_in": 7.5,
+        "tiers": "2",
+        "max_load_lb": null
+      },
+      "best_for": "Cabinets larger than 12 in on each side wanting two fixed tiers at 7.5 in total height.",
+      "skip_if": "your smaller cabinet side is 12 in or less, or shelf spacing cannot fit 7.5 in plus top-tier items.",
+      "data_note": "",
+      "source_url": "https://www.walmart.com/ip/Copco-Basics-12-inch-2-Tier-nonskid-Turntable-with-Royal-Blue-Liner/796124931",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "CupboardStore 2-Tier Rotating Organizer",
+      "model_number": "85196",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 13,
+        "depth_in": 11.02,
+        "height_in": 8,
+        "tiers": "2",
+        "max_load_lb": null,
+        "non_round": true,
+        "min_cabinet_in": 13
+      },
+      "best_for": "Cabinets over 13 in wide and deep needing a non-round two-tier organizer (8 in tall).",
+      "skip_if": "your cabinet width or depth is 13 in or less.",
+      "data_note": "Non-round shape. The brand states it suits cabinets over 13 in wide and deep; fit is based on that stated minimum, not tray dimensions alone.",
+      "source_url": "https://us.josephjoseph.com/products/cupboardstore-2-tier-rotating-organiser-gray",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "OXO",
+      "model": "Good Grips Turntable, 16 in",
+      "model_number": "1071353",
+      "specs": {
+        "group": "cabinets",
+        "width_in": 16,
+        "depth_in": 16,
+        "height_in": 1.5,
+        "tiers": "1",
+        "max_load_lb": null
+      },
+      "best_for": "Large corner or deep pantry cabinets over 16 in on both sides wanting maximum spin area at 1.5 in base height.",
+      "skip_if": "your smaller cabinet side is 16 in or less, or your open door cannot clear a 16 in tray.",
+      "data_note": "Low tray height (1.5 in) excludes bottles.",
+      "source_url": "https://www.homedepot.com/p/OXO-Good-Grips-16-in-Plastic-Lazy-Susan-1071353/302034864",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "FridgeStore Rotating Organizer",
+      "model_number": "851666",
+      "specs": {
+        "group": "refrigerators",
+        "width_in": 13.03,
+        "depth_in": 11.02,
+        "height_in": 1.75,
+        "tiers": "1",
+        "max_load_lb": null,
+        "non_round": true,
+        "min_shelf_w_in": 13.5,
+        "min_shelf_d_in": 11.5
+      },
+      "best_for": "Refrigerator shelves at least 13.5 in wide by 11.5 in deep using a non-round rotating tray.",
+      "skip_if": "your shelf is narrower than 13.5 in or shallower than 11.5 in.",
+      "data_note": "Non-round shape designed for refrigerators. The brand specifies a minimum shelf size of 13.5 × 11.5 in; fit is based on that stated minimum.",
+      "source_url": "https://us.josephjoseph.com/products/fridgestore-rotating-organiser-clear",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

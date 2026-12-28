@@ -101,4 +101,34 @@ const allOrientations = pantryData.products.flatMap((p) =>
 const gapItems = allOrientations.filter((d) => d > 16.5 && d < 20);
 assert.equal(gapItems.length, 0, `Expected no option between 16.5 and 20 in deep, found: ${gapItems}`);
 
-console.log('[test-fit] OK — strict < dims, >= minimums, drawer counts (13=8, 14=10), and pantry deepest-fit verified.');
+// 4. lazy-susan-turntables verification
+const lazyData = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/products/lazy-susan-turntables.json'), 'utf-8')
+);
+assert.equal(lazyData.products.length, 10, 'Expected 10 turntable models');
+const cabinetTurntables = lazyData.products.filter((p) => p.specs.group === 'cabinets');
+const fridgeTurntables = lazyData.products.filter((p) => p.specs.group === 'refrigerators');
+assert.equal(cabinetTurntables.length, 9, 'Expected 9 cabinet turntables');
+assert.equal(fridgeTurntables.length, 1, 'Expected 1 refrigerator turntable (851666)');
+assert.equal(fridgeTurntables[0].model_number, '851666');
+
+// Check round + non-round 85196 (>13 in) counts at each cabinet threshold
+const fitsCabinetTurntable = (item, sideIn) => {
+  if (item.specs.non_round && item.specs.min_cabinet_in !== undefined) {
+    return fitsStrictly(Number(item.specs.min_cabinet_in), sideIn);
+  }
+  return fitsStrictly(Math.max(Number(item.specs.width_in), Number(item.specs.depth_in)), sideIn);
+};
+
+const lazyExpected = { 10.6: 0, 11: 3, 12: 4, 13: 7, 14: 8, 16: 8, 17: 9 };
+for (const [side, expectedCount] of Object.entries(lazyExpected)) {
+  const actual = cabinetTurntables.filter((p) => fitsCabinetTurntable(p, Number(side))).length;
+  assert.equal(actual, expectedCount, `lazy-susan at ${side} in: expected ${expectedCount}, got ${actual}`);
+}
+
+// Non-round 851666 uses brand minimum 13.5 x 11.5 (>=)
+const fridge = fridgeTurntables[0];
+assert.equal(meetsMinimum(13.5, fridge.specs.min_shelf_w_in) && meetsMinimum(11.5, fridge.specs.min_shelf_d_in), true);
+assert.equal(meetsMinimum(13.4, fridge.specs.min_shelf_w_in) && meetsMinimum(11.5, fridge.specs.min_shelf_d_in), false);
+
+console.log('[test-fit] OK — drawer (13=8, 14=10), pantry deepest-fit, and lazy-susan (11=3, 12=4, 13=7, 14=8, 17=9) verified.');

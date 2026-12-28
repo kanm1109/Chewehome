@@ -10,6 +10,9 @@ diagramType: "drawer"
 diagramHeading: "3 ways to measure your drawer"
 quickAnswerHeading: "Which tray fits your drawer width"
 productsHeading: "Models by organizer type"
+coverImage: "/images/drawer-cover.webp"
+coverAlt: "AI-generated illustration of a light wood kitchen drawer with a divided cutlery organizer tray"
+coverCaption: "AI-generated illustration, not a specific product"
 quickAnswer: "Measure the interior width, depth, and clear height of your drawer before choosing a tray. Counts below check both orientations for rotatable trays and exclude the Umbra Peggy deep-drawer peg set."
 specColumns:
   - key: "group"
@@ -54,6 +57,8 @@ faqs:
     answer: "We compared published specs and have not tested these products."
 relatedGuides:
   - under-sink-organization
+  - pantry-bins-by-shelf-depth
+  - lazy-susan-turntables
 ---
 
 We compared published specs and have not tested these products.

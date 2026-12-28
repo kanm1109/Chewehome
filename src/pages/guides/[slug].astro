@@ -50,6 +50,11 @@ const { guide } = Astro.props;
 const { data } = guide;
 const { Content } = await render(guide);
 
+const allPublishedGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const relatedGuides = (data.relatedGuides ?? [])
+  .map((slug) => allPublishedGuides.find((g) => g.id === slug))
+  .filter((g): g is (typeof allPublishedGuides)[number] => Boolean(g));
+
 const productEntry = Object.entries(productFiles).find(([filePath]) =>
   filePath.endsWith(`/${guide.id}.json`)
 );
@@ -327,6 +332,11 @@ const tocItems = [
                 Lift-out bins sit loosely on shelves. Pull-out organizers are designed to be installed inside a cabinet. Check the maker&apos;s instructions, and ask your landlord first if you rent.
               </p>
             )}
+            {guide.id === 'lazy-susan-turntables' && (
+              <p class="section-intro">
+                Round turntables need a cabinet strictly wider and deeper than the tray diameter. Joseph Joseph FridgeStore 851666 is grouped separately because it is designed for refrigerator shelves (13.5 × 11.5 in minimum).
+              </p>
+            )}
             {groupedProducts.map((grp) => (
               <div class="width-group-block">
                 <h3 class="width-group-heading">{grp.group}</h3>
@@ -405,6 +415,21 @@ const tocItems = [
             </div>
           </section>
 
+          {relatedGuides.length > 0 && (
+            <section class="article-section" id="related-guides" aria-labelledby="related-heading">
+              <span class="eyebrow">Keep Measuring</span>
+              <h2 id="related-heading">Related {nicheInfo ? nicheInfo.name : 'Kitchen'} guides</h2>
+              <div class="grid-3">
+                {relatedGuides.map((rg) => (
+                  <a class="product-card" style="margin-top: 0; text-decoration: none; color: inherit;" href={withBase(`/guides/${rg.id}/`)} data-track="internal">
+                    <strong style="display: block; font-size: 0.96rem; margin-bottom: 0.35rem; line-height: 1.3;">{rg.data.title}</strong>
+                    <span style="font-size: 0.84rem; color: var(--taupe); line-height: 1.45; display: block;">{rg.data.description}</span>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section class="article-section">
             <div class="author-box">
               <span class="author-avatar" aria-hidden="true">C</span>
@@ -425,6 +450,20 @@ const tocItems = [
               {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
             </ul>
           </div>
+          {relatedGuides.length > 0 && (
+            <div class="sidebar-card">
+              <h3>Related Guides</h3>
+              <ul class="sidebar-related">
+                {relatedGuides.map((rg) => (
+                  <li>
+                    <a href={withBase(`/guides/${rg.id}/`)} data-track="internal">
+                      {rg.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div class="sidebar-card" style="background: var(--linen);">
             <h3>Disclosure</h3>
             <p style="font-size: 0.82rem; color: var(--charcoal-soft); margin-bottom: 0;">
