@@ -47,15 +47,30 @@ const orgSchema = {
       <div class="section-head">
         <h2>Browse by category</h2>
       </div>
-      <div class="grid-3">
-        {activeNiches.map((niche) => (
-          <a class="pillar-card" href={withBase(`/category/${niche.slug}/`)}>
-            <span class="pillar-icon" aria-hidden="true">{niche.icon}</span>
-            <h3>{niche.name}</h3>
-            <p>{niche.shortDescription}</p>
-            <span class="pillar-cta">View guides →</span>
-          </a>
-        ))}
+      <div class="grid-2">
+        {activeNiches.map((niche) => {
+          const sampleGuide = publishedGuides.find((g) => g.data.category === niche.slug && g.data.coverImage);
+          return (
+            <a class="card category-card" href={withBase(`/category/${niche.slug}/`)}>
+              {sampleGuide?.data.coverImage && (
+                <div class="card-thumb">
+                  <img
+                    src={withBase(sampleGuide.data.coverImage)}
+                    alt={sampleGuide.data.coverAlt || niche.name}
+                    width="600"
+                    height="400"
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div class="card-body">
+                <h3 class="card-title">{niche.name}</h3>
+                <p class="card-text">{niche.shortDescription}</p>
+                <span class="category-card-cta">View guides →</span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>

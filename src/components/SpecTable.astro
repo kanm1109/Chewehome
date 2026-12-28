@@ -133,6 +133,58 @@ function formatCell(col: SpecColumn, val: unknown): string {
   return String(val);
 }
 
+const FILTER_LABELS: Record<string, string> = {
+  'deck-rail': 'Flat deck rails',
+  'narrow-metal': 'Narrow or metal rails',
+  bracket: 'Needs a bracket',
+  bulb: 'Bulbs',
+  bar: 'Light bars',
+  clip: 'Clip-on',
+  stand: 'Stands',
+  panel: 'Panels',
+  cabinets: 'Cabinets',
+  refrigerators: 'Refrigerators',
+  'lift-out': 'Lift-out bins',
+  'pull-out': 'Pull-out organizers',
+  'expandable width': 'Expandable width',
+  'expandable depth': 'Expandable depth',
+  fixed: 'Fixed size',
+  'deep drawer': 'Deep drawer',
+};
+
+function labelForFilter(val: string): string {
+  return FILTER_LABELS[val] || val;
+}
+
+function toCmText(inchStr: string): string {
+  const num = Number(inchStr);
+  if (Number.isNaN(num)) return inchStr;
+  return roundOneDecimal(num * 2.54);
+}
+
+function formatTextDimension(
+  colKey: string,
+  val: unknown
+): { both: string; inch: string; cm: string } | null {
+  if (colKey !== 'rail_width' && colKey !== 'size') return null;
+  if (typeof val !== 'string' || !val.trim()) return null;
+  const raw = val.trim().replace(/-/g, '–');
+  if (!/\bin\b/i.test(raw)) return null;
+
+  // Replace every numeric token EXCEPT lumber names like 2x4, 2x6, 2×4, 2×6
+  const convertedNumbers = raw
+    .replace(/\b(\d+(?:\.\d+)?)\b(?!\s*[x×]\s*[46]\b)(?<!\b2\s*[x×]\s*)/g, (m) => toCmText(m))
+    .replace(/\bin\b/gi, 'cm');
+
+  // Prefix first converted number with ≈ rather than before leading words like "up to"
+  const cmText = convertedNumbers.replace(/(\d+(?:\.\d+)?)/, '≈$1');
+  return {
+    inch: raw,
+    cm: cmText,
+    both: `${raw}\n(${cmText})`,
+  };
+}
+
 // Under 15 models: keep only the single most important filter + unit toggle
 const allFilterCols = columns.filter((c) => c.filterable);
 const filterCols = isCompact ? allFilterCols.slice(0, 1) : allFilterCols;
@@ -169,7 +221,7 @@ const isHiddenOnMobile = (colKey: string) =>
         <select id={`filter-${opt.key}`} data-spec-filter={opt.key}>
           <option value="">All</option>
           {opt.values.map((v) => (
-            <option value={v}>{v}</option>
+            <option value={v}>{labelForFilter(v)}</option>
           ))}
         </select>
       </div>
@@ -235,6 +287,20 @@ const isHiddenOnMobile = (colKey: string) =>
                       data-cm={d?.cm}
                     >
                       {d ? d.inch : <span class="not-published">{emptyLabel}</span>}
+                    </td>
+                  );
+                }
+                const td = formatTextDimension(col.key, item.specs[col.key]);
+                if (td) {
+                  return (
+                    <td
+                      class={`col-dim ${col.key === 'size' ? 'col-size' : 'col-rail-width'}`}
+                      data-dim-cell="1"
+                      data-both={td.both}
+                      data-in={td.inch}
+                      data-cm={td.cm}
+                    >
+                      {td.inch}
                     </td>
                   );
                 }

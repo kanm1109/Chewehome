@@ -58,4 +58,27 @@ const activeNiches = site.niches.filter((n) =>
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    (function () {
+      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pills .filter-pill'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.grid-3 .card[data-category]'));
+      if (!pills.length || !cards.length) return;
+      pills.forEach(function (pill) {
+        pill.setAttribute('aria-pressed', pill.classList.contains('active') ? 'true' : 'false');
+        pill.addEventListener('click', function () {
+          var filter = pill.getAttribute('data-filter') || 'all';
+          pills.forEach(function (p) {
+            var isActive = p === pill;
+            p.classList.toggle('active', isActive);
+            p.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute('data-category');
+            card.hidden = filter !== 'all' && cat !== filter;
+          });
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

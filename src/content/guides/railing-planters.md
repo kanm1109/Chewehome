@@ -28,12 +28,12 @@ specColumns:
     label: "Rail Width"
     unit: "text"
     filterable: false
-  - key: "rail_type"
-    label: "Rail Type"
-    unit: "text"
-    filterable: false
   - key: "size"
     label: "L × W × H"
+    unit: "text"
+    filterable: false
+  - key: "rail_type"
+    label: "Rail Type"
     unit: "text"
     filterable: false
   - key: "attachment"
