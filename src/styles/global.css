@@ -1255,4 +1255,74 @@ thead .col-sticky-model {
   }
 }
 
+/* === Kaliolab Home Brand Logo & Self-Hosted Caveat 700 (logo only!) === */
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/caveat-700.woff2') format('woff2');
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+.brand-logo {
+  height: 38px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+.brand-wordmark {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1;
+  color: #2B2420;
+  letter-spacing: 0;
+}
+@media (min-width: 720px) {
+  .brand-logo { height: 44px; }
+  .brand-wordmark { font-size: 30px; }
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+}
+.footer-wordmark { font-size: 28px; }
+
+.logo-chip {
+  background: #FBF7F0;
+  border: 1px solid var(--sand);
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.logo-chip img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+.author-avatar.logo-chip {
+  background: #FBF7F0;
+  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+}
+.author-avatar.logo-chip img {
+  height: 36px;
+  width: auto;
+}
+
+
 

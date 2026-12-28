@@ -1,4 +1,4 @@
-# Chewehome PREVIEW build — block all search engine indexing.
+# Kaliolab Home PREVIEW build — block all search engine indexing.
 User-agent: *
 Disallow: /
 

@@ -29,7 +29,9 @@ const activeNiches = site.niches.filter((n) =>
 
 const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
 const canonicalUrl = toCanonical(canonicalPath, site.siteOrigin);
-const ogImageUrl = ogImage ? toCanonical(ogImage, site.siteOrigin) : null;
+const ogImageUrl = ogImage
+  ? toCanonical(ogImage, site.siteOrigin)
+  : toCanonical('/images/og-default.png', site.siteOrigin);
 const currentPath = Astro.url.pathname;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -43,15 +45,18 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1B18'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23FAF8F4'%3EC%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" type="image/x-icon" sizes="32x32" href={withBase('/favicon.ico')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
 
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta property="og:image" content={ogImageUrl} />
 
+    <link rel="preload" href={withBase('/fonts/caveat-700.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -69,8 +74,8 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href={withBase('/')} data-track="internal">
-          <span class="brand-mark" aria-hidden="true">C</span>
-          <span>{site.name}</span>
+          <img class="brand-logo" src={withBase('/images/logo-window.svg')} alt="" width="44" height="44" />
+          <span class="brand-wordmark">{site.name}</span>
         </a>
 
         <button
@@ -119,7 +124,12 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
       <div class="container">
         <div class="footer-grid">
           <div>
-            <div class="footer-brand">{site.name}</div>
+            <div class="footer-brand">
+              <span class="logo-chip" aria-hidden="true">
+                <img src={withBase('/images/logo-window.svg')} alt="" width="34" height="34" />
+              </span>
+              <span class="brand-wordmark footer-wordmark">{site.name}</span>
+            </div>
             <p class="footer-note">
               {site.tagline} We compared published specs and have not tested these products.
             </p>

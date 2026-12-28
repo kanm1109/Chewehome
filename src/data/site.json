@@ -1,14 +1,14 @@
 {
-  "name": "Chewehome",
+  "name": "Kaliolab Home",
   "tagline": "Small-home products that fit, compared by published specs.",
   "description": "Small-home products that fit, compared by published specs. We compile manufacturer dimensions, compatibility limits, and safety notes—without claiming hands-on testing we did not perform.",
   "previewMode": true,
-  "siteOrigin": "https://kanm1109.github.io",
-  "contactEmail": "hello@chewehome.example",
+  "siteOrigin": "https://home.kaliolab.com",
+  "contactEmail": "hello@home.kaliolab.com",
   "affiliateStatus": {
     "enrolled": false,
     "program": "Amazon Associates",
-    "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission. No affiliate tracking tags are active."
+    "note": "Kaliolab Home is currently NOT enrolled in Amazon Associates and earns zero affiliate commission. No affiliate tracking tags are active."
   },
   "nav": [
     { "label": "Guides", "href": "/blog/" },

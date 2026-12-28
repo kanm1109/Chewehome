@@ -1,6 +1,6 @@
-# Chewehome Article Template
+# Kaliolab Home Article Template
 
-Every published buying guide on Chewehome follows this structure so readers can check fit before buying using published manufacturer specs only.
+Every published buying guide on Kaliolab Home follows this structure so readers can check fit before buying using published manufacturer specs only.
 
 ## 1. Required Section Order
 1. **Quick Answer** (`#quick-answer`)
@@ -64,7 +64,7 @@ Every published buying guide on Chewehome follows this structure so readers can 
 - **Rotatable / multi-orientation items:**
   - Test both orientations when computing whether a fixed tray or bin fits an opening.
 - **Author & testing honesty:**
-  - Author is always **`Chewehome Editorial Team`** (no fictional personas).
+  - Author is always **`Kaliolab Home Editorial Team`** (no fictional personas).
   - Include the single concise honesty line: `"We compared published specs and have not tested these products."`
 
 ## 3. Title, Meta & Images

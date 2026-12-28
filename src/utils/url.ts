@@ -3,7 +3,7 @@ const NORMALIZED_BASE = RAW_BASE.endsWith('/') ? RAW_BASE.slice(0, -1) : RAW_BAS
 
 /**
  * Prefix internal paths and /images/* assets with Astro's configured base path
- * (/Chewehome). Leaves absolute external URLs, anchors, mailto:, tel:, and
+ * (/). Leaves absolute external URLs, anchors, mailto:, tel:, and
  * already-prefixed paths untouched.
  */
 export function withBase(path: string): string {

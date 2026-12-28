@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://kanm1109.github.io',
-  base: '/Chewehome',
+  site: 'https://home.kaliolab.com',
+  base: '/',
   output: 'static',
   trailingSlash: 'always',
   build: {
@@ -11,7 +11,7 @@ export default defineConfig({
   },
   integrations: [sitemap()],
   redirects: {
-    '/guides/pantry-organizers/': '/Chewehome/guides/pantry-bins-by-shelf-depth/',
-    '/guides/grow-lights/': '/Chewehome/guides/grow-lights-for-apartments/',
+    '/guides/pantry-organizers/': '/guides/pantry-bins-by-shelf-depth/',
+    '/guides/grow-lights/': '/guides/grow-lights-for-apartments/',
   },
 });

@@ -1,13 +1,14 @@
 {
-  "name": "chewehome",
+  "name": "kaliolab-home",
   "type": "module",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "validate:products": "node scripts/validate-products.mjs",
     "test": "node scripts/test-fit.mjs",
+    "check:brand": "node scripts/check-brand.mjs",
     "dev": "node scripts/validate-products.mjs && astro dev",
-    "build": "node scripts/validate-products.mjs && node scripts/test-fit.mjs && astro build",
+    "build": "node scripts/validate-products.mjs && node scripts/test-fit.mjs && astro build && node scripts/check-brand.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

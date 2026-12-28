@@ -6,7 +6,7 @@ export interface FitProduct {
 }
 
 /**
- * Global fit rule for ALL Chewehome guides:
+ * Global fit rule for ALL Kaliolab Home guides:
  * A product must be STRICTLY SMALLER than the opening/space.
  * Equal measurements do NOT fit.
  */
