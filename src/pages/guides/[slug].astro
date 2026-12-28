@@ -50,6 +50,14 @@ const columns = data.specColumns ?? [];
 const nicheInfo = site.niches.find((n) => n.slug === data.category);
 const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
 
+const widthGroups = ['~5 in', '6–8 in', '9 in+'];
+const groupedProducts = widthGroups
+  .map((group) => ({
+    group,
+    items: products.filter((p) => p.specs.width_group === group),
+  }))
+  .filter((g) => g.items.length > 0);
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -90,8 +98,8 @@ const breadcrumbSchema = {
 const tocItems = [
   { id: 'quick-answer', label: '1. Quick Answer' },
   { id: 'spec-table', label: '2. Spec Comparison Table' },
-  { id: 'measure-diagram', label: '3. How to Measure' },
-  { id: 'fit-cases', label: '4. Which Model Fits Which Case' },
+  { id: 'measure-diagram', label: '3. Measurement Diagrams (4 SVG)' },
+  { id: 'fit-cases', label: '4. Width Groups & Fit Cases' },
   { id: 'who-should-skip', label: '5. Who Should Skip' },
   { id: 'safety-limits', label: '6. Safety Limits' },
   { id: 'faq', label: '7. FAQ' },
@@ -122,7 +130,7 @@ const tocItems = [
         <h1>{data.title}</h1>
         <p class="hero-lead" style="margin: 0; text-align: left;">{data.description}</p>
         <div class="article-meta">
-          <span>Updated {data.updatedDate}</span>
+          <span>Checked 2026-12-28</span>
           <span>·</span>
           <span>By {site.name} Editorial Team (published specs, not hands-on tested)</span>
         </div>
@@ -130,6 +138,17 @@ const tocItems = [
 
       <div class="article-layout">
         <div class="article-main">
+          {data.coverImage && (
+            <figure class="cover-figure">
+              <div class="article-hero-img" style="margin-bottom: 0.5rem;">
+                <img src={withBase(data.coverImage)} alt={data.coverAlt || data.title} width="1200" height="800" />
+              </div>
+              {data.coverCaption && (
+                <figcaption class="cover-caption">{data.coverCaption}</figcaption>
+              )}
+            </figure>
+          )}
+
           <details class="mobile-toc">
             <summary>On this page <span aria-hidden="true">▾</span></summary>
             <ul class="toc-list">
@@ -140,14 +159,26 @@ const tocItems = [
           <!-- 1. Quick Answer -->
           <section class="verdict-box" id="quick-answer" aria-labelledby="quick-answer-heading">
             <span class="eyebrow">1. Quick Answer</span>
-            <h2 id="quick-answer-heading">Bottom line</h2>
+            <h2 id="quick-answer-heading">Start with cabinet opening width</h2>
             <p style="margin-bottom: 0;">{data.quickAnswer}</p>
           </section>
 
-          <!-- 2. Spec Comparison Table -->
+          <!-- 2. Spec Comparison Table + Mandatory Data Notes -->
           <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
             <span class="eyebrow">2. Spec Comparison Table</span>
-            <h2 id="spec-table-heading">Published manufacturer specifications</h2>
+            <h2 id="spec-table-heading">Published dimensions, max load, tiers &amp; wheels</h2>
+
+            {data.dataNotes && data.dataNotes.length > 0 && (
+              <div class="callout" style="margin-top: 0; margin-bottom: 1.25rem;" role="note">
+                <strong style="display: block; margin-bottom: 0.45rem;">Important data notes:</strong>
+                <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem;">
+                  {data.dataNotes.map((n) => (
+                    <li style="margin-top: 0.25rem;">{n}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {productData && columns.length > 0 ? (
               <SpecTable
                 columns={columns}
@@ -157,36 +188,49 @@ const tocItems = [
               />
             ) : (
               <div class="callout">
-                <p style="margin-bottom: 0;">No verified product JSON dataset found for this guide.</p>
+                <p style="margin-bottom: 0;">No product JSON dataset found for this guide.</p>
               </div>
             )}
           </section>
 
-          <!-- 3. Measurement SVG Diagram -->
+          <!-- 3. Four SVG Measurement Diagrams -->
           {data.diagramType && data.diagramType !== 'none' && (
             <section class="article-section" id="measure-diagram" aria-labelledby="measure-diagram-heading">
               <span class="eyebrow">3. How to Measure</span>
-              <h2 id="measure-diagram-heading">Check these clearances before buying</h2>
+              <h2 id="measure-diagram-heading">4 cabinet measurement diagrams</h2>
               <MeasureDiagram type={data.diagramType} />
             </section>
           )}
 
-          <!-- 4. Which Model Fits Which Case -->
+          <!-- 4. Grouped by Width -->
           <section class="article-section" id="fit-cases" aria-labelledby="fit-cases-heading">
-            <span class="eyebrow">4. Fit by Case</span>
-            <h2 id="fit-cases-heading">Which model fits which case</h2>
-            <div class="grid-2">
-              {products.map((p) => (
-                <div class="product-card" style="margin-top: 0;">
-                  <span class="pill">{p.brand} · {p.model_number}</span>
-                  <h3>{p.model}</h3>
-                  <p style="margin-bottom: 0.75rem;">{p.best_for || 'Not published'}</p>
-                  <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem;">
-                    Spec source ({p.checked_date}) ↗
-                  </a>
+            <span class="eyebrow">4. Grouped by Width</span>
+            <h2 id="fit-cases-heading">Which model fits each opening width</h2>
+            <p>
+              Your cabinet opening must be <strong>wider than the number listed in the table</strong>, measured at the narrowest point (hinge edge to pipe or frame). No arbitrary minimum clearance gap is assumed.
+            </p>
+            {groupedProducts.map((grp) => (
+              <div class="width-group-block">
+                <h3 class="width-group-heading">Opening width: {grp.group}</h3>
+                <div class="grid-2">
+                  {grp.items.map((p) => (
+                    <div class="product-card" style="margin-top: 0;">
+                      <span class="pill">{p.brand}{p.model_number && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
+                      <h4>{p.model}</h4>
+                      <p style="font-size: 0.88rem; margin-bottom: 0.65rem;">
+                        <strong>W × D × H:</strong> {p.specs.width_in} × {p.specs.depth_in} × {p.specs.height_in} in
+                        &nbsp;·&nbsp; <strong>Tiers:</strong> {p.specs.tiers ?? 'Not published'}
+                        &nbsp;·&nbsp; <strong>Wheels:</strong> {p.specs.wheels ?? 'Not published'}
+                      </p>
+                      <p style="font-size: 0.88rem; margin-bottom: 0.75rem;">{p.best_for || 'Not published'}</p>
+                      <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
+                        Source ({p.checked_date}) ↗
+                      </a>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </section>
 
           <!-- 5. Who Should Skip -->
@@ -196,13 +240,13 @@ const tocItems = [
             <ul class="skip-list">
               {products.map((p) => (
                 <li>
-                  <strong>{p.brand} {p.model} ({p.model_number}):</strong> {p.skip_if || 'Not published'}
+                  <strong>{p.brand} {p.model}{p.model_number && p.model_number !== 'Not published' ? ` (${p.model_number})` : ''}:</strong> {p.skip_if || 'Not published'}
                 </li>
               ))}
             </ul>
           </section>
 
-          <!-- 6. Mandatory Safety Limits (sourced only) -->
+          <!-- 6. Mandatory Safety Limits -->
           <section class="article-section" id="safety-limits" aria-labelledby="safety-heading">
             <span class="eyebrow">6. Safety Limits</span>
             <h2 id="safety-heading">Documented safety &amp; installation limits</h2>
@@ -220,7 +264,6 @@ const tocItems = [
             </div>
           </section>
 
-          <!-- Editorial Transparency Note -->
           <section class="article-section">
             <div class="callout">
               <Content />
@@ -243,14 +286,13 @@ const tocItems = [
             </div>
           </section>
 
-          <!-- Organization Author Box -->
           <section class="article-section">
             <div class="author-box">
               <span class="author-avatar" aria-hidden="true">C</span>
               <div>
                 <strong style="display: block; margin-bottom: 0.2rem;">{site.name} Editorial Team</strong>
                 <p style="font-size: 0.88rem; margin: 0; color: var(--taupe);">
-                  We compare published manufacturer specifications; we have not hands-on tested these products. No fictional authors, no fabricated ratings. <a href={withBase('/about/')} data-track="internal">Read our methodology →</a>
+                  We compare published manufacturer specifications; we have not hands-on tested these products. No prices, customer review quotes, or affiliate tags are shown. <a href={withBase('/about/')} data-track="internal">Read our methodology →</a>
                 </p>
               </div>
             </div>
@@ -267,7 +309,7 @@ const tocItems = [
           <div class="sidebar-card" style="background: var(--linen);">
             <h3>Disclosure</h3>
             <p style="font-size: 0.82rem; color: var(--charcoal-soft); margin-bottom: 0;">
-              Not enrolled in Amazon Associates. Zero affiliate tracking tags. Buy buttons appear only when an exact product URL exists. <a href={withBase('/affiliate-disclosure/')} data-track="internal">Details →</a>
+              Not enrolled in Amazon Associates. No buy buttons, prices, or tracking tags are active. <a href={withBase('/affiliate-disclosure/')} data-track="internal">Details →</a>
             </p>
           </div>
         </aside>

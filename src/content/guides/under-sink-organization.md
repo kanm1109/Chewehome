@@ -1,63 +1,70 @@
 ---
-title: "Under-Sink Organizers Compared by Published Specs (TEST Framework)"
-description: "Compare under-sink organizer footprints, pipe clearances, mount types, and published weight limits before buying—built on the shared spec-table framework."
+title: "Under-Sink Organizers Compared by Published Specs"
+description: "Seven under-sink organizers compared strictly by manufacturer-published width, depth, height, max load, tier count, and wheels—grouped by opening width."
 category: "kitchen-pantry"
 draft: false
 featured: true
 publishDate: "2026-12-28"
 updatedDate: "2026-12-28"
 diagramType: "under-sink"
-quickAnswer: "Choose a narrow freestanding two-tier sliding unit only when the clear width beside your drain pipe exceeds the unit's published footprint with door hinges closed. Use a washable low floor bin directly beneath a P-trap, or an expandable wraparound shelf when centered plumbing splits the cabinet."
+coverImage: "/images/under-sink-cover.webp"
+coverAlt: "AI-generated illustration of a neutral organized under-sink cabinet interior"
+coverCaption: "AI-generated illustration, not a specific product"
+quickAnswer: "Match your cabinet's narrowest opening width (hinge edge to pipe or frame) against the width groups below: ~5 in, 6–8 in, or 9 in+. The opening must be wider than the number in the table. For low trays (about 4.5–5.3 in / 11.4–13.5 cm tall), measure your tallest bottle standing inside the tray against the bottom of the sink basin."
+dataNotes:
+  - "Both YouCopia RollOut models (5\" and 8\") have a depth of 21.3 in (54.1 cm) when the hanging basket is attached."
+  - "Joseph Joseph 85197: manufacturer lists 18 in as width (W) and 6.75 in as depth (D). This table reorders them by cabinet insertion orientation (6.75 in W × 18.0 in D)."
+  - "Sterilite 1588: manufacturer lists dimensions as L × W × H (17.75 × 13.25 × 8.875 in). This table treats L as depth (D)."
+  - "YouCopia SinkSuite Cleaning Caddy: the manufacturer's 2023 press release listed width as 8.0 in; this table uses the 2025 published figure of 7.5 in."
+  - "Low caddies (height approximately 4.5–5.3 in / 11.4–13.5 cm): published height does not include bottles. Measure your tallest bottle before buying."
 specColumns:
+  - key: "width_group"
+    label: "Width Group"
+    unit: "text"
+    filterable: true
   - key: "width_in"
-    label: "Width"
+    label: "W"
     unit: "dimension_in"
     filterable: false
   - key: "depth_in"
-    label: "Depth"
+    label: "D"
     unit: "dimension_in"
     filterable: false
   - key: "height_in"
-    label: "Height"
+    label: "H"
     unit: "dimension_in"
-    filterable: false
-  - key: "mount_type"
-    label: "Mount Type"
-    unit: "text"
-    filterable: true
-  - key: "pipe_clearance"
-    label: "Pipe Layout"
-    unit: "text"
-    filterable: true
-  - key: "tiers"
-    label: "Tiers"
-    unit: "text"
-    filterable: false
-  - key: "material"
-    label: "Material"
-    unit: "text"
     filterable: false
   - key: "max_load_lb"
     label: "Max Load"
     unit: "weight_lb"
     filterable: false
+  - key: "tiers"
+    label: "Tiers"
+    unit: "text"
+    filterable: true
+  - key: "wheels"
+    label: "Wheels"
+    unit: "text"
+    filterable: true
 safetyLimits:
   - label: "Keep shutoff valves accessible"
-    detail: "Do not block emergency water shutoff valves behind heavy loaded racks. Leave clear hand access so valves can be turned off quickly during a leak."
+    detail: "Do not block water shutoff valves behind loaded organizers. Leave unobstructed hand access so valves can be reached quickly in the event of a leak."
     sourceUrl: "https://www.epa.gov/watersense/fix-leak-week"
     sourceName: "US EPA WaterSense"
-  - label: "Separate household cleaners properly"
-    detail: "Follow product label directions when storing dish soap, detergents, or cleaners under sinks, and keep chemical containers out of reach of children and pets."
+  - label: "Follow cleaning product storage labels"
+    detail: "Store household cleaners according to manufacturer label directions and keep containers out of reach of children and pets."
     sourceUrl: "https://www.epa.gov/saferchoice"
     sourceName: "US EPA Safer Choice"
 faqs:
-  - question: "Are these products hands-on tested?"
-    answer: "No. Chewehome compares published manufacturer specifications and documented limits; we do not perform hands-on lab testing. The rows currently shown in this branch are clearly labeled TEST mock records used only to verify the page framework."
-  - question: "Why do some cells say Not published?"
-    answer: "If a manufacturer spec sheet does not disclose a dimension or load rating, we display 'Not published' instead of estimating or copying unverified third-party claims."
-  - question: "Why is there no buy button on some rows?"
-    answer: "A product link button renders only when an exact, verified product URL is present in src/data/products/{slug}.json. Missing links never fall back to generic search pages."
+  - question: "How much wider does my cabinet opening need to be than the table width?"
+    answer: "Your cabinet opening must be wider than the number listed in the table, measured at the narrowest point between hinges, face frame, and pipes. We do not set a fixed minimum clearance gap."
+  - question: "Were these organizers hands-on tested?"
+    answer: "No. This page compares published manufacturer specifications only—checked on 2026-12-28. No prices, customer review quotes, or quality judgments are included."
+  - question: "Why are there no buy buttons or prices?"
+    answer: "Chewehome is not enrolled in Amazon Associates and does not display static prices. Buy buttons are hidden until verified exact product links are added."
+  - question: "Why do some cells show Not published?"
+    answer: "Where a manufacturer page did not publish a value (or could not be retrieved during our check), the table displays 'Not published' rather than estimating."
 relatedGuides: []
 ---
 
-This page demonstrates the shared specification-comparison framework using clearly labeled `TEST` mock records stored in `src/data/products/under-sink-organization.json`. No real affiliate tags or hands-on testing claims are present.
+All dimensions, load ratings, tier counts, and wheel statuses above come directly from the linked manufacturer pages checked on `2026-12-28`. No customer reviews, prices, or quality descriptors are included.

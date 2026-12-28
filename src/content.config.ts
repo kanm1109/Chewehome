@@ -14,6 +14,10 @@ const guides = defineCollection({
     updatedDate: z.string(),
     readTime: z.string().optional(),
     diagramType: z.enum(['under-sink', 'none']).optional().default('none'),
+    coverImage: z.string().optional(),
+    coverAlt: z.string().optional(),
+    coverCaption: z.string().optional(),
+    dataNotes: z.array(z.string()).optional(),
     quickAnswer: z.string().optional(),
     specColumns: z
       .array(

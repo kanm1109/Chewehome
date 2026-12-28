@@ -78,6 +78,10 @@ function buildFilterAttrs(item: ProductItem) {
   }
   return attrs;
 }
+function hasValidProductUrl(item: ProductItem): boolean {
+  return typeof item.product_url === 'string' && /^https?:\/\//i.test(item.product_url);
+}
+const showLinkCol = products.some(hasValidProductUrl);
 ---
 
 <div class="spec-framework" data-spec-table-root>
@@ -126,15 +130,14 @@ function buildFilterAttrs(item: ProductItem) {
           {columns.map((col) => (
             <th scope="col">{col.label}</th>
           ))}
-          <th scope="col">Amazon US</th>
           <th scope="col">Source &amp; Checked</th>
-          <th scope="col">Link</th>
+          {showLinkCol && <th scope="col">Link</th>}
         </tr>
       </thead>
       <tbody>
         {products.map((item) => {
           const filterAttrs = buildFilterAttrs(item);
-          const hasExactProductUrl = typeof item.product_url === 'string' && /^https?:\/\//i.test(item.product_url);
+          const hasExactProductUrl = hasValidProductUrl(item);
           return (
             <tr data-spec-row {...filterAttrs}>
               <td>
@@ -164,26 +167,27 @@ function buildFilterAttrs(item: ProductItem) {
                   </td>
                 );
               })}
-              <td>{item.sold_on_amazon_us ? 'Yes' : 'No'}</td>
               <td>
                 <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a><br />
                 <span class="checked-date">{item.checked_date}</span>
               </td>
-              <td>
-                {hasExactProductUrl ? (
-                  <a
-                    class="btn btn-primary spec-buy-btn"
-                    href={item.product_url!}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    data-track="product"
-                  >
-                    View product
-                  </a>
-                ) : (
-                  <span class="not-published">No direct link</span>
-                )}
-              </td>
+              {showLinkCol && (
+                <td>
+                  {hasExactProductUrl ? (
+                    <a
+                      class="btn btn-primary spec-buy-btn"
+                      href={item.product_url!}
+                      target="_blank"
+                      rel="noopener noreferrer nofollow"
+                      data-track="product"
+                    >
+                      View product
+                    </a>
+                  ) : (
+                    <span class="not-published">No direct link</span>
+                  )}
+                </td>
+              )}
             </tr>
           );
         })}
