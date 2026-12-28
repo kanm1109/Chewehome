@@ -1,0 +1,284 @@
+{
+  "guide_slug": "grow-lights-for-apartments",
+  "test_data": false,
+  "group_order": [
+    "bulb",
+    "bar",
+    "clip",
+    "stand",
+    "panel"
+  ],
+  "group_labels": {
+    "bulb": "Grow light bulbs (E26 socket)",
+    "bar": "Under-shelf light bars",
+    "clip": "Clip-on lights",
+    "stand": "Countertop stand lights",
+    "panel": "2 × 2 ft panels"
+  },
+  "products": [
+    {
+      "brand": "GE",
+      "model": "BR30 Flowers and Fruit",
+      "model_number": "93101231",
+      "specs": {
+        "form": "bulb",
+        "watts": "9 W",
+        "ppf": "15 µmol/s",
+        "size": "4.96 L in",
+        "kelvin": "",
+        "timer": "",
+        "safety_listing": "",
+        "moisture": "Damp"
+      },
+      "best_for": "Low-wattage (9 W) BR30 bulb rated for damp locations in an existing E26 lamp.",
+      "skip_if": "you need higher total PPF output for a larger group of plants.",
+      "data_note": "",
+      "source_url": "https://shop.gelighting.com/products/ge-grow-light-for-plants-br30-led-light-bulbs-for-flowers-and-fruit-15-ppf",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Sylvania",
+      "model": "Full Cycle PAR38",
+      "model_number": "41268",
+      "specs": {
+        "form": "bulb",
+        "watts": "20 W",
+        "ppf": "30 µmol/s",
+        "size": "5.12 L × 4.72 dia in",
+        "kelvin": "",
+        "timer": "",
+        "safety_listing": "cULus",
+        "moisture": "Damp"
+      },
+      "best_for": "Existing E26 fixtures where you want both a cULus safety listing and a damp-location rating.",
+      "skip_if": "your lamp shade cannot clear a 4.72 in diameter PAR38 bulb.",
+      "data_note": "Brand states non-dimmable.",
+      "source_url": "https://shop.ledvanceus.com/products/sylvania-full-cycle-20w-led-grow-light-bulb-par38-30micromoles-80cri-non-dimmable-frosted-1pk/",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Sansi",
+      "model": "BR30 36W",
+      "model_number": "",
+      "specs": {
+        "form": "bulb",
+        "watts": "36 W",
+        "ppf": "65.6 µmol/s",
+        "size": "",
+        "kelvin": "4000 K",
+        "timer": "",
+        "safety_listing": "ETL",
+        "moisture": ""
+      },
+      "best_for": "The highest published PPF among the four bulbs (65.6 µmol/s) with an ETL listing.",
+      "skip_if": "your lamp has an enclosed shade or cannot support a bulb weighing about 1 lb.",
+      "data_note": "Weighs about 1 lb. Maker advises against using this bulb in enclosed fixtures.",
+      "source_url": "https://www.sansiled.com/products/br30-36w-led-grow-light-bulb",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Soltech",
+      "model": "Vita",
+      "model_number": "",
+      "specs": {
+        "form": "bulb",
+        "watts": "20 W",
+        "ppf": "25.95 µmol/s",
+        "size": "5 L × 3.75 dia in",
+        "kelvin": "3000 K",
+        "timer": "",
+        "safety_listing": "",
+        "moisture": ""
+      },
+      "best_for": "Warm 3000 K living-space lighting in a narrower 3.75 in diameter bulb.",
+      "skip_if": "you need a stated UL/ETL mark or damp-location rating in the product specs.",
+      "data_note": "Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://soltech.com/products/vita-grow-light",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "GE",
+      "model": "24 in Fixture, Seeds and Greens",
+      "model_number": "93101226",
+      "specs": {
+        "form": "bar",
+        "watts": "40 W",
+        "ppf": "72 µmol/s",
+        "size": "24.21 L in",
+        "kelvin": "",
+        "timer": "",
+        "safety_listing": "",
+        "moisture": "Damp"
+      },
+      "best_for": "Shelf setups needing stronger output (72 µmol/s PPF at 40 W) with a damp-location rating.",
+      "skip_if": "your shelf is 24.21 in or shorter, or you cannot hang it 6 to 12 in above plants.",
+      "data_note": "Brand recommends hanging 6 to 12 in above plants. Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://shop.gelighting.com/products/ge-grow-light-for-plants-led-plant-light-fixture-for-seeds-and-greens-integrated-light-fixture-72-ppf-24in",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Barrina",
+      "model": "T5 2 ft, 4 or 8 pack",
+      "model_number": "MF10",
+      "specs": {
+        "form": "bar",
+        "watts": "10 W/strip",
+        "ppf": "",
+        "size": "24 L in",
+        "kelvin": "5000 K",
+        "timer": "",
+        "safety_listing": "",
+        "moisture": ""
+      },
+      "best_for": "Multi-shelf bookcases or racks using linkable 24 in strips at 10 W per strip (5000 K).",
+      "skip_if": "you need a published PPF figure, damp rating, or built-in timer.",
+      "data_note": "Watts are listed per strip (10 W each). Do not exceed the maker's maximum number of linked strips. Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://www.barrina-led.com/products/barrina-t5-10w-led-grow-light-2ft-5000k-linkable",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Soltech",
+      "model": "Grove",
+      "model_number": "",
+      "specs": {
+        "form": "bar",
+        "watts": "11 W",
+        "ppf": "17 µmol/s",
+        "size": "18 L × 1 dia in",
+        "kelvin": "3000 K",
+        "timer": "Outlet timer included",
+        "safety_listing": "",
+        "moisture": "Do not get wet"
+      },
+      "best_for": "Slim 18 in under-shelf mounting with warm 3000 K light and an included outlet timer.",
+      "skip_if": "the fixture might get splashed—maker explicitly states do not get wet.",
+      "data_note": "Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://soltech.com/products/grove-led-grow-light",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Feit Electric",
+      "model": "8 in Clamp Mount",
+      "model_number": "GLP8FS/CLAMP/32W/LED",
+      "specs": {
+        "form": "clip",
+        "watts": "32 W",
+        "ppf": "",
+        "size": "7.8 × 7.8 in",
+        "kelvin": "4200 K",
+        "timer": "",
+        "safety_listing": "",
+        "moisture": "Damp"
+      },
+      "best_for": "Clamp-on mounting where a damp-location rating matters.",
+      "skip_if": "you need a built-in timer or a published PPF figure.",
+      "data_note": "Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://www.feit.com/products/8-in-clamp-mount-led-grow-light-glp8fs-clamp-32w-led",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Barrina",
+      "model": "Orbgrow 2-Head",
+      "model_number": "OG11A2",
+      "specs": {
+        "form": "clip",
+        "watts": "22 W",
+        "ppf": "",
+        "size": "",
+        "kelvin": "4000 K",
+        "timer": "4/8/12 h",
+        "safety_listing": "",
+        "moisture": ""
+      },
+      "best_for": "Two-head clip-on lighting with a built-in 4/8/12-hour timer.",
+      "skip_if": "you need a published PPF figure or damp-location rating.",
+      "data_note": "Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://www.barrina-led.com/products/barrina-orbgrow-2-x-11w-clip-on-led-grow-lights-4000k-full-spectrum-dimmable-timing-og11a2",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "AeroGarden",
+      "model": "Trio",
+      "model_number": "980204-0100",
+      "specs": {
+        "form": "stand",
+        "watts": "15 W",
+        "ppf": "",
+        "size": "24 D × 11–17 H in",
+        "kelvin": "",
+        "timer": "App timer",
+        "safety_listing": "",
+        "moisture": ""
+      },
+      "best_for": "Countertop or table plants with no shelf above, using an adjustable 11 to 17 in stand and app timer.",
+      "skip_if": "you need a published PPF figure, damp rating, or higher wattage.",
+      "data_note": "Look for a UL or ETL mark on the product before buying.",
+      "source_url": "https://scottsmiraclegro.com/en-us/aerogarden-trio-grow-light.html",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Mars Hydro",
+      "model": "TS600",
+      "model_number": "TS-600-2511",
+      "specs": {
+        "form": "panel",
+        "watts": "100 W",
+        "ppf": "190 µmol/s",
+        "size": "14 × 12.2 in",
+        "kelvin": "3000+5000 K",
+        "timer": "",
+        "safety_listing": "ETL",
+        "moisture": ""
+      },
+      "best_for": "A 2 × 2 ft growing area where you want the highest published PPF here (190 µmol/s) and an ETL listing.",
+      "skip_if": "you want a built-in timer or a stated IP moisture rating.",
+      "data_note": "",
+      "source_url": "https://www.mars-hydro.com/ts-600-led-grow-light",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "AC Infinity",
+      "model": "IONBOARD S22",
+      "model_number": "AC-IBS22",
+      "specs": {
+        "form": "panel",
+        "watts": "115 W",
+        "ppf": "",
+        "size": "11.81 × 11.81 in",
+        "kelvin": "3000+6500 K",
+        "timer": "Digital",
+        "safety_listing": "ETL",
+        "moisture": "IP-65"
+      },
+      "best_for": "A 2 × 2 ft growing area needing an ETL listing, IP-65 rating, and digital timer control.",
+      "skip_if": "you need a published PPF figure to compare directly against TS600.",
+      "data_note": "",
+      "source_url": "https://acinfinity.com/ionboard-s22-grow-light-board-115w-full-spectrum-led-2x2-coverage/",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

@@ -328,3 +328,74 @@ const { type } = Astro.props;
     </div>
   </div>
 )}
+
+{type === 'grow-lights' && (
+  <div class="diagram-wrap">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
+    </defs></svg>
+
+    <div class="diagram-grid diagram-grid-3">
+      <!-- A: Lamp-to-canopy distance -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view showing hanging distance between the bottom of a grow light and the top leaves of a plant">
+          <text x="180" y="20">Side view (hanging height)</text>
+          <rect class="z" x="72" y="64" width="216" height="80" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="92" y="42" width="176" height="22" rx="4" />
+            <line x1="120" y1="28" x2="120" y2="42" />
+            <line x1="240" y1="28" x2="240" y2="42" />
+            <rect x="132" y="170" width="96" height="26" rx="4" fill="#d8b99e" />
+            <ellipse cx="180" cy="156" rx="44" ry="12" fill="#8fb399" />
+          </g>
+          <line class="m" x1="226" y1="66" x2="226" y2="142" marker-start="url(#ar-g)" marker-end="url(#ar-g)" />
+          <circle class="c" cx="226" cy="104" r="13" /><text class="w" x="226" y="109">A</text>
+          <text class="b" x="150" y="100">Lamp to</text>
+          <text class="b" x="150" y="113">top leaves</text>
+          <text x="180" y="216">Measure to plant canopy</text>
+        </svg>
+        <figcaption><strong>A. Lamp-to-canopy distance:</strong> Measure from the bottom of the light down to the top leaves—not to the pot or shelf.</figcaption>
+      </figure>
+
+      <!-- B: Coverage width -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Front view showing width of the illuminated growing area beneath a grow light">
+          <text x="180" y="20">Front view (lit zone)</text>
+          <polygon points="122,60 238,60 306,162 54,162" fill="#f8ece6" stroke="#9c5638" stroke-dasharray="4 3" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="112" y="42" width="136" height="18" rx="4" />
+            <rect x="74" y="162" width="44" height="28" rx="3" fill="#d8b99e" />
+            <rect x="158" y="162" width="44" height="28" rx="3" fill="#d8b99e" />
+            <rect x="242" y="162" width="44" height="28" rx="3" fill="#d8b99e" />
+          </g>
+          <line class="m" x1="56" y1="126" x2="304" y2="126" marker-start="url(#ar-g)" marker-end="url(#ar-g)" />
+          <circle class="c" cx="180" cy="126" r="13" /><text class="w" x="180" y="131">B</text>
+          <text class="b" x="180" y="102">Coverage width</text>
+          <text x="180" y="216">Width of growing area</text>
+        </svg>
+        <figcaption><strong>B. Coverage width:</strong> Measure the full width of the shelf or trays holding plants so you match fixture length or panel footprint.</figcaption>
+      </figure>
+
+      <!-- C: Cord drip loop below wall outlet -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Wall outlet diagram showing power cord dipping lower than the outlet to form a drip loop">
+          <text x="180" y="20">Wall outlet (drip loop)</text>
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="240" y="48" width="52" height="74" rx="5" fill="#f2ece5" />
+            <rect x="256" y="64" width="20" height="16" rx="2" fill="#e3d8c8" />
+            <rect x="256" y="90" width="20" height="16" rx="2" fill="#e3d8c8" />
+          </g>
+          <path d="M90 54 H116 V136 Q116 178 172 178 Q226 178 226 130 V98 H258" fill="none" stroke="#1f1b18" stroke-width="3" />
+          <line class="d" x1="100" y1="122" x2="294" y2="122" />
+          <text x="172" y="114">Outlet level</text>
+          <circle class="c" cx="172" cy="154" r="13" /><text class="w" x="172" y="159">C</text>
+          <path d="M172 183 L167 194 Q172 200 177 194 Z" fill="#4d6b5f" />
+          <text class="b" x="104" y="92">From</text>
+          <text class="b" x="104" y="105">light</text>
+          <text x="180" y="218">Loop dips below outlet</text>
+        </svg>
+        <figcaption><strong>C. Drip loop:</strong> Let the power cord dip lower than the wall outlet so stray water drips off the bottom of the loop instead of into the socket.</figcaption>
+      </figure>
+    </div>
+  </div>
+)}

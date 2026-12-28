@@ -26,9 +26,10 @@ interface ProductItem {
 interface Props {
   columns: SpecColumn[];
   products: ProductItem[];
+  emptyLabel?: string;
 }
 
-const { columns, products } = Astro.props;
+const { columns, products, emptyLabel = 'Not published' } = Astro.props;
 const isCompact = products.length < 15;
 
 function roundOneDecimal(val: number): string {
@@ -110,14 +111,14 @@ function formatDimension(
 }
 
 function formatWeightLb(val: unknown): string {
-  if (val === null || val === undefined || val === '') return 'Not published';
+  if (val === null || val === undefined || val === '') return emptyLabel;
   const num = Number(val);
-  if (Number.isNaN(num)) return 'Not published';
+  if (Number.isNaN(num)) return emptyLabel;
   return `${num} lb`;
 }
 
 function formatCell(col: SpecColumn, val: unknown): string {
-  if (val === null || val === undefined || val === '') return 'Not published';
+  if (val === null || val === undefined || val === '') return emptyLabel;
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
   if (col.unit === 'weight_lb') return formatWeightLb(val);
   return String(val);
@@ -147,7 +148,8 @@ function buildFilterAttrs(item: ProductItem) {
   return attrs;
 }
 
-const isHiddenOnMobile = (colKey: string) => colKey === 'width_group' || colKey === 'group';
+const isHiddenOnMobile = (colKey: string) =>
+  colKey === 'width_group' || colKey === 'group' || colKey === 'form';
 ---
 
 <div class="spec-framework" data-spec-table-root>
@@ -223,14 +225,14 @@ const isHiddenOnMobile = (colKey: string) => colKey === 'width_group' || colKey 
                       data-in={d?.inch}
                       data-cm={d?.cm}
                     >
-                      {d ? d.inch : <span class="not-published">Not published</span>}
+                      {d ? d.inch : <span class="not-published">{emptyLabel}</span>}
                     </td>
                   );
                 }
                 const formatted = formatCell(col, item.specs[col.key]);
                 return (
                   <td class={isHiddenOnMobile(col.key) ? 'col-hide-mobile' : undefined}>
-                    {formatted === 'Not published' ? <span class="not-published">Not published</span> : formatted}
+                    {formatted === emptyLabel ? <span class="not-published">{emptyLabel}</span> : formatted}
                   </td>
                 );
               })}

@@ -131,4 +131,16 @@ const fridge = fridgeTurntables[0];
 assert.equal(meetsMinimum(13.5, fridge.specs.min_shelf_w_in) && meetsMinimum(11.5, fridge.specs.min_shelf_d_in), true);
 assert.equal(meetsMinimum(13.4, fridge.specs.min_shelf_w_in) && meetsMinimum(11.5, fridge.specs.min_shelf_d_in), false);
 
-console.log('[test-fit] OK — drawer (13=8, 14=10), pantry deepest-fit, and lazy-susan (11=3, 12=4, 13=7, 14=8, 17=9) verified.');
+// 5. grow-lights-for-apartments verification
+const growRaw = fs.readFileSync(
+  path.resolve(process.cwd(), 'src/data/products/grow-lights-for-apartments.json'),
+  'utf-8'
+);
+assert.equal(/not certified/i.test(growRaw), false, 'Must never write "not certified"');
+const growData = JSON.parse(growRaw);
+assert.equal(growData.products.length, 12, 'Expected 12 grow light models');
+const listedBrands = growData.products.filter((p) => p.specs.safety_listing).map((p) => p.brand);
+assert.deepEqual(listedBrands, ['Sylvania', 'Sansi', 'Mars Hydro', 'AC Infinity']);
+assert.equal((40 * 12 * 30) / 1000, 14.4, 'Monthly kWh example mismatch');
+
+console.log('[test-fit] OK — drawer, pantry, lazy-susan, and grow-lights (12 models, 4 safety listings, 14.4 kWh) verified.');

@@ -23,8 +23,8 @@
         "max_load_lb": null
       },
       "best_for": "Compact 11 in cabinets when you want three removable divider bins on a spinning tray.",
-      "skip_if": "your smaller cabinet side is 10.6 in or less, or tall items above the 4.2 in rim hit the upper shelf.",
-      "data_note": "Includes 3 bins. Rim height (4.2 in) excludes items standing inside.",
+      "skip_if": "your smaller cabinet side is 10.6 in or less, or tall items above the 4.2 in tray hit the upper shelf.",
+      "data_note": "Includes 3 bins. Total height (4.2 in) excludes items standing inside.",
       "source_url": "https://youcopia.com/products/smoothspin-turntable-organizer-with-3-bins",
       "checked_date": "2026-12-28",
       "sold_on_amazon_us": false,
@@ -43,8 +43,8 @@
         "max_load_lb": null
       },
       "best_for": "Compact 11 in cabinets when you want six smaller divider bins instead of three wider ones.",
-      "skip_if": "your smaller cabinet side is 10.6 in or less, or items above the 4.2 in rim hit the upper shelf.",
-      "data_note": "Includes 6 bins. Rim height (4.2 in) excludes items standing inside.",
+      "skip_if": "your smaller cabinet side is 10.6 in or less, or items above the 4.2 in tray hit the upper shelf.",
+      "data_note": "Includes 6 bins. Total height (4.2 in) excludes items standing inside.",
       "source_url": "https://youcopia.com/products/smoothspin-turntable-with-6-bins",
       "checked_date": "2026-12-28",
       "sold_on_amazon_us": false,
@@ -123,7 +123,7 @@
         "tiers": "1",
         "max_load_lb": null
       },
-      "best_for": "Single-tier 12 in cabinets when you want raised 3.63 in walls around spices or jars.",
+      "best_for": "Single-tier 12 in cabinets needing a compact turntable with 3.63 in total height.",
       "skip_if": "your smaller cabinet side is 12 in or less, or you need a published weight limit.",
       "data_note": "",
       "source_url": "https://www.umbra.com/products/bellwood-lazy-susan",

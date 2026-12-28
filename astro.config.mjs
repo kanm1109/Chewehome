@@ -12,5 +12,6 @@ export default defineConfig({
   integrations: [sitemap()],
   redirects: {
     '/guides/pantry-organizers/': '/Chewehome/guides/pantry-bins-by-shelf-depth/',
+    '/guides/grow-lights/': '/Chewehome/guides/grow-lights-for-apartments/',
   },
 });

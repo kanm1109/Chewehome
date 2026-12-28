@@ -66,7 +66,7 @@ const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
 
 // Group products dynamically using JSON group_order (fallback to width_group for under-sink)
 const getGroupKey = (p: (typeof products)[number]) =>
-  String(p.specs.group ?? p.specs.width_group ?? 'Other');
+  String(p.specs.group ?? p.specs.form ?? p.specs.width_group ?? 'Other');
 
 const defaultGroupOrder = Array.from(new Set(products.map(getGroupKey)));
 const groupOrder = productData?.group_order ?? defaultGroupOrder;
@@ -308,8 +308,18 @@ const tocItems = [
           <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
             <span class="eyebrow">Comparison Table</span>
             <h2 id="spec-table-heading">Published specs side by side</h2>
+            {guide.id === 'grow-lights-for-apartments' && (
+              <div class="callout" style="margin: 0 0 1.15rem;">
+                <p style="margin-bottom: 0.5rem;">
+                  <strong>PPF vs. PPFD:</strong> PPF (µmol/s) measures the total plant-usable light leaving the fixture every second. PPFD measures how much light hits one spot at a set distance—so we leave Barrina and AC Infinity PPFD values out of this table rather than mixing unmatched test distances.
+                </p>
+                <p style="margin-bottom: 0;">
+                  <strong>Monthly electricity estimate:</strong> <code>watts × hours/day × 30 ÷ 1000 = kWh/month</code>. Example: <code>40 W × 12 h/day × 30 ÷ 1000 = 14.4 kWh/month</code>.
+                </p>
+              </div>
+            )}
             {productData && columns.length > 0 && (
-              <SpecTable columns={columns} products={products} />
+              <SpecTable columns={columns} products={products} emptyLabel={data.emptyLabel} />
             )}
           </section>
 
@@ -337,31 +347,44 @@ const tocItems = [
                 Round turntables need a cabinet strictly wider and deeper than the tray diameter. Joseph Joseph FridgeStore 851666 is grouped separately because it is designed for refrigerator shelves (13.5 × 11.5 in minimum).
               </p>
             )}
+            {guide.id === 'grow-lights-for-apartments' && (
+              <p class="section-intro">
+                Cards show published watts, PPF, and size where stated. For models without a safety listing on the product page, check for a UL or ETL mark on the product before buying.
+              </p>
+            )}
             {groupedProducts.map((grp) => (
               <div class="width-group-block">
                 <h3 class="width-group-heading">{grp.group}</h3>
                 <div class="grid-2">
                   {grp.items.map((p) => {
                     const s = p.specs;
-                    const wVal =
-                      s.width_in !== undefined && s.width_in !== null
-                        ? `${s.width_in}`
-                        : s.min_width_in !== undefined && s.max_width_in !== undefined
-                          ? s.min_width_in === s.max_width_in
-                            ? `${s.min_width_in}`
-                            : `${s.min_width_in}–${s.max_width_in}`
-                          : '';
-                    const dVal = s.depth_in !== undefined && s.depth_in !== null ? `${s.depth_in}` : '';
-                    const hVal = s.height_in !== undefined && s.height_in !== null ? `${s.height_in}` : '';
-                    const dimsLine = [wVal && `${wVal} W`, dVal && `${dVal} D`, hVal && `${hVal} H`]
-                      .filter(Boolean)
-                      .join(' × ') + ' in';
+                    let dimsLine = '';
+                    if (guide.id === 'grow-lights-for-apartments') {
+                      dimsLine = [s.watts, s.ppf && `PPF ${s.ppf}`, s.size]
+                        .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
+                        .join(' · ');
+                    } else {
+                      const wVal =
+                        s.width_in !== undefined && s.width_in !== null
+                          ? `${s.width_in}`
+                          : s.min_width_in !== undefined && s.max_width_in !== undefined
+                            ? s.min_width_in === s.max_width_in
+                              ? `${s.min_width_in}`
+                              : `${s.min_width_in}–${s.max_width_in}`
+                            : '';
+                      const dVal = s.depth_in !== undefined && s.depth_in !== null ? `${s.depth_in}` : '';
+                      const hVal = s.height_in !== undefined && s.height_in !== null ? `${s.height_in}` : '';
+                      dimsLine =
+                        [wVal && `${wVal} W`, dVal && `${dVal} D`, hVal && `${hVal} H`]
+                          .filter(Boolean)
+                          .join(' × ') + ' in';
+                    }
                     const cleanSkip = (p.skip_if ?? '').replace(/^Skip if:\s*/i, '').replace(/^Skip if\s+/i, '');
                     return (
                       <article class="product-card" style="margin-top: 0;">
                         <span class="pill">{p.brand}{p.model_number && p.model_number.trim() && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
                         <h4>{p.model}</h4>
-                        <p class="card-dims">{dimsLine}</p>
+                        {dimsLine && <p class="card-dims">{dimsLine}</p>}
                         <p style="font-size: 0.92rem; margin-bottom: 0.5rem;"><strong>Fits:</strong> {p.best_for}</p>
                         <p style="font-size: 0.92rem; margin-bottom: 0.65rem;"><strong>Skip if:</strong> {cleanSkip}</p>
                         {p.data_note && (
