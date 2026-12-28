@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The requested page could not be found on Kaliolab Home."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container prose">
+      <span class="eyebrow">404</span>
+      <h1>Page not found</h1>
+      <p>The page you are looking for may have moved or does not exist.</p>
+      <div class="hero-actions" style="justify-content: flex-start;">
+        <a class="btn btn-primary" href={withBase('/')}>Go to Homepage</a>
+        <a class="btn btn-outline" href={withBase('/blog/')}>Browse All Guides</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

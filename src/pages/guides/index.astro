@@ -11,11 +11,12 @@ const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.dr
   title="All Guides"
   description="Published Kaliolab Home guides compared by manufacturer specifications."
   canonicalPath="/guides/"
+  noindex={true}
 >
   <section class="section">
     <div class="container">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('/')} data-track="internal">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
         <span>Guides</span>
       </nav>
@@ -31,6 +32,8 @@ const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.dr
             description={guide.data.description}
             category={guide.data.category}
             updatedDate={guide.data.updatedDate}
+            coverImage={guide.data.coverImage}
+            coverAlt={guide.data.coverAlt}
           />
         ))}
       </div>

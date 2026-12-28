@@ -182,7 +182,7 @@ const articleSchema = {
   image: data.coverImage ? [toCanonical(data.coverImage, site.siteOrigin)] : undefined,
   datePublished: data.publishDate,
   dateModified: data.updatedDate,
-  author: { '@type': 'Organization', name: `${site.name} Editorial Team` },
+  author: { '@type': 'Organization', name: site.name },
   publisher: { '@type': 'Organization', name: site.name },
   mainEntityOfPage: canonicalUrl,
 };

@@ -7,8 +7,9 @@
     "validate:products": "node scripts/validate-products.mjs",
     "test": "node scripts/test-fit.mjs",
     "check:brand": "node scripts/check-brand.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
     "dev": "node scripts/validate-products.mjs && astro dev",
-    "build": "node scripts/validate-products.mjs && node scripts/test-fit.mjs && astro build && node scripts/check-brand.mjs",
+    "build": "node scripts/validate-products.mjs && node scripts/test-fit.mjs && astro build && node scripts/check-brand.mjs && node scripts/check-seo.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -3,18 +3,28 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideCard from '../components/GuideCard.astro';
 import site from '../data/site.json';
-import { withBase } from '../utils/url';
+import { withBase, toCanonical } from '../utils/url';
 
 const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
 const activeNiches = site.niches.filter((n) =>
   publishedGuides.some((g) => g.data.category === n.slug)
 );
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: toCanonical('/', site.siteOrigin),
+  logo: toCanonical('/images/logo-window.svg', site.siteOrigin),
+};
 ---
 
 <BaseLayout
-  title={site.name}
-  description={site.description}
+  title="Kaliolab Home: Home Products That Fit, Compared by Size"
+  exactTitle={true}
+  description="Check what fits before you buy. Compare under-sink organizers, drawer trays, pantry bins, turntables, grow lights, and railing planters by published specs."
   canonicalPath="/"
+  jsonLd={orgSchema}
 >
   <section class="hero-editorial">
     <div class="container">
@@ -25,25 +35,37 @@ const activeNiches = site.niches.filter((n) =>
           We compared published specs and have not tested these products. Check exact widths, depths, heights, and weight limits before you buy.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/guides/under-sink-organization/')} data-track="internal">Read Under-Sink Guide</a>
-          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">About Kaliolab Home</a>
+          <a class="btn btn-primary" href={withBase('/guides/under-sink-organization/')}>Read Under-Sink Guide</a>
+          <a class="btn btn-outline" href={withBase('/about/')}>About Kaliolab Home</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="guides-heading">
+  <section class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="eyebrow">Latest Guides</span>
-          <h2 id="guides-heading" style="margin-bottom: 0;">Compare dimensions before buying</h2>
-        </div>
-        {activeNiches.length > 0 && (
-          <a href={withBase('/blog/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-            View all →
+        <h2>Browse by category</h2>
+        <p>Categories appear here once they have published guides.</p>
+      </div>
+      <div class="grid-3">
+        {activeNiches.map((niche) => (
+          <a class="pillar-card" href={withBase(`/category/${niche.slug}/`)}>
+            <span class="pillar-icon" aria-hidden="true">{niche.icon}</span>
+            <h3>{niche.name}</h3>
+            <p>{niche.shortDescription}</p>
+            <span class="pillar-cta">View guides →</span>
           </a>
-        )}
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Published Guides</h2>
+        <p>Every guide compares manufacturer specifications directly with source links.</p>
       </div>
       <div class="grid-3">
         {publishedGuides.map((guide) => (
@@ -53,6 +75,8 @@ const activeNiches = site.niches.filter((n) =>
             description={guide.data.description}
             category={guide.data.category}
             updatedDate={guide.data.updatedDate}
+            coverImage={guide.data.coverImage}
+            coverAlt={guide.data.coverAlt}
           />
         ))}
       </div>

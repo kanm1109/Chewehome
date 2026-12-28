@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../utils/url';
+import { formatDisplayDate } from '../utils/date';
 import site from '../data/site.json';
 
 interface Props {
@@ -8,24 +9,31 @@ interface Props {
   description: string;
   category: string;
   updatedDate: string;
+  coverImage?: string;
+  coverAlt?: string;
 }
 
-const { slug, title, description, category, updatedDate } = Astro.props;
+const { slug, title, description, category, updatedDate, coverImage, coverAlt } = Astro.props;
 const guideUrl = withBase(`/guides/${slug}/`);
 const niche = site.niches.find((n) => n.slug === category);
 const label = niche ? niche.name : category;
 ---
 
 <article class="card" data-category={category} data-search={`${title} ${description} ${label}`.toLowerCase()}>
+  {coverImage && (
+    <a class="card-thumb" href={guideUrl} tabindex="-1" aria-hidden="true">
+      <img src={withBase(coverImage)} alt={coverAlt || title} width="600" height="400" loading="lazy" />
+    </a>
+  )}
   <div class="card-body">
     <span class="pill">{label}</span>
     <h3 class="card-title">
-      <a href={guideUrl} data-track="internal">{title}</a>
+      <a href={guideUrl}>{title}</a>
     </h3>
     <p class="card-text">{description}</p>
     <div class="card-meta">
-      <span>Updated {updatedDate}</span>
-      <a href={guideUrl} data-track="internal">Compare specs →</a>
+      <span>Updated {formatDisplayDate(updatedDate)}</span>
+      <a href={guideUrl}>Compare specs →</a>
     </div>
   </div>
 </article>
