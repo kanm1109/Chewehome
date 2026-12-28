@@ -50,7 +50,7 @@ const columns = data.specColumns ?? [];
 const nicheInfo = site.niches.find((n) => n.slug === data.category);
 const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
 
-const widthGroups = ['~5 in', '6–8 in', '9 in+'];
+const widthGroups = ['6–8 in', '9 in+'];
 const groupedProducts = widthGroups
   .map((group) => ({
     group,

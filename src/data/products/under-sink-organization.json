@@ -3,26 +3,6 @@
   "test_data": false,
   "products": [
     {
-      "brand": "YouCopia",
-      "model": "RollOut Under Sink Caddy 5\"",
-      "model_number": "Not published",
-      "specs": {
-        "width_group": "~5 in",
-        "width_in": 5.0,
-        "depth_in": 16.4,
-        "height_in": 5.3,
-        "max_load_lb": null,
-        "tiers": "1",
-        "wheels": "Yes (rear wheels)"
-      },
-      "best_for": "5.0 in (12.7 cm) published width; 1 tier with rear wheels; 21.3 in (54.1 cm) depth when the hanging basket is attached.",
-      "skip_if": "Skip if the narrowest cabinet opening is not wider than 5.0 in (12.7 cm), or if closed-door depth is shorter than 16.4 in (41.7 cm) / 21.3 in (54.1 cm) with basket.",
-      "source_url": "https://youcopia.com/blogs/press-releases/free-up-valuable-under-sink-space-with-youcopia%C2%AE-organizers-1",
-      "checked_date": "2026-12-28",
-      "sold_on_amazon_us": false,
-      "product_url": null
-    },
-    {
       "brand": "Joseph Joseph",
       "model": "CupboardStore Easy-Access Storage Caddy",
       "model_number": "85197",
@@ -115,9 +95,29 @@
         "tiers": "2",
         "wheels": null
       },
-      "best_for": "9.0 in (22.9 cm) width; 2-tier sliding baskets; shorter 14.0 in (35.6 cm) depth compared with the 16.4–18.5 in models in this table.",
-      "skip_if": "Skip if the narrowest opening is not wider than 9.0 in (22.9 cm), or if clear height is not taller than 12.5 in (31.8 cm). Wheel spec is not published in accessible source data.",
+      "best_for": "9.0 in (22.9 cm) width; 2-tier sliding baskets; 14.0 in (35.6 cm) depth. Availability not confirmed on the brand site when checked.",
+      "skip_if": "Skip if the narrowest opening is not wider than 9.0 in (22.9 cm), or if clear height is not taller than 12.5 in (31.8 cm). Availability not confirmed on the brand site when checked.",
       "source_url": "https://www.sevilleclassics.com/products/2-tier-acacia-sliding-baskets",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Joseph Joseph",
+      "model": "CupboardStore Large Easy-Access Storage Caddy",
+      "model_number": "8500002",
+      "specs": {
+        "width_group": "9 in+",
+        "width_in": 12.0,
+        "depth_in": 18.3,
+        "height_in": 4.3,
+        "max_load_lb": null,
+        "tiers": "1",
+        "wheels": "Yes"
+      },
+      "best_for": "12.0 in (30.5 cm) width; 18.3 in (46.5 cm) depth; 4.3 in (10.9 cm) tray height; 1 tier with wheels.",
+      "skip_if": "Skip if the narrowest opening is not wider than 12.0 in (30.5 cm), if closed-door depth is not deeper than 18.3 in (46.5 cm), or if your tallest bottle exceeds overhead sink clearance.",
+      "source_url": "https://us.josephjoseph.com/products/cupboardstore-large-easy-access-storage-caddy-stone",
       "checked_date": "2026-12-28",
       "sold_on_amazon_us": false,
       "product_url": null
