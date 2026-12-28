@@ -32,19 +32,19 @@ topPicks:
 comparisonTable:
 - product: Slide-Under Door Draft Stopper
   bestFor: Gaps beneath apartment entry or interior doors
-  dimensionsToCheck: Door width & bottom floor gap height (verify before buying)
+  dimensionsToCheck: Door width & bottom floor gap height
   weakness: Can bunch up on thick rugs or uneven thresholds
 - product: Removable Weather Stripping
   bestFor: Narrow air gaps inside window sashes or door jambs
-  dimensionsToCheck: Gap thickness, adhesive residue warning, compression width (verify before buying)
+  dimensionsToCheck: Gap thickness, adhesive residue warning, compression width
   weakness: Overly thick foam can stop windows from latching
 - product: Shrink-Film Window Insulation Kit
   bestFor: Older single-pane drafty windows in cold climates
-  dimensionsToCheck: Window frame dimensions & tape surface rating (verify before buying)
+  dimensionsToCheck: Window frame dimensions & tape surface rating
   weakness: Blocks opening the window until spring; tape can pull peeling paint
 - product: Thermal Insulated Curtains
   bestFor: Both winter heat loss and harsh summer afternoon glare
-  dimensionsToCheck: Rod weight capacity & curtain panel length (verify before buying)
+  dimensionsToCheck: Rod weight capacity & curtain panel length
   weakness: Does not seal air leaks by itself—best paired with sash sealing
 measurementChecklist:
 - Locate actual drafts carefully (feel for cold air movement with the back of your hand around sashes and door bottoms).
@@ -63,9 +63,9 @@ products:
   - Easy to carry to your next apartment
   cons:
   - Must match door thickness so it slides smoothly over floors
-  - Fabric cover washability varies by brand (verify before buying)
+  - Fabric cover washability varies by brand
   whoShouldSkip: Skip thick under-door sleeves if your door barely clears a thick doormat.
-  priceNote: Price varies by width and fill material (verify before buying)
+  priceNote: Price varies by width and fill material
   amazonSearchUrl: https://www.amazon.com/s?k=under+door+draft+stopper+renter+friendly+no+adhesive
 - id: silicone-or-epdm-foam-weather-st
   badge: Sash Gaps · Low Profile
@@ -76,10 +76,10 @@ products:
   - Targets specific gaps where air enters directly
   - Available in narrow widths for older apartment frames
   cons:
-  - Adhesive backing can leave residue on fragile paint (verify before buying)
+  - Adhesive backing can leave residue on fragile paint
   - Too-thick strips can jam window latches
   whoShouldSkip: Skip foam tape on tracks that rub aggressively during daily opening.
-  priceNote: Price varies by roll length and profile (verify before buying)
+  priceNote: Price varies by roll length and profile
   amazonSearchUrl: https://www.amazon.com/s?k=silicone+weather+stripping+door+window+draft+seal
 - id: thermal-lined-blackout-curtains
   badge: Year-Round · Dual Use
@@ -91,9 +91,9 @@ products:
   - Improves daytime privacy and evening comfort
   cons:
   - Fabric panels alone do not stop heavy whistling air leaks
-  - Actual insulation backing material varies by listing (verify before buying)
+  - Actual insulation backing material varies by listing
   whoShouldSkip: Skip heavy thermal drapes on flimsy spring tension rods without verifying load capacity.
-  priceNote: Price varies by panel size and backing (verify before buying)
+  priceNote: Price varies by panel size and backing
   amazonSearchUrl: https://www.amazon.com/s?k=thermal+insulated+blackout+curtains+window+draft
 faqs:
 - question: How much energy or money will window insulation save?
@@ -105,7 +105,8 @@ faqs:
 relatedGuides:
 - no-drill-solutions
 safetyNote: Window insulation tape can lift weak or chalky paint from wood sills when removed in spring. Never block emergency
-  egress windows permanently or install heating appliances near fabric draft stoppers (verify before buying).
+  egress windows permanently or install heating appliances near fabric draft stoppers.
+draft: true
 ---
 
-This guide combines practical draft sealing (including door-bottom sealing that also helps limit insect entry) with realistic paint-safety precautions. Always confirm surface compatibility and dimensions before ordering (verify before buying).
+This guide combines practical draft sealing (including door-bottom sealing that also helps limit insect entry) with realistic paint-safety precautions. Always confirm surface compatibility and dimensions before ordering.

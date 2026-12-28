@@ -1,20 +1,17 @@
 {
   "name": "Chewehome",
-  "tagline": "Practical, measurement-first guides for renters, small spaces, and calmer homes.",
-  "description": "Independent Home & Living buying guides and fit checklists for renters, small kitchens, pantries, and indoor gardens—no fluff, no fabricated ratings.",
+  "tagline": "Small-home products that fit, compared by published specs.",
+  "description": "Small-home products that fit, compared by published specs. We compile manufacturer dimensions, compatibility limits, and safety notes—without claiming hands-on testing we did not perform.",
   "previewMode": true,
   "siteOrigin": "https://kanm1109.github.io",
   "contactEmail": "hello@chewehome.example",
-  "editorialEmail": "editorial@chewehome.example",
-  "pinterestProfileUrl": "https://www.pinterest.com/",
   "affiliateStatus": {
     "enrolled": false,
     "program": "Amazon Associates",
-    "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission from links on this preview site."
+    "note": "Chewehome is currently NOT enrolled in Amazon Associates and earns zero affiliate commission. No affiliate tracking tags are active."
   },
   "nav": [
-    { "label": "Blog", "href": "/blog/" },
-    { "label": "Shop", "href": "/shop/" },
+    { "label": "Guides", "href": "/blog/" },
     { "label": "About", "href": "/about/" },
     { "label": "Contact", "href": "/contact/" }
   ],
@@ -24,83 +21,57 @@
     { "label": "Privacy Policy", "href": "/privacy-policy/" },
     { "label": "Affiliate Disclosure", "href": "/affiliate-disclosure/" }
   ],
-  "categories": [
+  "niches": [
     {
-      "slug": "renter-friendly",
-      "name": "Renter-Friendly Upgrades",
-      "shortName": "Renter-Friendly",
-      "icon": "🪝",
-      "ctaPhrase": "plan your next rental upgrade",
-      "shortDescription": "No-drill shelves, removable wall hooks, window insulation, and draft prevention—with honest surface & load-limit checks.",
-      "image": "/images/entryway.jpg",
-      "imageAlt": "Warm small entryway with walnut bench, woven shoe baskets, and wall hooks holding a tote bag and linen jacket"
-    },
-    {
-      "slug": "kitchen",
-      "name": "Kitchen Organization",
-      "shortName": "Kitchen",
-      "icon": "🍳",
-      "ctaPhrase": "organize your kitchen",
-      "shortDescription": "Under-sink racks, drawer dividers, and cabinet storage sized around real plumbing and narrow drawers.",
-      "image": "/images/undersink.jpg",
-      "imageAlt": "Organized wooden under-sink kitchen cabinet with matte white two-tier sliding baskets and clear bins next to plumbing pipes"
-    },
-    {
-      "slug": "pantry",
-      "name": "Pantry Organization",
-      "shortName": "Pantry",
-      "icon": "🧺",
-      "ctaPhrase": "organize your pantry",
-      "shortDescription": "Airtight dry-goods canisters, woven shelf baskets, and lazy susans that stop food from getting lost in deep corners.",
-      "image": "/images/pantry.jpg",
-      "imageAlt": "Warm organized corner kitchen pantry with clear airtight glass canisters, woven seagrass baskets, and a wooden lazy susan"
+      "slug": "kitchen-pantry",
+      "name": "Kitchen & Pantry",
+      "shortName": "Kitchen & Pantry",
+      "icon": "K",
+      "shortDescription": "Under-sink racks, drawer dividers, pantry bins, and canisters compared by interior footprint, clearance, and material specs.",
+      "safetyFocus": "Verify interior clearance around plumbing pipes, drawer tracks, and food-contact material disclosures."
     },
     {
       "slug": "gardening",
       "name": "Small-Space Gardening",
       "shortName": "Gardening",
-      "icon": "🌿",
-      "ctaPhrase": "plan your small-space garden",
-      "shortDescription": "Indoor herb shelves, balcony vertical planters, full-spectrum grow lights, and compact setups sized for apartments.",
-      "image": "/images/gardening.svg",
-      "imageAlt": "Warm illustration of a compact indoor garden shelf with potted herbs and an overhead LED grow light"
+      "icon": "G",
+      "shortDescription": "Apartment grow lights, vertical planters, and compact balcony setups compared by published dimensions, electrical specs, and load ratings.",
+      "safetyFocus": "Check electrical safety certification, water-proximity ratings, railing load limits, and wind exposure before installation."
     },
     {
-      "slug": "basement-protection",
-      "name": "Basement Moisture Protection",
-      "shortName": "Basement",
-      "icon": "💧",
-      "ctaPhrase": "protect your basement from moisture",
-      "shortDescription": "Dehumidifier sizing, water leak detectors, moisture monitors, and practical checks to reduce basement dampness.",
-      "image": "/images/basement-protection.svg",
-      "imageAlt": "Warm illustration of a dry home corner with a compact dehumidifier, moisture monitor, and floor water leak sensor"
+      "slug": "renter-friendly",
+      "name": "Renter-Friendly",
+      "shortName": "Renter-Friendly",
+      "icon": "R",
+      "shortDescription": "No-drill mounts, tension racks, and removable draft seals compared by approved surfaces, rated loads, and removal requirements.",
+      "safetyFocus": "Confirm compatible wall surfaces, manufacturer weight limits, and paint-peeling warnings before mounting."
     }
   ],
   "measureChecklist": [
     {
       "step": "1",
-      "title": "Measure interior width, not outer door width",
-      "detail": "Measure between the inside edges of face frames and cabinet hinges. Hinges often steal 1 to 1.5 inches on each side."
+      "title": "Measure interior width between obstacles",
+      "detail": "Measure inside edges of cabinet face frames, drawer walls, or hinges rather than the outer door width."
     },
     {
       "step": "2",
       "title": "Check usable depth with doors closed",
-      "detail": "Measure from the back wall to the inner face of the door latch or bumper so bins do not stop doors from shutting."
+      "detail": "Measure from the back wall to the inner face of the closed door or latch bumper so products do not block closing."
     },
     {
       "step": "3",
-      "title": "Subtract shelf thickness and top clearance",
-      "detail": "Record the clear height between shelf surfaces, plus leave 1 to 2 inches of finger room above lidded containers."
+      "title": "Record clear vertical height",
+      "detail": "Measure straight up to the lowest overhead shelf, sink basin bottom, or drawer frame edge."
     },
     {
       "step": "4",
       "title": "Map plumbing, outlets, and surface finishes",
-      "detail": "Note drain pipes, P-traps, outlets for grow lights, or matte painted drywall before choosing racks or adhesives."
+      "detail": "Note drain pipes, shutoff valves, wall outlets, and paint finish before choosing racks, lights, or adhesives."
     },
     {
       "step": "5",
-      "title": "Verify load limits, warranty & parts before ordering",
-      "detail": "Confirm manufacturer weight ratings, operating temperature limits, and replacement parts instead of trusting headline titles."
+      "title": "Compare published specs against your notes",
+      "detail": "Match manufacturer footprint, load ratings, and safety certifications directly to the space you measured."
     }
   ]
 }

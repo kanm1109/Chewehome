@@ -3,178 +3,107 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GuideCard from '../components/GuideCard.astro';
 import site from '../data/site.json';
-import shopCollections from '../data/shop.json';
 import { withBase } from '../utils/url';
 
-const allGuides = await getCollection('guides');
-const featuredGuides = allGuides.filter((g) => g.data.featured).slice(0, 6);
-const featuredLooks = shopCollections.slice(0, 3);
+const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const activeNiches = site.niches.filter((n) =>
+  publishedGuides.some((g) => g.data.category === n.slug)
+);
 ---
 
-<BaseLayout
-  title={site.name}
-  description={site.description}
-  canonicalPath="/"
-  ogImage="/images/pantry.jpg"
->
-  <!-- Centered Editorial Hero -->
+<BaseLayout title={site.name} description={site.description} canonicalPath="/">
   <section class="hero-editorial">
     <div class="container">
       <div class="hero-inner">
-        <span class="eyebrow">Calm, Practical Home Guides</span>
-        <h1>Upgrade Your Space <em>Without the Guesswork</em></h1>
-        <p class="hero-lead">{site.description}</p>
+        <span class="eyebrow">Published Spec Comparisons</span>
+        <h1>Small-home products that fit, <em>compared by published specs</em></h1>
+        <p class="hero-lead">
+          We compare manufacturer dimensions, compatibility limits, and documented safety notes across three equal focus areas: Kitchen &amp; Pantry, Small-Space Gardening, and Renter-Friendly. No hands-on testing claims, no AI product images, and no Amazon tracking tags.
+        </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href={withBase('/blog/')} data-track="internal">Explore the Blog</a>
-          <a class="btn btn-outline" href={withBase('/shop/')} data-track="internal">Shop the Room</a>
+          <a class="btn btn-primary" href={withBase('/blog/')} data-track="internal">Browse Published Guides</a>
+          <a class="btn btn-outline" href={withBase('/about/')} data-track="internal">Methodology &amp; Disclosure</a>
         </div>
-      </div>
-
-      <div class="hero-strip" aria-label="Featured room setups">
-        <a class="hero-strip-item" href={withBase('/shop/renter-entryway/')} data-track="internal" aria-label="Shop Calm Renter Entryway">
-          <img src={withBase('/images/entryway.jpg')} alt="Small entryway with walnut bench and wall hooks" width="1080" height="810" />
-        </a>
-        <a class="hero-strip-item" href={withBase('/shop/under-sink-cabinet/')} data-track="internal" aria-label="Shop Clean Under-Sink Cabinet">
-          <img src={withBase('/images/undersink.jpg')} alt="Organized under-sink kitchen cabinet with pull-out baskets" width="1080" height="810" />
-        </a>
-        <a class="hero-strip-item" href={withBase('/shop/organized-pantry/')} data-track="internal" aria-label="Shop Deep Corner Pantry">
-          <img src={withBase('/images/pantry.jpg')} alt="Organized corner pantry with clear canisters and woven baskets" width="1080" height="810" />
-        </a>
       </div>
     </div>
   </section>
 
-  <!-- Symmetrical 6-Card Topic Grid linking to /blog/?category=... -->
-  <section class="section" aria-labelledby="topics-heading">
+  <!-- Only niches with >= 1 published (non-draft) guide are shown -->
+  <section class="section" aria-labelledby="niches-heading">
     <div class="container">
       <div class="section-head-center">
-        <span class="eyebrow">Explore by Topic</span>
-        <h2 id="topics-heading">What are you working on?</h2>
-        <p style="margin-bottom: 0; color: var(--taupe);">Filter the blog directly by room or problem.</p>
-      </div>
-      <div class="topic-grid">
-        {site.categories.map((cat) => {
-          const count = allGuides.filter((g) => g.data.category === cat.slug).length;
-          return (
-            <a class="topic-card" href={withBase(`/blog/?category=${cat.slug}`)} data-track="internal">
-              <span class="topic-icon" aria-hidden="true">{cat.icon}</span>
-              <strong>{cat.shortName}</strong>
-              <span>{count} {count === 1 ? 'post' : 'posts'} →</span>
-            </a>
-          );
-        })}
-        <a class="topic-card" href={withBase('/shop/')} data-track="internal">
-          <span class="topic-icon" aria-hidden="true">🛍️</span>
-          <strong>Shop the Look</strong>
-          <span>{shopCollections.length} curated rooms →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Shop the Look Preview Section -->
-  <section class="section section-linen" id="shop-preview" aria-labelledby="shop-heading">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow">Shop the Look</span>
-          <h2 id="shop-heading" style="margin-bottom: 0;">Curated setups by space</h2>
-        </div>
-        <a href={withBase('/shop/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-          View all {shopCollections.length} looks →
-        </a>
+        <span class="eyebrow">Active Focus Areas</span>
+        <h2 id="niches-heading">Published niches</h2>
+        <p style="margin-bottom: 0; color: var(--taupe);">
+          A niche appears here only after at least one guide passes spec verification and leaves draft status. Currently showing {activeNiches.length} of {site.niches.length} focus areas.
+        </p>
       </div>
       <div class="grid-3">
-        {featuredLooks.map((look) => {
-          const count = look.items.length;
+        {activeNiches.map((niche) => {
+          const count = publishedGuides.filter((g) => g.data.category === niche.slug).length;
           return (
-            <a class="look-card" href={withBase(`/shop/${look.slug}/`)} data-track="internal">
-              <div class="look-card-media">
-                <img src={withBase(look.image)} alt={look.imageAlt} width="1080" height="810" loading="lazy" />
+            <article class="card">
+              <div class="card-body">
+                <span class="pill">{count} {count === 1 ? 'guide' : 'guides'} published</span>
+                <h3 class="card-title">
+                  <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">{niche.name}</a>
+                </h3>
+                <p class="card-text">{niche.shortDescription}</p>
+                <div class="card-meta">
+                  <span>Active niche</span>
+                  <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">View guides →</a>
+                </div>
               </div>
-              <div class="look-card-scrim">
-                <h3>{look.title}</h3>
-                <span class="look-count-pill">{count} {count === 1 ? 'product' : 'products'} →</span>
-              </div>
-            </a>
+            </article>
           );
         })}
       </div>
     </div>
   </section>
 
-  <!-- Latest From the Blog -->
-  <section class="section" id="latest-blog" aria-labelledby="blog-heading">
+  <section class="section section-linen" aria-labelledby="guides-heading">
     <div class="container">
       <div class="section-head">
         <div>
-          <span class="eyebrow">Latest From the Blog</span>
-          <h2 id="blog-heading" style="margin-bottom: 0;">Practical guides &amp; checklists</h2>
+          <span class="eyebrow">Published Guides</span>
+          <h2 id="guides-heading" style="margin-bottom: 0;">Framework demonstration</h2>
         </div>
         <a href={withBase('/blog/')} data-track="internal" style="font-weight: 600; color: var(--charcoal); text-decoration: none;">
-          View all {allGuides.length} posts →
+          View all ({publishedGuides.length}) →
         </a>
       </div>
       <div class="grid-3">
-        {featuredGuides.map((guide) => (
+        {publishedGuides.map((guide) => (
           <GuideCard
             slug={guide.id}
             title={guide.data.title}
             description={guide.data.description}
             category={guide.data.category}
-            readTime={guide.data.readTime}
-            image={guide.data.image}
-            imageAlt={guide.data.imageAlt}
+            updatedDate={guide.data.updatedDate}
           />
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Dark Manifesto Band -->
-  <section class="manifesto">
-    <div class="container">
-      <span class="eyebrow" style="color: #cbbba8;">Editorial Philosophy</span>
-      <h2>Measured choices. <em>Real-home standards.</em></h2>
-      <p>
-        We do not invent prices, star ratings, or fake hands-on testing claims. Every guide breaks down what fits, what trades off, and who should skip it before you spend a dollar.
-      </p>
-      <a class="btn btn-outline" href={withBase('/about/')} data-track="internal" style="color: var(--cream); border-color: rgba(250,248,244,0.4);">
-        Read how we research →
-      </a>
-    </div>
-  </section>
-
-  <!-- Prominent Email Signup Box -->
-  <section class="section section-linen" id="newsletter" aria-labelledby="newsletter-heading">
-    <div class="container">
-      <div class="newsletter-box">
-        <span class="eyebrow">Stay Updated</span>
-        <h2 id="newsletter-heading">Practical finds, straight to your inbox</h2>
-        <p style="color: var(--taupe); margin-bottom: 0;">
-          Get weekly renter-friendly upgrades, curated room lists, and new fit checklists. No fluff, no spam.
-        </p>
-        <form class="newsletter-form" id="newsletter-form">
-          <input type="email" id="newsletter-email" placeholder="you@example.com" aria-label="Email address" required />
-          <button type="submit" class="btn btn-primary">Subscribe</button>
-        </form>
-        <p class="newsletter-note" id="newsletter-feedback">Preview mode: no emails are collected or stored yet.</p>
+  <section class="section" aria-labelledby="standards-heading">
+    <div class="container" style="max-width: 780px;">
+      <div class="section-head-center">
+        <span class="eyebrow">Three Equal Pillars</span>
+        <h2 id="standards-heading">Our scope &amp; editorial standard</h2>
+      </div>
+      <div class="grid-3">
+        {site.niches.map((niche) => {
+          const isLive = publishedGuides.some((g) => g.data.category === niche.slug);
+          return (
+            <div class="sidebar-card">
+              <span class="pill">{isLive ? 'Active' : 'In draft'}</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.05rem; text-transform: none; letter-spacing: 0; color: var(--charcoal);">{niche.name}</h3>
+              <p style="font-size: 0.85rem; margin-bottom: 0; color: var(--taupe);">{niche.safetyFocus}</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   </section>
-
-  <script is:inline>
-    (function () {
-      var form = document.getElementById('newsletter-form');
-      var feedback = document.getElementById('newsletter-feedback');
-      var emailInput = document.getElementById('newsletter-email');
-      if (form && feedback) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          feedback.textContent = 'Preview mode: sign-up form is disabled and no email address was stored.';
-          if (emailInput) emailInput.value = '';
-        });
-      }
-    })();
-  </script>
 </BaseLayout>

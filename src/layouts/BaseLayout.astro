@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import '../styles/global.css';
 import site from '../data/site.json';
 import { withBase, toCanonical } from '../utils/url';
@@ -7,7 +8,6 @@ interface Props {
   title: string;
   description?: string;
   canonicalPath?: string;
-  ogImage?: string;
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
@@ -16,14 +16,17 @@ const {
   title,
   description = site.description,
   canonicalPath = Astro.url.pathname,
-  ogImage = '/images/pantry.jpg',
   ogType = 'website',
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title === site.name ? `${site.name} — Calm, Practical Home & Rental Guides` : `${title} | ${site.name}`;
+const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
+const activeNiches = site.niches.filter((n) =>
+  publishedGuides.some((g) => g.data.category === n.slug)
+);
+
+const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} | ${site.name}`;
 const canonicalUrl = toCanonical(canonicalPath, site.siteOrigin);
-const ogImageUrl = toCanonical(ogImage, site.siteOrigin);
 const currentPath = Astro.url.pathname;
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
@@ -39,19 +42,12 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1B18'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23FAF8F4'%3EC%3C/text%3E%3C/svg%3E" />
 
-    <!-- Open Graph -->
     <meta property="og:site_name" content={site.name} />
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={ogImageUrl} />
 
-    <!-- Pinterest Rich Pin meta -->
-    <meta name="pinterest-rich-pin" content="true" />
-    <meta property="og:locale" content="en_US" />
-
-    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -66,11 +62,9 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
-    {site.previewMode && (
-      <div class="preview-banner" role="note">
-        <strong>Preview Build (noindex)</strong> — Not indexed, placeholder Amazon search links only, no affiliate tracking active.
-      </div>
-    )}
+    <div class="preview-banner" role="note">
+      <strong>Preview (noindex)</strong> — Published manufacturer specs only; not hands-on tested. No Amazon affiliate tags.
+    </div>
 
     <header class="site-header">
       <div class="container header-inner">
@@ -99,12 +93,17 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             const target = withBase(item.href);
             const isCurrent = currentPath === target || (item.href !== '/' && currentPath.startsWith(target));
             return (
-              <a
-                href={target}
-                aria-current={isCurrent ? 'page' : undefined}
-                data-track="internal"
-              >
+              <a href={target} aria-current={isCurrent ? 'page' : undefined} data-track="internal">
                 {item.label}
+              </a>
+            );
+          })}
+          {activeNiches.map((niche) => {
+            const target = withBase(`/category/${niche.slug}/`);
+            const isCurrent = currentPath === target;
+            return (
+              <a href={target} aria-current={isCurrent ? 'page' : undefined} data-track="internal">
+                {niche.shortName}
               </a>
             );
           })}
@@ -122,19 +121,16 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           <div>
             <div class="footer-brand">{site.name}</div>
             <p class="footer-note">
-              {site.tagline} Currently in preview mode (<code>noindex, nofollow</code>) and <strong>not yet enrolled in Amazon Associates</strong>.
+              {site.tagline} By <strong>{site.name} Editorial Team</strong> — comparing published specs, not hands-on tested. Not enrolled in Amazon Associates.
             </p>
           </div>
           <div class="footer-col">
-            <h3>Explore</h3>
+            <h3>Published Niches</h3>
             <ul>
-              <li><a href={withBase('/blog/')} data-track="internal">All Blog Posts</a></li>
-              <li><a href={withBase('/shop/')} data-track="internal">Shop the Room</a></li>
-              {site.categories.map((cat) => (
+              <li><a href={withBase('/blog/')} data-track="internal">All Published Guides</a></li>
+              {activeNiches.map((niche) => (
                 <li>
-                  <a href={withBase(`/blog/?category=${cat.slug}`)} data-track="internal">
-                    {cat.shortName}
-                  </a>
+                  <a href={withBase(`/category/${niche.slug}/`)} data-track="internal">{niche.name}</a>
                 </li>
               ))}
             </ul>
@@ -151,15 +147,14 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 {site.name}. Preview build for editorial review.</span>
-          <span>Zero affiliate tracking tags active.</span>
+          <span>© 2026 {site.name}. Branch <code>refactor/spec-framework</code> (noindex).</span>
+          <span>Zero Amazon tracking tags active.</span>
         </div>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
-        // Mobile hamburger drawer toggle
         var toggle = document.getElementById('nav-toggle');
         var nav = document.getElementById('site-nav');
         if (toggle && nav) {
@@ -171,40 +166,10 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             if (e.key === 'Escape' && nav.classList.contains('open')) {
               nav.classList.remove('open');
               toggle.setAttribute('aria-expanded', 'false');
+              toggle.focus();
             }
           });
         }
-
-        // Analytics click hooks
-        window.dataLayer = window.dataLayer || [];
-        function emitClick(eventName, detail) {
-          var payload = Object.assign(
-            {
-              event: eventName,
-              pagePath: window.location.pathname,
-              timestamp: new Date().toISOString(),
-            },
-            detail
-          );
-          window.dataLayer.push(payload);
-          window.dispatchEvent(new CustomEvent('chewehome:click', { detail: payload }));
-        }
-
-        document.addEventListener('click', function (e) {
-          var link = e.target && e.target.closest ? e.target.closest('a') : null;
-          if (!link) return;
-          var trackType = link.getAttribute('data-track');
-          var href = link.getAttribute('href') || '';
-          var label = (link.getAttribute('data-label') || link.textContent || '').trim().slice(0, 100);
-
-          if (trackType === 'amazon' || /amazon\.com/i.test(href)) {
-            emitClick('chewehome_amazon_outbound_click', { destination: href, label: label });
-          } else if (trackType === 'pinterest' || /pinterest\.com\/pin\/create/i.test(href)) {
-            emitClick('chewehome_pinterest_save_click', { destination: href, label: label });
-          } else if (trackType === 'internal' || (href.startsWith('/') && !href.startsWith('//'))) {
-            emitClick('chewehome_internal_click', { destination: href, label: label });
-          }
-        });
       })();
     </script>
   </body>

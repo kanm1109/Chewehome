@@ -2,16 +2,14 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GuideCard from '../../components/GuideCard.astro';
-import site from '../../data/site.json';
 import { withBase } from '../../utils/url';
 
-const allGuides = await getCollection('guides');
-const sorted = [...allGuides].sort((a, b) => (a.data.title > b.data.title ? 1 : -1));
+const publishedGuides = (await getCollection('guides')).filter((g) => !g.data.draft);
 ---
 
 <BaseLayout
   title="All Guides"
-  description="Browse and filter all Chewehome practical guides by topic: renter-friendly upgrades, kitchen, pantry, small-space gardening, and basement moisture protection."
+  description="Published Chewehome guides compared by manufacturer specifications."
   canonicalPath="/guides/"
 >
   <section class="section">
@@ -19,112 +17,23 @@ const sorted = [...allGuides].sort((a, b) => (a.data.title > b.data.title ? 1 : 
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <a href={withBase('/')} data-track="internal">Home</a>
         <span aria-hidden="true">/</span>
-        <span>All Guides</span>
+        <span>Guides</span>
       </nav>
-
       <div class="article-header">
-        <span class="eyebrow">The Archive</span>
-        <h1>Practical Guides for <em>Every Room</em></h1>
-        <p class="hero-lead" style="margin: 0;">Search by problem or filter by topic. Every guide starts with the bottom line, side-by-side specs, and fit checks.</p>
+        <span class="eyebrow">All Published Guides</span>
+        <h1>Published Spec Comparisons</h1>
       </div>
-
-      <div class="filter-bar">
-        <input
-          type="search"
-          id="guide-search"
-          class="search-input"
-          placeholder="Search guides (e.g., drawers, grow lights, leak)…"
-          aria-label="Search guides"
-        />
-        <div class="filter-pills" role="group" aria-label="Filter guides by category">
-          <button type="button" class="filter-pill active" data-filter="all">All ({sorted.length})</button>
-          {site.categories.map((cat) => {
-            const count = sorted.filter((g) => g.data.category === cat.slug).length;
-            return (
-              <button type="button" class="filter-pill" data-filter={cat.slug}>
-                {cat.shortName} ({count})
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      <p id="filter-count" style="font-size: 0.88rem; color: var(--taupe); margin-bottom: 1.15rem;">
-        Showing {sorted.length} guides
-      </p>
-
-      <div class="grid-3" id="guides-grid">
-        {sorted.map((guide) => (
+      <div class="grid-3">
+        {publishedGuides.map((guide) => (
           <GuideCard
             slug={guide.id}
             title={guide.data.title}
             description={guide.data.description}
             category={guide.data.category}
-            readTime={guide.data.readTime}
-            image={guide.data.image}
-            imageAlt={guide.data.imageAlt}
+            updatedDate={guide.data.updatedDate}
           />
         ))}
       </div>
-
-      <div id="filter-empty" class="callout" style="display: none; margin-top: 1.5rem;">
-        <p style="margin-bottom: 0;">No guides match your filter yet. Try clearing the search box or switching to <strong>All</strong>.</p>
-      </div>
     </div>
   </section>
-
-  <script is:inline>
-    (function () {
-      var searchInput = document.getElementById('guide-search');
-      var pills = Array.prototype.slice.call(document.querySelectorAll('.filter-pill'));
-      var cards = Array.prototype.slice.call(document.querySelectorAll('#guides-grid .card'));
-      var countEl = document.getElementById('filter-count');
-      var emptyEl = document.getElementById('filter-empty');
-
-      var params = new URLSearchParams(window.location.search);
-      var activeFilter = params.get('category') || 'all';
-      if (!pills.some(function (p) { return p.getAttribute('data-filter') === activeFilter; })) {
-        activeFilter = 'all';
-      }
-
-      function applyFilters() {
-        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        var visible = 0;
-
-        pills.forEach(function (pill) {
-          pill.classList.toggle('active', pill.getAttribute('data-filter') === activeFilter);
-        });
-
-        cards.forEach(function (card) {
-          var cat = card.getAttribute('data-category') || '';
-          var hay = card.getAttribute('data-search') || '';
-          var matchCat = activeFilter === 'all' || cat === activeFilter;
-          var matchText = !q || hay.indexOf(q) !== -1;
-          var show = matchCat && matchText;
-          card.style.display = show ? '' : 'none';
-          if (show) visible++;
-        });
-
-        if (countEl) countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' guide' : ' guides');
-        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
-      }
-
-      pills.forEach(function (pill) {
-        pill.addEventListener('click', function () {
-          activeFilter = pill.getAttribute('data-filter') || 'all';
-          var nextUrl = new URL(window.location.href);
-          if (activeFilter === 'all') nextUrl.searchParams.delete('category');
-          else nextUrl.searchParams.set('category', activeFilter);
-          window.history.replaceState({}, '', nextUrl.toString());
-          applyFilters();
-        });
-      });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
-      }
-
-      applyFilters();
-    })();
-  </script>
 </BaseLayout>

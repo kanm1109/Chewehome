@@ -7,53 +7,53 @@ const guides = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['kitchen', 'pantry', 'closet', 'entryway', 'gardening', 'renter-friendly', 'basement-protection']),
+    category: z.enum(['kitchen-pantry', 'gardening', 'renter-friendly', 'basement-protection']),
+    draft: z.boolean().default(true),
     featured: z.boolean().default(false),
     publishDate: z.string(),
     updatedDate: z.string(),
-    readTime: z.string(),
-    image: z.string(),
-    imageAlt: z.string(),
-    safetyNote: z.string().optional(),
-    pinterestDescription: z.string(),
-    verdictSummary: z.string(),
-    topPicks: z.array(
-      z.object({
-        badge: z.string(),
-        name: z.string(),
-        bestFor: z.string(),
-        amazonSearchUrl: z.string().url(),
-      })
-    ),
-    comparisonTable: z.array(
-      z.object({
-        product: z.string(),
-        bestFor: z.string(),
-        dimensionsToCheck: z.string(),
-        weakness: z.string(),
-      })
-    ),
-    measurementChecklist: z.array(z.string()),
-    products: z.array(
-      z.object({
-        id: z.string(),
-        badge: z.string(),
-        name: z.string(),
-        whyChoose: z.string(),
-        pros: z.array(z.string()),
-        cons: z.array(z.string()),
-        whoShouldSkip: z.string(),
-        priceNote: z.string(),
-        amazonSearchUrl: z.string().url(),
-      })
-    ),
-    faqs: z.array(
-      z.object({
-        question: z.string(),
-        answer: z.string(),
-      })
-    ),
+    readTime: z.string().optional(),
+    diagramType: z.enum(['under-sink', 'none']).optional().default('none'),
+    quickAnswer: z.string().optional(),
+    specColumns: z
+      .array(
+        z.object({
+          key: z.string(),
+          label: z.string(),
+          unit: z.enum(['dimension_in', 'weight_lb', 'text']).optional().default('text'),
+          filterable: z.boolean().optional().default(false),
+        })
+      )
+      .optional(),
+    safetyLimits: z
+      .array(
+        z.object({
+          label: z.string(),
+          detail: z.string(),
+          sourceUrl: z.string().url().optional(),
+          sourceName: z.string().optional(),
+        })
+      )
+      .optional(),
+    faqs: z
+      .array(
+        z.object({
+          question: z.string(),
+          answer: z.string(),
+        })
+      )
+      .default([]),
     relatedGuides: z.array(z.string()).default([]),
+    // Legacy optional fields kept so draft markdown files remain intact without breaking builds
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    safetyNote: z.string().optional(),
+    pinterestDescription: z.string().optional(),
+    verdictSummary: z.string().optional(),
+    topPicks: z.array(z.any()).optional(),
+    comparisonTable: z.array(z.any()).optional(),
+    measurementChecklist: z.array(z.string()).optional(),
+    products: z.array(z.any()).optional(),
   }),
 });
 

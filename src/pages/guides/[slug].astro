@@ -1,12 +1,36 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import GuideCard from '../../components/GuideCard.astro';
+import SpecTable from '../../components/SpecTable.astro';
+import MeasureDiagram from '../../components/MeasureDiagram.astro';
 import site from '../../data/site.json';
 import { withBase, toCanonical } from '../../utils/url';
 
+const productFiles = import.meta.glob('../../data/products/*.json', { eager: true }) as Record<
+  string,
+  {
+    default: {
+      guide_slug: string;
+      test_data?: boolean;
+      note?: string;
+      products: Array<{
+        brand: string;
+        model: string;
+        model_number: string;
+        specs: Record<string, string | number | boolean | null | undefined>;
+        best_for?: string;
+        skip_if?: string;
+        source_url: string;
+        checked_date: string;
+        sold_on_amazon_us: boolean;
+        product_url?: string | null;
+      }>;
+    };
+  }
+>;
+
 export async function getStaticPaths() {
-  const guides = await getCollection('guides');
+  const guides = (await getCollection('guides')).filter((g) => !g.data.draft);
   return guides.map((guide) => ({
     params: { slug: guide.id },
     props: { guide },
@@ -17,25 +41,20 @@ const { guide } = Astro.props;
 const { data } = guide;
 const { Content } = await render(guide);
 
-const allGuides = await getCollection('guides');
-const categoryInfo = site.categories.find((c) => c.slug === data.category);
-const related = allGuides.filter((g) => data.relatedGuides.includes(g.id) && g.id !== guide.id);
-const sidebarRelated = related.length > 0 ? related : allGuides.filter((g) => g.id !== guide.id).slice(0, 3);
-
+const productEntry = Object.entries(productFiles).find(([filePath]) =>
+  filePath.endsWith(`/${guide.id}.json`)
+);
+const productData = productEntry ? productEntry[1].default : null;
+const products = productData?.products ?? [];
+const columns = data.specColumns ?? [];
+const nicheInfo = site.niches.find((n) => n.slug === data.category);
 const canonicalUrl = toCanonical(`/guides/${guide.id}/`, site.siteOrigin);
-// Pinterest does NOT support SVG images — fall back to a crisp JPG when needed.
-const pinImagePath = data.image.endsWith('.svg') ? '/images/entryway.jpg' : data.image;
-const imageUrl = toCanonical(data.image, site.siteOrigin);
-const pinImageUrl = toCanonical(pinImagePath, site.siteOrigin);
-const pinterestUrl = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(canonicalUrl)}&media=${encodeURIComponent(pinImageUrl)}&description=${encodeURIComponent(data.pinterestDescription)}`;
-const ctaPhrase = categoryInfo?.ctaPhrase || 'plan your next home upgrade';
 
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: data.title,
   description: data.description,
-  image: [imageUrl],
   datePublished: data.publishDate,
   dateModified: data.updatedDate,
   author: { '@type': 'Organization', name: `${site.name} Editorial Team` },
@@ -58,19 +77,24 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: toCanonical('/', site.siteOrigin) },
-    { '@type': 'ListItem', position: 2, name: categoryInfo ? categoryInfo.shortName : data.category, item: toCanonical(`/category/${data.category}/`, site.siteOrigin) },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: nicheInfo ? nicheInfo.name : data.category,
+      item: toCanonical(`/category/${data.category}/`, site.siteOrigin),
+    },
     { '@type': 'ListItem', position: 3, name: data.title, item: canonicalUrl },
   ],
 };
 
 const tocItems = [
-  { id: 'verdict-heading', label: '1. Quick Verdict & Top Picks' },
-  { id: 'comparison-heading', label: '2. Quick Comparison Table' },
-  { id: 'measure-heading', label: '3. Measurement Checklist' },
-  { id: 'products-heading', label: '4. Detailed Breakdown' },
-  { id: 'faq-heading', label: '5. FAQ' },
-  { id: 'related-heading', label: '6. Related Guides' },
-  { id: 'pin-heading', label: '7. Save for Later' },
+  { id: 'quick-answer', label: '1. Quick Answer' },
+  { id: 'spec-table', label: '2. Spec Comparison Table' },
+  { id: 'measure-diagram', label: '3. How to Measure' },
+  { id: 'fit-cases', label: '4. Which Model Fits Which Case' },
+  { id: 'who-should-skip', label: '5. Who Should Skip' },
+  { id: 'safety-limits', label: '6. Safety Limits' },
+  { id: 'faq', label: '7. FAQ' },
 ];
 ---
 
@@ -78,7 +102,6 @@ const tocItems = [
   title={data.title}
   description={data.description}
   canonicalPath={`/guides/${guide.id}/`}
-  ogImage={pinImagePath}
   ogType="article"
   jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}
 >
@@ -88,171 +111,125 @@ const tocItems = [
         <a href={withBase('/')} data-track="internal">Home</a>
         <span aria-hidden="true">/</span>
         <a href={withBase(`/category/${data.category}/`)} data-track="internal">
-          {categoryInfo ? categoryInfo.shortName : data.category}
+          {nicheInfo ? nicheInfo.name : data.category}
         </a>
         <span aria-hidden="true">/</span>
         <span>Guide</span>
       </nav>
 
       <header class="article-header">
-        <span class="pill">{categoryInfo ? categoryInfo.shortName : data.category}</span>
+        <span class="pill">{nicheInfo ? nicheInfo.name : data.category}</span>
         <h1>{data.title}</h1>
         <p class="hero-lead" style="margin: 0; text-align: left;">{data.description}</p>
         <div class="article-meta">
           <span>Updated {data.updatedDate}</span>
           <span>·</span>
-          <span>{data.readTime}</span>
-          <span>·</span>
-          <span>By {site.name} Editorial Team</span>
+          <span>By {site.name} Editorial Team (published specs, not hands-on tested)</span>
         </div>
       </header>
 
       <div class="article-layout">
         <div class="article-main">
-          <div class="article-hero-img">
-            <img src={withBase(data.image)} alt={data.imageAlt} width="1080" height="810" />
-          </div>
-
-          <div class="disclosure-inline" role="note">
-            <strong>Transparency note:</strong> Preview build — links below are plain Amazon search placeholders (no affiliate tag, no commission earned). Specifications marked <em>(verify before buying)</em> are awaiting final model checks.
-          </div>
-
-          {data.safetyNote && (
-            <div class="safety-note" role="note">
-              <strong>Important check:</strong> {data.safetyNote}
-            </div>
-          )}
-
           <details class="mobile-toc">
-            <summary>On this page <span>▾</span></summary>
+            <summary>On this page <span aria-hidden="true">▾</span></summary>
             <ul class="toc-list">
               {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
             </ul>
           </details>
 
-          <!-- 1. Quick Verdict & Top Picks -->
-          <section class="verdict-box" aria-labelledby="verdict-heading">
-            <span class="eyebrow">1. Quick Verdict</span>
-            <h2 id="verdict-heading">Bottom line first</h2>
-            <p>{data.verdictSummary}</p>
-            <div class="top-picks-grid">
-              {data.topPicks.map((pick) => (
-                <div class="pick-mini">
-                  <span class="pill">{pick.badge}</span>
-                  <h3>{pick.name}</h3>
-                  <p>{pick.bestFor}</p>
-                  <a
-                    class="btn btn-primary"
-                    href={pick.amazonSearchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    data-track="amazon"
-                    data-label={`Top Pick: ${pick.name}`}
-                  >
-                    Search Amazon →
+          <!-- 1. Quick Answer -->
+          <section class="verdict-box" id="quick-answer" aria-labelledby="quick-answer-heading">
+            <span class="eyebrow">1. Quick Answer</span>
+            <h2 id="quick-answer-heading">Bottom line</h2>
+            <p style="margin-bottom: 0;">{data.quickAnswer}</p>
+          </section>
+
+          <!-- 2. Spec Comparison Table -->
+          <section class="article-section" id="spec-table" aria-labelledby="spec-table-heading">
+            <span class="eyebrow">2. Spec Comparison Table</span>
+            <h2 id="spec-table-heading">Published manufacturer specifications</h2>
+            {productData && columns.length > 0 ? (
+              <SpecTable
+                columns={columns}
+                products={products}
+                isTestData={productData.test_data}
+                note={productData.note}
+              />
+            ) : (
+              <div class="callout">
+                <p style="margin-bottom: 0;">No verified product JSON dataset found for this guide.</p>
+              </div>
+            )}
+          </section>
+
+          <!-- 3. Measurement SVG Diagram -->
+          {data.diagramType && data.diagramType !== 'none' && (
+            <section class="article-section" id="measure-diagram" aria-labelledby="measure-diagram-heading">
+              <span class="eyebrow">3. How to Measure</span>
+              <h2 id="measure-diagram-heading">Check these clearances before buying</h2>
+              <MeasureDiagram type={data.diagramType} />
+            </section>
+          )}
+
+          <!-- 4. Which Model Fits Which Case -->
+          <section class="article-section" id="fit-cases" aria-labelledby="fit-cases-heading">
+            <span class="eyebrow">4. Fit by Case</span>
+            <h2 id="fit-cases-heading">Which model fits which case</h2>
+            <div class="grid-2">
+              {products.map((p) => (
+                <div class="product-card" style="margin-top: 0;">
+                  <span class="pill">{p.brand} · {p.model_number}</span>
+                  <h3>{p.model}</h3>
+                  <p style="margin-bottom: 0.75rem;">{p.best_for || 'Not published'}</p>
+                  <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem;">
+                    Spec source ({p.checked_date}) ↗
                   </a>
                 </div>
               ))}
             </div>
           </section>
 
-          <!-- 2. Quick Comparison Table -->
-          <section class="article-section" aria-labelledby="comparison-heading">
-            <span class="eyebrow">2. Quick Comparison</span>
-            <h2 id="comparison-heading">Side-by-side fit &amp; trade-offs</h2>
-            <div class="table-wrap" role="region" aria-label="Product comparison table" tabindex="0">
-              <table class="comparison-table">
-                <thead>
-                  <tr>
-                    <th scope="col">Product Type</th>
-                    <th scope="col">Best For</th>
-                    <th scope="col">Dimensions / Specs to Check</th>
-                    <th scope="col">Trade-Off</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.comparisonTable.map((row) => (
-                    <tr>
-                      <td><strong>{row.product}</strong></td>
-                      <td>{row.bestFor}</td>
-                      <td>{row.dimensionsToCheck}</td>
-                      <td>{row.weakness}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p class="scroll-hint">Swipe horizontally inside the table to view all columns.</p>
+          <!-- 5. Who Should Skip -->
+          <section class="article-section" id="who-should-skip" aria-labelledby="skip-heading">
+            <span class="eyebrow">5. Limitations</span>
+            <h2 id="skip-heading">Who should skip each model</h2>
+            <ul class="skip-list">
+              {products.map((p) => (
+                <li>
+                  <strong>{p.brand} {p.model} ({p.model_number}):</strong> {p.skip_if || 'Not published'}
+                </li>
+              ))}
+            </ul>
           </section>
 
-          <!-- 3. Pre-Purchase Measurement Checklist -->
-          <section class="article-section" aria-labelledby="measure-heading">
-            <span class="eyebrow">3. Before You Buy</span>
-            <h2 id="measure-heading">Measurement &amp; fit checklist</h2>
-            <div class="checklist-card">
-              <ul class="check-list">
-                {data.measurementChecklist.map((step, idx) => (
-                  <li class="check-item">
-                    <label>
-                      <input type="checkbox" />
-                      <span class="check-copy">
-                        <strong>Check {idx + 1}</strong>
-                        <span>{step}</span>
-                      </span>
-                    </label>
-                  </li>
-                ))}
-              </ul>
+          <!-- 6. Mandatory Safety Limits (sourced only) -->
+          <section class="article-section" id="safety-limits" aria-labelledby="safety-heading">
+            <span class="eyebrow">6. Safety Limits</span>
+            <h2 id="safety-heading">Documented safety &amp; installation limits</h2>
+            <div class="safety-grid">
+              {(data.safetyLimits ?? []).map((item) => (
+                <div class="safety-note" style="margin-bottom: 0;">
+                  <strong>{item.label}:</strong> {item.detail}
+                  {item.sourceUrl && (
+                    <div style="margin-top: 0.35rem; font-size: 0.82rem;">
+                      Source: <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer">{item.sourceName || item.sourceUrl} ↗</a>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
           </section>
 
-          <!-- 4. Detailed Breakdown (Structured Pros / Cons / Skip) -->
-          <section class="article-section" aria-labelledby="products-heading">
-            <span class="eyebrow">4. Detailed Breakdown</span>
-            <h2 id="products-heading">What to choose &amp; what to skip</h2>
-            {data.products.map((product) => (
-              <div class="product-card" id={product.id}>
-                <span class="pill">{product.badge}</span>
-                <h3>{product.name}</h3>
-                <p><strong>Why consider it:</strong> {product.whyChoose}</p>
-                <div class="pros-cons">
-                  <div class="pc-box pros">
-                    <h4>Strengths</h4>
-                    <ul>{product.pros.map((pro) => <li>{pro}</li>)}</ul>
-                  </div>
-                  <div class="pc-box">
-                    <h4>Trade-Offs</h4>
-                    <ul>{product.cons.map((con) => <li>{con}</li>)}</ul>
-                  </div>
-                </div>
-                <p class="skip-note"><strong>Who should skip:</strong> {product.whoShouldSkip}</p>
-                <div class="product-footer">
-                  <span class="price-note">{product.priceNote}</span>
-                  <a
-                    class="btn btn-primary"
-                    href={product.amazonSearchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer nofollow"
-                    data-track="amazon"
-                    data-label={product.name}
-                  >
-                    Search on Amazon →
-                  </a>
-                </div>
-              </div>
-            ))}
-          </section>
-
-          <!-- Editorial Note (Markdown body) -->
+          <!-- Editorial Transparency Note -->
           <section class="article-section">
             <div class="callout">
               <Content />
             </div>
           </section>
 
-          <!-- 5. FAQ Accordion -->
-          <section class="article-section" aria-labelledby="faq-heading">
-            <span class="eyebrow">5. FAQ</span>
+          <!-- 7. FAQ -->
+          <section class="article-section" id="faq" aria-labelledby="faq-heading">
+            <span class="eyebrow">7. FAQ</span>
             <h2 id="faq-heading">Frequently asked questions</h2>
             <div class="faq-list">
               {data.faqs.map((faq) => (
@@ -266,87 +243,31 @@ const tocItems = [
             </div>
           </section>
 
-          <!-- Transparent Editorial Byline Box (no fake persona!) -->
+          <!-- Organization Author Box -->
           <section class="article-section">
             <div class="author-box">
               <span class="author-avatar" aria-hidden="true">C</span>
               <div>
                 <strong style="display: block; margin-bottom: 0.2rem;">{site.name} Editorial Team</strong>
                 <p style="font-size: 0.88rem; margin: 0; color: var(--taupe);">
-                  Every guide is structured around real dimensions, surface limits, and honest trade-offs. We do not publish fake hands-on lab scores or unverified price tags. <a href={withBase('/about/')} data-track="internal">Read our editorial standards →</a>
+                  We compare published manufacturer specifications; we have not hands-on tested these products. No fictional authors, no fabricated ratings. <a href={withBase('/about/')} data-track="internal">Read our methodology →</a>
                 </p>
               </div>
             </div>
           </section>
-
-          <!-- 6. Related Guides -->
-          <section class="article-section" aria-labelledby="related-heading">
-            <span class="eyebrow">6. Keep Reading</span>
-            <h2 id="related-heading">Related guides</h2>
-            <div class="grid-2">
-              {sidebarRelated.slice(0, 2).map((item) => (
-                <GuideCard
-                  slug={item.id}
-                  title={item.data.title}
-                  description={item.data.description}
-                  category={item.data.category}
-                  readTime={item.data.readTime}
-                  image={item.data.image}
-                  imageAlt={item.data.imageAlt}
-                />
-              ))}
-            </div>
-          </section>
-
-          <!-- 7. Save to Pinterest (uses JPG fallback for SVG guides!) -->
-          <section class="article-section" aria-labelledby="pin-heading">
-            <div class="pinterest-box">
-              <span class="eyebrow">7. Save for Later</span>
-              <h2 id="pin-heading">Pin this guide to your home board</h2>
-              <p>Keep this checklist handy the next time you {ctaPhrase}.</p>
-              <a
-                class="btn btn-pinterest"
-                href={pinterestUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-track="pinterest"
-                data-label={`Save to Pinterest: ${data.title}`}
-              >
-                Save to Pinterest
-              </a>
-            </div>
-          </section>
         </div>
 
-        <!-- Sticky Desktop Sidebar (fixes RentVibe's missing TOC & broken related links!) -->
         <aside class="article-sidebar" aria-label="Guide sidebar">
           <div class="sidebar-card">
             <h3>On This Page</h3>
             <ul class="sidebar-toc">
-              {tocItems.map((item) => (
-                <li><a href={`#${item.id}`}>{item.label}</a></li>
-              ))}
+              {tocItems.map((item) => <li><a href={`#${item.id}`}>{item.label}</a></li>)}
             </ul>
           </div>
-
-          <div class="sidebar-card">
-            <h3>You Might Also Like</h3>
-            <ul class="sidebar-related">
-              {sidebarRelated.slice(0, 3).map((item) => (
-                <li>
-                  <a href={withBase(`/guides/${item.id}/`)} data-track="internal">
-                    {item.data.title}
-                    <span>{item.data.readTime}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <div class="sidebar-card" style="background: var(--linen);">
             <h3>Disclosure</h3>
             <p style="font-size: 0.82rem; color: var(--charcoal-soft); margin-bottom: 0;">
-              Preview build: not yet enrolled in Amazon Associates. All product buttons are plain search links with zero tracking. <a href={withBase('/affiliate-disclosure/')} data-track="internal">Details →</a>
+              Not enrolled in Amazon Associates. Zero affiliate tracking tags. Buy buttons appear only when an exact product URL exists. <a href={withBase('/affiliate-disclosure/')} data-track="internal">Details →</a>
             </p>
           </div>
         </aside>

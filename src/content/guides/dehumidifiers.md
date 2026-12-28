@@ -103,6 +103,7 @@ relatedGuides:
 safetyNote: Dehumidifiers manage indoor air humidity—they do NOT fix active foundation cracks, rising groundwater, or plumbing
   leaks. Always check manufacturer operating temperature limits, electrical circuit rating, and recall history before buying
   (verify before buying).
+draft: true
 ---
 
 Because we have not performed lab testing on individual dehumidifiers in this preview build, no specific brand is crowned "best overall." Always verify current DOE ratings, operating temperature range, electrical specs, and warranty terms directly from the manufacturer before purchasing (verify before buying).

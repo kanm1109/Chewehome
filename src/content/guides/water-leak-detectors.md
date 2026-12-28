@@ -105,6 +105,7 @@ relatedGuides:
 - dehumidifiers
 safetyNote: Leak detectors provide early warning only—they do NOT stop flooding or replace proper plumbing repairs, sump pump
   maintenance, or grading/drainage work. Test alarms periodically and keep spares on hand (verify before buying).
+draft: true
 ---
 
 This guide focuses on alert reliability, concrete-wall signal checks, and realistic warning limits. No hands-on lab testing or fabricated reliability scores are included—verify battery type, IP rating, and warranty terms directly before purchasing (verify before buying).

@@ -7,30 +7,25 @@ interface Props {
   title: string;
   description: string;
   category: string;
-  readTime: string;
-  image: string;
-  imageAlt: string;
+  updatedDate: string;
 }
 
-const { slug, title, description, category, readTime, image, imageAlt } = Astro.props;
+const { slug, title, description, category, updatedDate } = Astro.props;
 const guideUrl = withBase(`/guides/${slug}/`);
-const catInfo = site.categories.find((c) => c.slug === category);
-const catLabel = catInfo ? catInfo.shortName : category;
+const niche = site.niches.find((n) => n.slug === category);
+const label = niche ? niche.name : category;
 ---
 
-<article class="card" data-category={category} data-search={`${title} ${description} ${catLabel}`.toLowerCase()}>
-  <a class="card-media" href={guideUrl} data-track="internal" aria-label={title}>
-    <img src={withBase(image)} alt={imageAlt} width="1080" height="810" loading="lazy" />
-  </a>
+<article class="card" data-category={category} data-search={`${title} ${description} ${label}`.toLowerCase()}>
   <div class="card-body">
-    <span class="pill">{catLabel}</span>
+    <span class="pill">{label}</span>
     <h3 class="card-title">
       <a href={guideUrl} data-track="internal">{title}</a>
     </h3>
     <p class="card-text">{description}</p>
     <div class="card-meta">
-      <span>{readTime}</span>
-      <a href={guideUrl} data-track="internal">Read guide →</a>
+      <span>Updated {updatedDate}</span>
+      <a href={guideUrl} data-track="internal">Compare specs →</a>
     </div>
   </div>
 </article>

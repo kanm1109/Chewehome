@@ -1,0 +1,70 @@
+{
+  "guide_slug": "under-sink-organization",
+  "test_data": true,
+  "note": "TEST ONLY — Mock placeholder rows used solely to verify the spec comparison framework on branch refactor/spec-framework. Do NOT merge to preview or publish.",
+  "products": [
+    {
+      "brand": "TEST Brand A",
+      "model": "TEST Two-Tier Sliding Organizer",
+      "model_number": "TEST-US-01",
+      "specs": {
+        "width_in": 9.5,
+        "depth_in": 15.0,
+        "height_in": 14.5,
+        "mount_type": "Freestanding",
+        "pipe_clearance": "Side-of-pipe",
+        "tiers": "2-tier pull-out",
+        "material": "Powder-coated steel",
+        "max_load_lb": 25
+      },
+      "best_for": "TEST: Open cabinet space beside a single drain pipe where vertical clearance fits two baskets.",
+      "skip_if": "TEST: Skip if your garbage disposal leaves less width than the unit's published footprint.",
+      "source_url": "https://example.com/test-spec-under-sink-01",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": true,
+      "product_url": "https://example.com/test-product-under-sink-01"
+    },
+    {
+      "brand": "TEST Brand B",
+      "model": "TEST Clear Handled Floor Bin",
+      "model_number": "TEST-US-02",
+      "specs": {
+        "width_in": 8.0,
+        "depth_in": 14.0,
+        "height_in": 6.0,
+        "mount_type": "Freestanding",
+        "pipe_clearance": "Under P-trap",
+        "tiers": "Single bin",
+        "material": "Clear plastic",
+        "max_load_lb": null
+      },
+      "best_for": "TEST: Low floor space directly beneath a P-trap for washable cleaning-supply containment.",
+      "skip_if": "TEST: Skip if you need vertical stacking—this row intentionally leaves max_load_lb empty to verify 'Not published'.",
+      "source_url": "https://example.com/test-spec-under-sink-02",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": true,
+      "product_url": null
+    },
+    {
+      "brand": "TEST Brand C",
+      "model": "TEST Expandable U-Shaped Pipe Shelf",
+      "model_number": "TEST-US-03",
+      "specs": {
+        "width_in": 17.5,
+        "depth_in": 11.5,
+        "height_in": 15.0,
+        "mount_type": "Freestanding",
+        "pipe_clearance": "Wraparound pipe",
+        "tiers": "2-tier expandable",
+        "material": "Steel + plastic slats",
+        "max_load_lb": 20
+      },
+      "best_for": "TEST: Centered plumbing where slats can be removed around the drain pipe.",
+      "skip_if": "TEST: Skip if your cabinet has a clean open side wide enough for a pull-out basket.",
+      "source_url": "https://example.com/test-spec-under-sink-03",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

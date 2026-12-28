@@ -1,14 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
 import { withBase } from '../utils/url';
-
-const guideCount = (await getCollection('guides')).length;
 ---
 
 <BaseLayout
   title="About"
-  description="How Chewehome researches measurement-first home guides without fabricated reviews or sponsored rankings."
+  description="Small-home products that fit, compared by published specs. Methodology, editorial limits, and disclosure for Chewehome."
   canonicalPath="/about/"
 >
   <section class="section">
@@ -18,24 +16,41 @@ const guideCount = (await getCollection('guides')).length;
         <span aria-hidden="true">/</span>
         <span>About</span>
       </nav>
-      <span class="eyebrow">Editorial Standard</span>
-      <h1>About Chewehome</h1>
+
+      <span class="eyebrow">About Chewehome</span>
+      <h1>Small-home products that fit, <em>compared by published specs</em></h1>
       <p>
-        Chewehome is a calm, measurement-first home guide built for real apartments, awkward rental shelves, and narrow cabinets—not staged showrooms.
+        Chewehome is published by the <strong>Chewehome Editorial Team</strong> (organization account — no fictional author personas). We compile manufacturer-published dimensions, compatibility limits, and documented safety warnings so small-home shoppers can check fit before buying.
       </p>
-      <h2>How our guides are written</h2>
+
+      <div class="callout">
+        <p style="margin-bottom: 0;">
+          <strong>Testing disclosure:</strong> We compare published manufacturer specifications; <strong>we have not hands-on tested these products</strong>. Where a specification is absent from manufacturer documentation, we display <code>Not published</code> rather than guessing.
+        </p>
+      </div>
+
+      <h2>Three equal focus areas</h2>
       <ul>
-        <li><strong>Dimensions &amp; compatibility first:</strong> Every guide highlights interior widths, hinge clearances, wall finishes, and operating limits before recommending a product type.</li>
-        <li><strong>Honest trade-offs:</strong> We list weaknesses and who should skip each option right beside its strengths.</li>
-        <li><strong>No fabricated facts:</strong> We do not invent prices, star ratings, purchase counts, or claim hands-on testing we did not perform. Unverified specs are flagged plainly during preview review.</li>
+        {site.niches.map((niche) => (
+          <li>
+            <strong>{niche.name}:</strong> {niche.shortDescription}
+          </li>
+        ))}
       </ul>
-      <h2>Preview status</h2>
       <p>
-        This site is currently a <code>noindex, nofollow</code> preview build featuring <strong>{guideCount} starter guides</strong> across Renter-Friendly Upgrades, Kitchen, Pantry, Small-Space Gardening, and Basement Moisture Protection.
+        A niche is only shown in site navigation and the homepage once it has at least one published guide backed by verified product data in <code>src/data/products/&#123;slug&#125;.json</code>.
       </p>
-      <p style="margin-top: 1.5rem;">
-        <a class="btn btn-primary" href={withBase('/guides/')} data-track="internal">Browse All {guideCount} Guides →</a>
-      </p>
+
+      <h2>Source &amp; build standards</h2>
+      <ul>
+        <li>Every product row must include a valid <code>source_url</code> and ISO <code>checked_date</code>, enforced automatically at build time.</li>
+        <li>Dimensions are shown in both inches (<code>in</code>) and centimeters (<code>cm</code>).</li>
+        <li>Buy buttons render only when an exact product URL is present — never generic search fallbacks.</li>
+        <li><strong>Image policy:</strong> AI-generated images are never used to illustrate specific products. Technical measurement guides use labeled inline SVG diagrams.</li>
+      </ul>
+
+      <h2>Affiliate status</h2>
+      <p>{site.affiliateStatus.note}</p>
     </div>
   </section>
 </BaseLayout>

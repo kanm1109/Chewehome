@@ -1,0 +1,252 @@
+---
+interface SpecColumn {
+  key: string;
+  label: string;
+  unit?: 'dimension_in' | 'weight_lb' | 'text';
+  filterable?: boolean;
+}
+
+interface ProductItem {
+  brand: string;
+  model: string;
+  model_number: string;
+  specs: Record<string, string | number | boolean | null | undefined>;
+  best_for?: string;
+  skip_if?: string;
+  source_url: string;
+  checked_date: string;
+  sold_on_amazon_us: boolean;
+  product_url?: string | null;
+}
+
+interface Props {
+  columns: SpecColumn[];
+  products: ProductItem[];
+  isTestData?: boolean;
+  note?: string;
+}
+
+const { columns, products, isTestData = false, note } = Astro.props;
+
+function formatDimensionIn(val: unknown): { both: string; inch: string; cm: string } | null {
+  if (val === null || val === undefined || val === '') return null;
+  const num = Number(val);
+  if (Number.isNaN(num)) return null;
+  const cm = (num * 2.54).toFixed(1);
+  return { both: `${num} in (${cm} cm)`, inch: `${num} in`, cm: `${cm} cm` };
+}
+
+function formatWeightLb(val: unknown): string {
+  if (val === null || val === undefined || val === '') return 'Not published';
+  const num = Number(val);
+  if (Number.isNaN(num)) return 'Not published';
+  const kg = (num * 0.453592).toFixed(1);
+  return `${num} lb (${kg} kg)`;
+}
+
+function formatCell(col: SpecColumn, val: unknown): string {
+  if (val === null || val === undefined || val === '') return 'Not published';
+  if (typeof val === 'boolean') return val ? 'Yes' : 'No';
+  if (col.unit === 'dimension_in') {
+    const d = formatDimensionIn(val);
+    return d ? d.both : 'Not published';
+  }
+  if (col.unit === 'weight_lb') {
+    return formatWeightLb(val);
+  }
+  return String(val);
+}
+
+const filterCols = columns.filter((c) => c.filterable);
+const filterOptions = filterCols.map((col) => {
+  const vals = Array.from(
+    new Set(
+      products
+        .map((p) => p.specs[col.key])
+        .filter((v) => v !== null && v !== undefined && v !== '')
+        .map((v) => String(v))
+    )
+  ).sort();
+  return { key: col.key, label: col.label, values: vals };
+});
+
+function buildFilterAttrs(item: ProductItem) {
+  const attrs: Record<string, string> = {};
+  for (const col of filterCols) {
+    const raw = item.specs[col.key];
+    attrs[`data-filter-${col.key}`] = raw === null || raw === undefined ? '' : String(raw);
+  }
+  return attrs;
+}
+---
+
+<div class="spec-framework" data-spec-table-root>
+  {isTestData && (
+    <div class="test-banner" role="note">
+      <strong>TEST DATA:</strong> {note || 'Mock rows used to verify the shared spec-table framework. Do not publish to preview.'}
+    </div>
+  )}
+
+  <div class="spec-controls" role="region" aria-label="Filter and unit controls">
+    {filterOptions.map((opt) => (
+      <div class="spec-control-group">
+        <label for={`filter-${opt.key}`}>{opt.label}</label>
+        <select id={`filter-${opt.key}`} data-spec-filter={opt.key}>
+          <option value="">All</option>
+          {opt.values.map((v) => (
+            <option value={v}>{v}</option>
+          ))}
+        </select>
+      </div>
+    ))}
+
+    <div class="spec-control-group" role="group" aria-label="Dimension units">
+      <span class="spec-control-label">Units</span>
+      <div class="unit-toggle">
+        <button type="button" class="unit-btn active" data-unit-mode="both" aria-pressed="true">in + cm</button>
+        <button type="button" class="unit-btn" data-unit-mode="in" aria-pressed="false">in</button>
+        <button type="button" class="unit-btn" data-unit-mode="cm" aria-pressed="false">cm</button>
+      </div>
+    </div>
+
+    <div class="spec-control-group">
+      <button type="button" class="btn btn-outline spec-reset-btn" data-spec-reset>Reset filters</button>
+    </div>
+  </div>
+
+  <p class="spec-count" data-spec-count aria-live="polite">
+    Showing {products.length} {products.length === 1 ? 'model' : 'models'}
+  </p>
+
+  <div class="table-wrap" role="region" aria-label="Published specifications comparison table" tabindex="0">
+    <table class="comparison-table spec-table">
+      <thead>
+        <tr>
+          <th scope="col">Brand / Model</th>
+          {columns.map((col) => (
+            <th scope="col">{col.label}</th>
+          ))}
+          <th scope="col">Amazon US</th>
+          <th scope="col">Source &amp; Checked</th>
+          <th scope="col">Link</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products.map((item) => {
+          const filterAttrs = buildFilterAttrs(item);
+          const hasExactProductUrl = typeof item.product_url === 'string' && /^https?:\/\//i.test(item.product_url);
+          return (
+            <tr data-spec-row {...filterAttrs}>
+              <td>
+                <strong>{item.brand}</strong><br />
+                <span>{item.model}</span><br />
+                <code class="model-code">{item.model_number}</code>
+              </td>
+              {columns.map((col) => {
+                const raw = item.specs[col.key];
+                if (col.unit === 'dimension_in') {
+                  const d = formatDimensionIn(raw);
+                  return (
+                    <td
+                      data-dim-cell={d ? '1' : undefined}
+                      data-both={d?.both}
+                      data-in={d?.inch}
+                      data-cm={d?.cm}
+                    >
+                      {d ? d.both : <span class="not-published">Not published</span>}
+                    </td>
+                  );
+                }
+                const formatted = formatCell(col, raw);
+                return (
+                  <td>
+                    {formatted === 'Not published' ? <span class="not-published">Not published</span> : formatted}
+                  </td>
+                );
+              })}
+              <td>{item.sold_on_amazon_us ? 'Yes' : 'No'}</td>
+              <td>
+                <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a><br />
+                <span class="checked-date">{item.checked_date}</span>
+              </td>
+              <td>
+                {hasExactProductUrl ? (
+                  <a
+                    class="btn btn-primary spec-buy-btn"
+                    href={item.product_url!}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    data-track="product"
+                  >
+                    View product
+                  </a>
+                ) : (
+                  <span class="not-published">No direct link</span>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="scroll-hint">Swipe or scroll horizontally inside the table to view all columns.</p>
+</div>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-spec-table-root]').forEach(function (root) {
+      var selects = Array.prototype.slice.call(root.querySelectorAll('[data-spec-filter]'));
+      var rows = Array.prototype.slice.call(root.querySelectorAll('[data-spec-row]'));
+      var countEl = root.querySelector('[data-spec-count]');
+      var resetBtn = root.querySelector('[data-spec-reset]');
+      var unitBtns = Array.prototype.slice.call(root.querySelectorAll('[data-unit-mode]'));
+      var dimCells = Array.prototype.slice.call(root.querySelectorAll('[data-dim-cell="1"]'));
+
+      function applyFilters() {
+        var visible = 0;
+        rows.forEach(function (row) {
+          var show = selects.every(function (sel) {
+            var val = sel.value;
+            if (!val) return true;
+            var key = sel.getAttribute('data-spec-filter');
+            return row.getAttribute('data-filter-' + key) === val;
+          });
+          row.hidden = !show;
+          if (show) visible++;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + visible + (visible === 1 ? ' model' : ' models');
+      }
+
+      function applyUnit(mode) {
+        unitBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-unit-mode') === mode;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        dimCells.forEach(function (cell) {
+          var text = cell.getAttribute('data-' + mode);
+          if (text) cell.textContent = text;
+        });
+      }
+
+      selects.forEach(function (sel) {
+        sel.addEventListener('change', applyFilters);
+      });
+
+      unitBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyUnit(btn.getAttribute('data-unit-mode') || 'both');
+        });
+      });
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          selects.forEach(function (sel) { sel.value = ''; });
+          applyUnit('both');
+          applyFilters();
+        });
+      }
+    });
+  })();
+</script>
