@@ -1,8 +1,2 @@
-# Kaliolab Home PREVIEW build — block all search engine indexing.
 User-agent: *
-Disallow: /
-
-# --- Production sample (enable ONLY after official domain launch) ---
-# User-agent: *
-# Allow: /
-# Sitemap: https://YOUR-PRODUCTION-DOMAIN/sitemap-index.xml
+Allow: /
