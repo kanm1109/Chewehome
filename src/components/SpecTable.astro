@@ -27,9 +27,15 @@ interface Props {
   columns: SpecColumn[];
   products: ProductItem[];
   emptyLabel?: string;
+  scrollHint?: string;
 }
 
-const { columns, products, emptyLabel = 'Not published' } = Astro.props;
+const {
+  columns,
+  products,
+  emptyLabel = 'Not published',
+  scrollHint = 'Swipe horizontally inside the table to view all columns.',
+} = Astro.props;
 const isCompact = products.length < 15;
 
 function roundOneDecimal(val: number): string {
@@ -253,7 +259,7 @@ const isHiddenOnMobile = (colKey: string) =>
       </tbody>
     </table>
   </div>
-  <p class="scroll-hint">Swipe horizontally inside the table for load limits, tiers, and sources.</p>
+  <p class="scroll-hint">{scrollHint}</p>
 </div>
 
 <script is:inline>

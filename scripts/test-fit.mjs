@@ -139,8 +139,53 @@ const growRaw = fs.readFileSync(
 assert.equal(/not certified/i.test(growRaw), false, 'Must never write "not certified"');
 const growData = JSON.parse(growRaw);
 assert.equal(growData.products.length, 12, 'Expected 12 grow light models');
-const listedBrands = growData.products.filter((p) => p.specs.safety_listing).map((p) => p.brand);
-assert.deepEqual(listedBrands, ['Sylvania', 'Sansi', 'Mars Hydro', 'AC Infinity']);
+const listedBrands = growData.products.filter((p) => p.specs.safety_listing).map((p) => `${p.brand}:${p.specs.safety_listing}`);
+assert.equal(listedBrands.length, 9, 'Expected 9 grow lights with stated or brand-wide safety listing');
+const unstated = growData.products.filter((p) => !p.specs.safety_listing).map((p) => p.model_number);
+assert.deepEqual(unstated, ['93101231', '93101226', '980204-0100'], 'Expected only 2 GE + AeroGarden unstated');
 assert.equal((40 * 12 * 30) / 1000, 14.4, 'Monthly kWh example mismatch');
 
-console.log('[test-fit] OK — drawer, pantry, lazy-susan, and grow-lights (12 models, 4 safety listings, 14.4 kWh) verified.');
+// 6. railing-planters verification (inclusive brand ranges + discrete 'only' widths)
+const railData = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/products/railing-planters.json'), 'utf-8')
+);
+assert.equal(railData.products.length, 9, 'Expected 9 railing planters');
+
+const fitsRail = (item, widthIn) => {
+  if (Array.isArray(item.specs.fit_discrete)) {
+    return item.specs.fit_discrete.includes(widthIn);
+  }
+  if (Array.isArray(item.specs.fit_ranges)) {
+    return item.specs.fit_ranges.some(([min, max]) => widthIn >= min && widthIn <= max);
+  }
+  return false;
+};
+
+const byCode = (code) => railData.products.find((p) => p.model_number === code || p.model.includes(code));
+
+// Inclusive boundary checks
+assert.equal(fitsRail(byCode('FDR2400'), 3), true, 'Finley must fit exact 3 in');
+assert.equal(fitsRail(byCode('FDR2400'), 6), true, 'Finley must fit exact 6 in');
+assert.equal(fitsRail(byCode('FDR2400'), 2.9), false, 'Finley must reject 2.9 in');
+assert.equal(fitsRail(byCode('FDR2400'), 6.1), false, 'Finley must reject 6.1 in');
+assert.equal(fitsRail(byCode('2435-1'), 1.25), true, 'Emsco must fit exact 1.25 in');
+assert.equal(fitsRail(byCode('2435-1'), 3.875), true, 'Emsco must fit exact 3.875 in');
+assert.equal(fitsRail(byCode('2435-1'), 4), false, 'Emsco must reject 4 in');
+assert.equal(fitsRail(byCode('GXL02-TQ'), 1), true, 'Greenbo must fit exact 1 in');
+assert.equal(fitsRail(byCode('GXL02-TQ'), 6), true, 'Greenbo must fit exact 6 in');
+assert.equal(fitsRail(byCode('4882-B'), 3), true, 'Mayne must fit exact 3 in');
+assert.equal(fitsRail(byCode('4882-B'), 3.1), false, 'Mayne must reject 3.1 in');
+
+// Discrete "only" checks (NOT continuous ranges)
+assert.equal(fitsRail(byCode('11931'), 3.5), true);
+assert.equal(fitsRail(byCode('11931'), 5.5), true);
+assert.equal(fitsRail(byCode('11931'), 4.0), false, 'Gardener Supply 11931 must reject 4.0 in');
+assert.equal(fitsRail(byCode('11931'), 4.5), false, 'Gardener Supply 11931 must reject 4.5 in');
+assert.equal(fitsRail(byCode('Countryside'), 3.5), true);
+assert.equal(fitsRail(byCode('Countryside'), 5.5), true);
+assert.equal(fitsRail(byCode('Countryside'), 4.0), false, 'Novelty Countryside must reject 4.0 in');
+assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 4), true);
+assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 6), true);
+assert.equal(fitsRail(byCode('SPX24DB0E21C0-HD'), 5.5), false, 'HC Companies must reject 5.5 in');
+
+console.log('[test-fit] OK — drawer, pantry, lazy-susan, grow-lights (9 listed / 3 Not stated), and railing-planters (9 models, discrete/inclusive) verified.');

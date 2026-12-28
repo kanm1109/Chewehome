@@ -13,5 +13,6 @@ export default defineConfig({
   redirects: {
     '/guides/pantry-organizers/': '/guides/pantry-bins-by-shelf-depth/',
     '/guides/grow-lights/': '/guides/grow-lights-for-apartments/',
+    '/guides/balcony-gardening/': '/guides/railing-planters/',
   },
 });

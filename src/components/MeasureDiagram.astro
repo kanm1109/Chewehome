@@ -399,3 +399,76 @@ const { type } = Astro.props;
     </div>
   </div>
 )}
+
+{type === 'railing-planters' && (
+  <div class="diagram-wrap">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
+    </defs></svg>
+
+    <div class="diagram-grid diagram-grid-3">
+      <!-- A: Rail top width -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Cross section of deck or balcony railing showing straight measurement across the top of the rail">
+          <text x="180" y="20">End view of railing</text>
+          <rect class="z" x="112" y="70" width="136" height="44" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="112" y="88" width="136" height="24" rx="2" />
+            <rect x="166" y="112" width="28" height="84" />
+          </g>
+          <line class="m" x1="114" y1="62" x2="246" y2="62" marker-start="url(#ar-r)" marker-end="url(#ar-r)" />
+          <circle class="c" cx="180" cy="62" r="13" /><text class="w" x="180" y="67">A</text>
+          <text class="b" x="180" y="42">Rail top width</text>
+          <text x="180" y="146">2×4 ≈ 3.5 in</text>
+          <text x="180" y="160">2×6 ≈ 5.5 in</text>
+          <text x="180" y="216">Measure across top edge</text>
+        </svg>
+        <figcaption><strong>A. Rail top width:</strong> Measure straight across the top surface. A standard 2×4 rail is usually 3.5 in wide, and a 2×6 is usually 5.5 in.</figcaption>
+      </figure>
+
+      <!-- B: Planter overhang on both sides -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of railing planter sitting centered on rail showing overhang on both left and right sides">
+          <text x="180" y="20">Side view (overhang)</text>
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="150" y="124" width="60" height="16" />
+            <rect x="172" y="140" width="16" height="58" />
+            <path d="M98 70 H262 L248 124 H206 L202 108 H158 L154 124 H112 Z" fill="#f2ece5" />
+          </g>
+          <line class="m" x1="100" y1="54" x2="260" y2="54" marker-start="url(#ar-r)" marker-end="url(#ar-r)" />
+          <circle class="c" cx="180" cy="54" r="13" /><text class="w" x="180" y="59">B</text>
+          <line class="d" x1="150" y1="124" x2="100" y2="124" />
+          <line class="d" x1="210" y1="124" x2="260" y2="124" />
+          <text class="b" x="180" y="96">Total width</text>
+          <text x="116" y="148">Inside</text>
+          <text x="244" y="148">Outside</text>
+          <text x="180" y="216">Check overhang on both sides</text>
+        </svg>
+        <figcaption><strong>B. Planter overhang:</strong> Check how far the planter extends past both sides of the rail so it clears furniture, screens, or walkway space.</figcaption>
+      </figure>
+
+      <!-- C: Inside vs outside rail mount -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Balcony cross section comparing inside-facing planter placement versus outside-facing placement">
+          <text x="180" y="20">Balcony side view</text>
+          <rect x="66" y="76" width="84" height="68" fill="#e8f0ec" stroke="#4d6b5f" stroke-dasharray="4 3" />
+          <rect x="210" y="76" width="84" height="68" fill="#f8ece6" stroke="#9c5638" stroke-dasharray="4 3" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="166" y="88" width="28" height="104" />
+            <rect x="156" y="76" width="48" height="12" />
+            <rect x="44" y="182" width="136" height="14" />
+            <rect x="86" y="88" width="56" height="38" rx="4" fill="#8fb399" />
+            <rect x="218" y="88" width="56" height="38" rx="4" fill="#d8b99e" />
+          </g>
+          <circle class="c" cx="180" cy="52" r="13" /><text class="w" x="180" y="57">C</text>
+          <text class="b" x="108" y="162">Inside</text>
+          <text x="108" y="175">(preferred)</text>
+          <text class="b" x="252" y="162">Outside</text>
+          <text x="252" y="175">(wind/drop)</text>
+          <text x="180" y="216">Balcony floor inside left</text>
+        </svg>
+        <figcaption><strong>C. Inside vs. outside mounting:</strong> Hang on the inside of the railing when possible, secure tightly, and check lease or HOA rules before hanging outside.</figcaption>
+      </figure>
+    </div>
+  </div>
+)}

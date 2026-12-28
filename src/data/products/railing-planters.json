@@ -1,0 +1,201 @@
+{
+  "guide_slug": "railing-planters",
+  "test_data": false,
+  "group_order": [
+    "deck-rail",
+    "narrow-metal",
+    "bracket"
+  ],
+  "group_labels": {
+    "deck-rail": "Sits on standard wood or vinyl rails (2×4 / 2×6)",
+    "narrow-metal": "Narrow, wide, or metal balcony rails",
+    "bracket": "Separate bracket required"
+  },
+  "products": [
+    {
+      "brand": "Bloem",
+      "model": "Classic Deck Rail, 24 in",
+      "model_number": "DR2400",
+      "specs": {
+        "group": "deck-rail",
+        "rail_width": "up to 3.75, or up to 5.75 in",
+        "rail_type": "flat 2x4 or 2x6",
+        "size": "24 × 12 × 9 in",
+        "attachment": "sits on rail",
+        "fit_ranges": [[0, 3.75], [0, 5.75]]
+      },
+      "best_for": "Flat 2×4 (3.5 in) or 2×6 (5.5 in) deck rails up to 3.75 in or 5.75 in wide.",
+      "skip_if": "your rail is wider than 5.75 in, or you have a round/curved metal top rail.",
+      "data_note": "Bloem recommends zip ties around the railing for windy or upper-floor balconies.",
+      "source_url": "https://bloemliving.com/products/classic-deck-rail",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Bloem",
+      "model": "Finley Deck Rail, 24 in",
+      "model_number": "FDR2400",
+      "specs": {
+        "group": "deck-rail",
+        "rail_width": "3 to 6 in",
+        "rail_type": "flat top",
+        "size": "24 × 11.75 × 9.5 in",
+        "attachment": "sits on rail",
+        "fit_ranges": [[3, 6]]
+      },
+      "best_for": "Flat-top rails anywhere from 3 to 6 in wide—the widest continuous range among the flat deck-rail boxes.",
+      "skip_if": "your rail is narrower than 3 in or wider than 6 in.",
+      "data_note": "Bloem recommends zip ties around the railing for windy or upper-floor balconies.",
+      "source_url": "https://bloemliving.com/products/finley-deck-rail",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Gardener's Supply",
+      "model": "Self-Watering Railing Planter",
+      "model_number": "11931",
+      "specs": {
+        "group": "deck-rail",
+        "rail_width": "3.5 or 5.5 in only",
+        "rail_type": "lumber rail",
+        "size": "26.5 × 11 × 9.5 in",
+        "attachment": "sits on rail",
+        "fit_discrete": [3.5, 5.5]
+      },
+      "best_for": "Standard 3.5 in (2×4) or 5.5 in (2×6) lumber rails with a self-watering reservoir.",
+      "skip_if": "your rail width is anything other than exactly 3.5 in or 5.5 in.",
+      "data_note": "Discrete sizing: fits 3.5 in or 5.5 in only, not widths in between.",
+      "source_url": "https://www.gardeners.com/products/railing-planter-self-watering",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Novelty",
+      "model": "Countryside, 16 in",
+      "model_number": "",
+      "specs": {
+        "group": "deck-rail",
+        "rail_width": "3.5 or 5.5 in only",
+        "rail_type": "flat 2x4 or 2x6",
+        "size": "16 × 12 × 10 in",
+        "attachment": "sits on rail",
+        "fit_discrete": [3.5, 5.5]
+      },
+      "best_for": "Shorter 16 in length on a flat 3.5 in (2×4) or 5.5 in (2×6) rail.",
+      "skip_if": "your rail width is anything other than exactly 3.5 in or 5.5 in.",
+      "data_note": "Discrete sizing: fits 3.5 in or 5.5 in only, not widths in between.",
+      "source_url": "https://www.target.com/p/novelty-countryside-weather-resistant-rail-planter-black-16/-/A-1003027447",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "HC Companies",
+      "model": "Deck Rail Box, 24 in",
+      "model_number": "SPX24DB0E21C0-HD",
+      "specs": {
+        "group": "deck-rail",
+        "rail_width": "4 or 6 in only",
+        "rail_type": "wood, vinyl or metal deck rail",
+        "size": "24 × 12 × 9 in",
+        "attachment": "sits on rail",
+        "fit_discrete": [4, 6]
+      },
+      "best_for": "Wood, vinyl, or metal deck rails measuring exactly 4 in or 6 in wide.",
+      "skip_if": "your rail is 3.5 in, 5.5 in, or any width other than 4 in or 6 in.",
+      "data_note": "Discrete sizing: fits 4 in or 6 in only, not a continuous range.",
+      "source_url": "https://www.target.com/p/the-hc-companies-24-inch-wide-heavy-duty-plastic-deck-rail-mounted-garden-flower-planter-boxes-with-removable-drainage-plugs-4-pack-chocolate/-/A-92695370",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Bloem",
+      "model": "Lucca Balcony, 18 in",
+      "model_number": "LWB1800-B",
+      "specs": {
+        "group": "narrow-metal",
+        "rail_width": "up to 4 in",
+        "rail_type": "2x4 or metal balcony rail",
+        "size": "19 × 9.25 × 7.5 in",
+        "attachment": "hanger included",
+        "fit_ranges": [[0, 4]]
+      },
+      "best_for": "Metal apartment balcony rails or 2×4 rails up to 4 in wide using the included hanger.",
+      "skip_if": "your rail is wider than 4 in, or you cannot allow 13 in front-to-back depth with the hanger.",
+      "data_note": "Depth is 13 in front to back with the hanger attached. Bloem recommends zip ties on windy or upper-floor balconies.",
+      "source_url": "https://bloemliving.com/products/lucca-balcony-box",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Emsco",
+      "model": "Bloomers, 24 in",
+      "model_number": "2435-1",
+      "specs": {
+        "group": "narrow-metal",
+        "rail_width": "1.25 to 3.875 in",
+        "rail_type": "lumber, metal, plastic",
+        "size": "24 × 9.5 × 10.5 in",
+        "attachment": "sits on rail, fasteners included",
+        "fit_ranges": [[1.25, 3.875]]
+      },
+      "best_for": "Narrow lumber, metal, or plastic rails from 1.25 to 3.875 in wide with fasteners included.",
+      "skip_if": "your rail is narrower than 1.25 in or wider than 3.875 in.",
+      "data_note": "",
+      "source_url": "https://www.target.com/p/emsco-bloomers-rail-picker-outdoor-planter-box/-/A-92157911",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Greenbo",
+      "model": "XL Deck Rail, 24 in, set of 2",
+      "model_number": "GXL02-TQ",
+      "specs": {
+        "group": "narrow-metal",
+        "rail_width": "1 to 6 in",
+        "rail_type": "lumber or metal",
+        "size": "24 × 13 × 12 in",
+        "attachment": "sits on rail",
+        "fit_ranges": [[1, 6]]
+      },
+      "best_for": "Narrow or wide lumber and metal rails from 1 to 6 in wide (sold as a set of 2).",
+      "skip_if": "your rail is narrower than 1 in or wider than 6 in, or you need a compact depth under 13 in.",
+      "data_note": "Listed as 24 in long, though one source measures 23 in. Sold as a set of 2.",
+      "source_url": "https://www.homedepot.com/p/Greenbo-XL-Deck-Rail-Planter-Box-with-Drainage-Trays-24-in-Turquoise-Set-of-2-GXL02-TQ/206197363",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Mayne",
+      "model": "Fairfield Window Box, 24 in",
+      "model_number": "4882-B",
+      "specs": {
+        "group": "bracket",
+        "rail_width": "up to 3 in",
+        "rail_type": "wood, vinyl, aluminum, iron",
+        "size": "24 × 11 × 10.8 in",
+        "attachment": "bracket sold separately",
+        "fit_ranges": [[0, 3]]
+      },
+      "best_for": "Rails up to 3 in wide (wood, vinyl, aluminum, or iron) when pairing with Mayne handrail bracket 3834 or 3835.",
+      "skip_if": "your rail is wider than 3 in, or you want a planter ready to mount without buying brackets separately.",
+      "data_note": "Requires Mayne rail bracket 3834 or 3835 (sold separately).",
+      "source_url": "https://www.tractorsupply.com/tsc/product/mayne-handrail-bracket",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

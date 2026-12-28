@@ -17,7 +17,7 @@ quickAnswerBullets:
   - "Under a shelf: Soltech Grove is 18 in long (PPF 17, 11 W). The GE 24 in fixture is stronger (PPF 72, 40 W) and hangs 6 to 12 in above plants."
   - "Clip-on: Barrina Orbgrow has a built-in timer. Feit is rated for damp locations."
   - "A 2 x 2 ft growing area: Mars Hydro TS600 (PPF 190, 100 W) or AC Infinity IONBOARD S22 (115 W)."
-  - "Safety listing stated by the maker: Sylvania, Sansi, Mars Hydro, and AC Infinity. For the others, look for a UL or ETL mark on the product before you buy."
+  - "Safety listing stated by the maker: Sylvania, Sansi, Feit, Soltech, Mars Hydro, and AC Infinity. Barrina says all its grow lights are ETL-listed. We found none stated for the two GE lights or the AeroGarden, so look for a UL or ETL mark before you buy."
 specColumns:
   - key: "form"
     label: "Form"
@@ -65,11 +65,12 @@ faqs:
     answer: "One value was measured at 3.94 in and another did not state a test distance. We left PPFD out rather than comparing unmatched test distances."
   - question: "How do I estimate monthly electricity use?"
     answer: "Use watts × hours per day × 30 ÷ 1000 = kWh per month. For example, a 40 W light running 12 hours a day uses 40 × 12 × 30 ÷ 1000 = 14.4 kWh per month."
-  - question: "What does Not stated mean in the Safety listing column?"
-    answer: "It means we did not see a UL, ETL, or cULus listing stated on the linked product page. Check the product label or packaging for a safety mark before buying."
+  - question: "What do Not stated and ETL (brand-wide statement) mean?"
+    answer: "Not stated means we found no UL, ETL, or cULus mark stated on the linked product page for the two GE lights or the AeroGarden Trio—check the product before buying. Barrina states brand-wide that all its grow lights are ETL-listed, though individual product pages may not repeat it."
   - question: "How were these specifications collected?"
     answer: "We compared published specs and have not tested these products."
 relatedGuides:
+  - railing-planters
   - under-sink-organization
   - pantry-bins-by-shelf-depth
 ---

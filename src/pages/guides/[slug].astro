@@ -319,7 +319,12 @@ const tocItems = [
               </div>
             )}
             {productData && columns.length > 0 && (
-              <SpecTable columns={columns} products={products} emptyLabel={data.emptyLabel} />
+              <SpecTable
+                columns={columns}
+                products={products}
+                emptyLabel={data.emptyLabel}
+                scrollHint={data.scrollHint}
+              />
             )}
           </section>
 
@@ -349,7 +354,12 @@ const tocItems = [
             )}
             {guide.id === 'grow-lights-for-apartments' && (
               <p class="section-intro">
-                Cards show published watts, PPF, and size where stated. For models without a safety listing on the product page, check for a UL or ETL mark on the product before buying.
+                Cards show published watts, PPF, and size where stated. For the two GE lights and the AeroGarden Trio, look for a UL or ETL mark on the product before buying.
+              </p>
+            )}
+            {guide.id === 'railing-planters' && (
+              <p class="section-intro">
+                Published rail-width limits are inclusive (exact matches fit). Models marked &ldquo;only&rdquo; fit two discrete widths, not widths in between.
               </p>
             )}
             {groupedProducts.map((grp) => (
@@ -361,6 +371,10 @@ const tocItems = [
                     let dimsLine = '';
                     if (guide.id === 'grow-lights-for-apartments') {
                       dimsLine = [s.watts, s.ppf && `PPF ${s.ppf}`, s.size]
+                        .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
+                        .join(' · ');
+                    } else if (guide.id === 'railing-planters') {
+                      dimsLine = [s.rail_width && `Rail: ${s.rail_width}`, s.size]
                         .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
                         .join(' · ');
                     } else {
