@@ -5,6 +5,7 @@ import SpecTable from '../../components/SpecTable.astro';
 import MeasureDiagram from '../../components/MeasureDiagram.astro';
 import site from '../../data/site.json';
 import { withBase, toCanonical } from '../../utils/url';
+import { formatDisplayDate } from '../../utils/date';
 import {
   fitsDrawerWidth,
   expandsToFillWidth,
@@ -252,8 +253,8 @@ const tocItems = [
         <h1>{data.title}</h1>
         <p class="hero-lead" style="margin: 0; text-align: left;">{data.description}</p>
         <div class="article-meta">
-          <span>Checked {data.updatedDate}</span>
-          <span>·</span>
+          <span>Checked {formatDisplayDate(data.updatedDate)}</span>
+          <span class="meta-sep" aria-hidden="true">·</span>
           <span>By {site.name} Editorial Team</span>
         </div>
       </header>
@@ -311,7 +312,7 @@ const tocItems = [
             )}
           </section>
 
-          <!-- 4. Merged Product Cards (1 card per model: fits + skip if + model-specific data note) -->
+          <!-- 4. Merged Product Cards (1 card per model: dims + fits + skip if + decision-relevant note) -->
           <section class="article-section" id="products" aria-labelledby="products-heading">
             <span class="eyebrow">Model Breakdown</span>
             <h2 id="products-heading">{data.productsHeading ?? 'Models by product width'}</h2>
@@ -334,20 +335,38 @@ const tocItems = [
               <div class="width-group-block">
                 <h3 class="width-group-heading">{grp.group}</h3>
                 <div class="grid-2">
-                  {grp.items.map((p) => (
-                    <article class="product-card" style="margin-top: 0;">
-                      <span class="pill">{p.brand}{p.model_number && p.model_number.trim() && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
-                      <h4>{p.model}</h4>
-                      <p style="font-size: 0.92rem; margin-bottom: 0.55rem;"><strong>Fits:</strong> {p.best_for}</p>
-                      <p style="font-size: 0.92rem; margin-bottom: 0.7rem;"><strong>Skip if:</strong> {p.skip_if}</p>
-                      {p.data_note && (
-                        <p class="card-data-note">{p.data_note}</p>
-                      )}
-                      <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
-                        {p.source_note ? `${p.source_note} (${p.checked_date})` : `Brand spec (${p.checked_date})`} ↗
-                      </a>
-                    </article>
-                  ))}
+                  {grp.items.map((p) => {
+                    const s = p.specs;
+                    const wVal =
+                      s.width_in !== undefined && s.width_in !== null
+                        ? `${s.width_in}`
+                        : s.min_width_in !== undefined && s.max_width_in !== undefined
+                          ? s.min_width_in === s.max_width_in
+                            ? `${s.min_width_in}`
+                            : `${s.min_width_in}–${s.max_width_in}`
+                          : '';
+                    const dVal = s.depth_in !== undefined && s.depth_in !== null ? `${s.depth_in}` : '';
+                    const hVal = s.height_in !== undefined && s.height_in !== null ? `${s.height_in}` : '';
+                    const dimsLine = [wVal && `${wVal} W`, dVal && `${dVal} D`, hVal && `${hVal} H`]
+                      .filter(Boolean)
+                      .join(' × ') + ' in';
+                    const cleanSkip = (p.skip_if ?? '').replace(/^Skip if:\s*/i, '').replace(/^Skip if\s+/i, '');
+                    return (
+                      <article class="product-card" style="margin-top: 0;">
+                        <span class="pill">{p.brand}{p.model_number && p.model_number.trim() && p.model_number !== 'Not published' ? ` · ${p.model_number}` : ''}</span>
+                        <h4>{p.model}</h4>
+                        <p class="card-dims">{dimsLine}</p>
+                        <p style="font-size: 0.92rem; margin-bottom: 0.5rem;"><strong>Fits:</strong> {p.best_for}</p>
+                        <p style="font-size: 0.92rem; margin-bottom: 0.65rem;"><strong>Skip if:</strong> {cleanSkip}</p>
+                        {p.data_note && (
+                          <p class="card-data-note">{p.data_note}</p>
+                        )}
+                        <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
+                          {p.source_note ? `${p.source_note} (${formatDisplayDate(p.checked_date)})` : `Brand spec (${formatDisplayDate(p.checked_date)})`} ↗
+                        </a>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             ))}

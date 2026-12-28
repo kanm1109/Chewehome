@@ -1,4 +1,6 @@
 ---
+import { formatDisplayDate } from '../utils/date';
+
 interface SpecColumn {
   key: string;
   label: string;
@@ -27,6 +29,7 @@ interface Props {
 }
 
 const { columns, products } = Astro.props;
+const isCompact = products.length < 15;
 
 function roundOneDecimal(val: number): string {
   return String(Number(val.toFixed(1)));
@@ -54,10 +57,10 @@ function formatDimension(
       const n1 = Number(stackedMatch[1]);
       const n2 = Number(stackedMatch[2]);
       const label = stackedMatch[3].trim();
-      const approx = `≈ ${toApproxCm(n1)} (${toApproxCm(n2)} ${label}) cm`;
+      const approx = `≈${toApproxCm(n1)} (${toApproxCm(n2)}) cm`;
       return {
-        both: `${n1} in (${n2} in ${label}) / ${approx}`,
-        inch: `${n1} in (${n2} in ${label})`,
+        both: `${n1} in (${n2} ${label}) / ${approx}`,
+        inch: `${n1} in (${n2} ${label})`,
         cm: approx,
       };
     }
@@ -76,24 +79,19 @@ function formatDimension(
       };
     }
     if (parts.length === 2 && !parts.some(Number.isNaN)) {
-      const approx = `≈ ${toApproxCm(parts[0])}–${toApproxCm(parts[1])} cm`;
+      const approx = `≈${toApproxCm(parts[0])}–${toApproxCm(parts[1])} cm`;
       return {
         both: `${clean} in (${approx})`,
         inch: `${clean} in`,
         cm: approx,
       };
     }
-    return {
-      both: `${clean} in`,
-      inch: `${clean} in`,
-      cm: `${clean} in`,
-    };
+    return { both: `${clean} in`, inch: `${clean} in`, cm: `${clean} in` };
   }
 
   const num = Number(val);
   if (Number.isNaN(num)) return null;
 
-  // Use manufacturer-published cm rounded to 1 decimal place when present
   if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
     const cmNum = Number(brandCm);
     const cmStr = Number.isNaN(cmNum) ? String(brandCm) : roundOneDecimal(cmNum);
@@ -103,8 +101,7 @@ function formatDimension(
       cm: `${cmStr} cm`,
     };
   }
-  // When brand does not publish cm, convert from inches with ≈ prefix
-  const approx = `≈ ${toApproxCm(num)} cm`;
+  const approx = `≈${toApproxCm(num)} cm`;
   return {
     both: `${num} in (${approx})`,
     inch: `${num} in`,
@@ -126,7 +123,9 @@ function formatCell(col: SpecColumn, val: unknown): string {
   return String(val);
 }
 
-const filterCols = columns.filter((c) => c.filterable);
+// Under 15 models: keep only the single most important filter + unit toggle
+const allFilterCols = columns.filter((c) => c.filterable);
+const filterCols = isCompact ? allFilterCols.slice(0, 1) : allFilterCols;
 const filterOptions = filterCols.map((col) => {
   const vals = Array.from(
     new Set(
@@ -147,12 +146,14 @@ function buildFilterAttrs(item: ProductItem) {
   }
   return attrs;
 }
+
+const isHiddenOnMobile = (colKey: string) => colKey === 'width_group' || colKey === 'group';
 ---
 
 <div class="spec-framework" data-spec-table-root>
-  <div class="spec-controls" role="region" aria-label="Filter and unit controls">
+  <div class={`spec-controls ${isCompact ? 'spec-controls-compact' : ''}`} role="region" aria-label="Filter and unit controls">
     {filterOptions.map((opt) => (
-      <div class="spec-control-group">
+      <div class="spec-control-group spec-filter-group">
         <label for={`filter-${opt.key}`}>{opt.label}</label>
         <select id={`filter-${opt.key}`} data-spec-filter={opt.key}>
           <option value="">All</option>
@@ -166,15 +167,17 @@ function buildFilterAttrs(item: ProductItem) {
     <div class="spec-control-group" role="group" aria-label="Dimension units">
       <span class="spec-control-label">Units</span>
       <div class="unit-toggle">
-        <button type="button" class="unit-btn active" data-unit-mode="both" aria-pressed="true">in + cm</button>
-        <button type="button" class="unit-btn" data-unit-mode="in" aria-pressed="false">in</button>
+        <button type="button" class="unit-btn active" data-unit-mode="in" aria-pressed="true">in</button>
         <button type="button" class="unit-btn" data-unit-mode="cm" aria-pressed="false">cm</button>
+        <button type="button" class="unit-btn" data-unit-mode="both" aria-pressed="false">in+cm</button>
       </div>
     </div>
 
-    <div class="spec-control-group">
-      <button type="button" class="btn btn-outline spec-reset-btn" data-spec-reset>Reset filters</button>
-    </div>
+    {!isCompact && (
+      <div class="spec-control-group">
+        <button type="button" class="btn btn-outline spec-reset-btn" data-spec-reset>Reset filters</button>
+      </div>
+    )}
   </div>
 
   <p class="spec-count" data-spec-count aria-live="polite">
@@ -185,11 +188,13 @@ function buildFilterAttrs(item: ProductItem) {
     <table class="comparison-table spec-table">
       <thead>
         <tr>
-          <th scope="col">Brand / Model</th>
+          <th scope="col" class="col-sticky-model">Model</th>
           {columns.map((col) => (
-            <th scope="col">{col.label}</th>
+            <th scope="col" class={isHiddenOnMobile(col.key) ? 'col-hide-mobile' : col.unit === 'dimension_in' ? 'col-dim' : undefined}>
+              {col.label}
+            </th>
           ))}
-          <th scope="col">Source &amp; Checked</th>
+          <th scope="col">Source</th>
         </tr>
       </thead>
       <tbody>
@@ -197,9 +202,9 @@ function buildFilterAttrs(item: ProductItem) {
           const filterAttrs = buildFilterAttrs(item);
           return (
             <tr data-spec-row {...filterAttrs}>
-              <td>
+              <td class="col-sticky-model">
                 <strong>{item.brand}</strong><br />
-                <span>{item.model}</span>
+                <span class="model-name">{item.model}</span>
                 {item.model_number && item.model_number.trim() && item.model_number !== 'Not published' && (
                   <>
                     <br />
@@ -212,23 +217,24 @@ function buildFilterAttrs(item: ProductItem) {
                   const d = formatDimension(col.key, item.specs);
                   return (
                     <td
+                      class="col-dim"
                       data-dim-cell={d ? '1' : undefined}
                       data-both={d?.both}
                       data-in={d?.inch}
                       data-cm={d?.cm}
                     >
-                      {d ? d.both : <span class="not-published">Not published</span>}
+                      {d ? d.inch : <span class="not-published">Not published</span>}
                     </td>
                   );
                 }
                 const formatted = formatCell(col, item.specs[col.key]);
                 return (
-                  <td>
+                  <td class={isHiddenOnMobile(col.key) ? 'col-hide-mobile' : undefined}>
                     {formatted === 'Not published' ? <span class="not-published">Not published</span> : formatted}
                   </td>
                 );
               })}
-              <td>
+              <td class="col-source">
                 <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a>
                 {item.source_note && (
                   <>
@@ -237,7 +243,7 @@ function buildFilterAttrs(item: ProductItem) {
                   </>
                 )}
                 <br />
-                <span class="checked-date">{item.checked_date}</span>
+                <span class="checked-date">{formatDisplayDate(item.checked_date)}</span>
               </td>
             </tr>
           );
@@ -245,7 +251,7 @@ function buildFilterAttrs(item: ProductItem) {
       </tbody>
     </table>
   </div>
-  <p class="scroll-hint">Swipe or scroll horizontally inside the table to view all columns.</p>
+  <p class="scroll-hint">Swipe horizontally inside the table for load limits, tiers, and sources.</p>
 </div>
 
 <script is:inline>
@@ -288,13 +294,13 @@ function buildFilterAttrs(item: ProductItem) {
       selects.forEach(function (sel) { sel.addEventListener('change', applyFilters); });
       unitBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          applyUnit(btn.getAttribute('data-unit-mode') || 'both');
+          applyUnit(btn.getAttribute('data-unit-mode') || 'in');
         });
       });
       if (resetBtn) {
         resetBtn.addEventListener('click', function () {
           selects.forEach(function (sel) { sel.value = ''; });
-          applyUnit('both');
+          applyUnit('in');
           applyFilters();
         });
       }

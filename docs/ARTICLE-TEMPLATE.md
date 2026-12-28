@@ -13,25 +13,28 @@ Every published buying guide on Chewehome follows this structure so readers can 
    - One short plain-English caption beneath each diagram explaining exactly what edge-to-edge distance to measure.
 3. **Comparison Table** (`#spec-table`)
    - Rendered via `SpecTable.astro` from `src/data/products/{slug}.json`.
-   - Filterable controls for the deciding specs + unit switcher (`in + cm`, `in`, `cm`) + Reset button.
-   - Scrolls horizontally **inside** `.table-wrap` on `375px` mobile (zero page-level horizontal overflow).
-   - No long data-notes wall above the table; move model-specific caveats into each model's card.
+   - **Mobile (`< 640px`):** Hide the grouping column (`Product Width` / `Group` / `Type`). Keep column order `Model, W, D, H` first so all 4 columns are visible at `375px` without horizontal scroll. Pin the `Model` column (`position: sticky; left: 0`) when scrolling horizontally. Numbers and units never wrap (`white-space: nowrap`).
+   - **Units:** Default to **`in`** only; users tap `cm` or `in+cm` to show centimeters.
+   - **Controls:** For guides with **under 15 models**, show only the unit toggle and the single most important filter (no Reset button). On mobile, keep controls on **1 row**.
+   - No long data-notes wall above the table; move decision-relevant caveats into each model's card.
 4. **Model Cards** (`#products`)
    - Grouped by the primary fit dimension (using a `groupOrder` list in the product JSON or frontmatter).
    - Group headings describe the **product's own size** (e.g., `6.75-7.9 in wide`, `9 in and wider`), not the cabinet or drawer gap.
    - One card per model containing:
      - Brand pill (+ model number only when published; never show `Not published` under the name).
      - Product model name.
+     - Single **dimension summary line** right under the name (e.g., `6.75 W × 18.2 D × 4.5 H in`).
      - One **`Fits:`** sentence explaining the deciding use case.
-     - One **`Skip if:`** sentence explaining the deciding deal-breaker.
-     - Optional model-specific **`data_note`** for measurement orientation, rounding, availability, or variant caveats.
-     - Direct link to the manufacturer page with `checked_date` (`YYYY-MM-DD`).
-   - Do **not** repeat the entire table row inside the card.
+     - One **`Skip if:`** sentence explaining the deciding deal-breaker (never repeat `"Skip if:"` twice; start directly with `"your cabinet..."` / `"your gap is..."` and avoid repeating dimensions already shown on the line above).
+     - Optional model-specific **`data_note`** **only** for details affecting the buying decision (orientation, hanging basket depth, conflicting brand releases, unconfirmed availability, fixed mounting). Omit filler like `"rounded to 1 decimal place"`, `"Manufacturer publishes inches only"`, or `"Exact dimensions published by the brand"`.
+     - Direct link to the source page with formatted date (`"Dec 28, 2026"`).
 5. **Safety & Clearance Reminders** (`#safety-limits`)
-   - Plain general reminders (shutoff valve access, label instructions, load/wind limits, electrical ratings).
+   - Plain general reminders (shutoff valve access, label instructions, load/wind limits, electrical ratings, renter mounting warnings).
    - Only link an external source when that exact page directly supports the sentence written. Otherwise remove the link and keep plain general advice.
 6. **FAQ** (`#faq`)
    - Accessible `<details>` / `<summary>` accordions answering real buyer questions about measuring, fit limits, and missing published specs.
+   - All section anchors include `scroll-margin-top: 88px` so jumping from the table of contents never hides headings behind the sticky header.
+   - Display dates as **`"Dec 28, 2026"`** (keep ISO `YYYY-MM-DD` in JSON and schema); hide the stray `"·"` separator on mobile.
 
 ## 2. Strict Fit Rule (All Guides)
 - **A product must be strictly smaller than the opening/space (`product < opening`).**

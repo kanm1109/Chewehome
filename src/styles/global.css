@@ -1167,3 +1167,92 @@ input:focus-visible,
   font-size: 13px;
 }
 
+/* === Shared Mobile UX Upgrades (applied to all guides) === */
+section[id],
+.verdict-box[id],
+.article-section[id],
+h2[id] {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 639px) {
+  .meta-sep { display: none; }
+  .article-meta { flex-direction: column; gap: 0.2rem; }
+}
+
+.card-dims {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--charcoal);
+  background: var(--linen);
+  border-radius: 6px;
+  padding: 0.28rem 0.55rem;
+  margin: 0.2rem 0 0.65rem;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-dim { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col-source { white-space: nowrap; }
+
+.col-sticky-model {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--card);
+  box-shadow: 1px 0 0 var(--sand);
+}
+thead .col-sticky-model {
+  z-index: 3;
+  background: var(--charcoal);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 639px) {
+  .col-hide-mobile { display: none; }
+
+  .spec-controls-compact {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 0.55rem;
+    padding: 0.65rem 0.7rem;
+  }
+  .spec-controls-compact .spec-filter-group {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .spec-controls-compact select {
+    width: 100%;
+    min-height: 36px;
+    padding: 0 0.45rem;
+    font-size: 0.82rem;
+  }
+  .spec-controls-compact .unit-btn {
+    min-height: 36px;
+    padding: 0 0.48rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .spec-controls-compact .spec-control-label,
+  .spec-controls-compact label {
+    font-size: 0.66rem;
+  }
+
+  /* Ensure Model, W, D, H fit inside 375px with zero horizontal scroll */
+  .spec-table { min-width: 0; font-size: 0.78rem; }
+  .spec-table th,
+  .spec-table td {
+    padding: 0.55rem 0.45rem;
+  }
+  .spec-table .col-sticky-model {
+    min-width: 112px;
+    max-width: 126px;
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+  .spec-table .col-dim {
+    font-size: 0.76rem;
+  }
+}
+
+
