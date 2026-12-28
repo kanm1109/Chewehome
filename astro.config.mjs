@@ -10,4 +10,7 @@ export default defineConfig({
     format: 'directory',
   },
   integrations: [sitemap()],
+  redirects: {
+    '/guides/pantry-organizers/': '/Chewehome/guides/pantry-bins-by-shelf-depth/',
+  },
 });

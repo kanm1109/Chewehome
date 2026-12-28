@@ -33,23 +33,34 @@ Every published buying guide on Chewehome follows this structure so readers can 
 6. **FAQ** (`#faq`)
    - Accessible `<details>` / `<summary>` accordions answering real buyer questions about measuring, fit limits, and missing published specs.
 
-## 2. Measurement, Rounding & Data Rules
+## 2. Strict Fit Rule (All Guides)
+- **A product must be strictly smaller than the opening/space (`product < opening`).**
+  - Equal measurements do **not** fit.
+  - Always import and use the shared helper in `src/utils/fit.ts` and verify every guide's threshold counts in `scripts/test-fit.mjs` (runs automatically during `npm run build`).
+- **Quick Answer threshold bullets:**
+  - List the total count at each threshold and name **every model newly added** at that threshold.
+  - Never hide models behind `"plus X more"`.
+- **`Skip if:` phrasing:**
+  - Write `"X in or narrower"` / `"X in or less"` (not `"narrower than X in"`), matching the strict `<` rule.
+
+## 3. Measurement, Rounding & Data Rules
 - **Required fields** in `src/data/products/{slug}.json` (enforced by `scripts/validate-products.mjs`):
   - `brand` (non-empty string)
   - `model` (non-empty string)
   - `model_number` (string; use `""` if the brand does not publish one)
   - `specs` (object)
   - `source_url` (valid `http`/`https` URL to the manufacturer page or PDF)
+  - `source_note` (optional string, e.g., `"Retailer listing"` when the source is a retailer rather than the manufacturer)
   - `checked_date` (valid ISO `YYYY-MM-DD`)
   - `sold_on_amazon_us` (boolean)
   - `product_url` (`null` or exact URL without `tag=` affiliate parameter on `preview`)
 - **Units & rounding:**
   - Display published centimeters rounded to **1 decimal place** (e.g., `45.085` → `45.1 cm`, `33.655` → `33.7 cm`, `22.543` → `22.5 cm`).
   - When a manufacturer publishes both inches and centimeters and they differ, use the **larger** value.
-  - Do **not** auto-convert inches to centimeters when a brand publishes inches only; show `(no cm published)` in cm-only mode.
+  - When a brand does **not** publish centimeters, convert from inches rounded to 1 decimal place and prefix with **`≈ `** (e.g., `≈ 19.1 cm`). Applies to **all** guides.
   - Use `Not published` inside table cells where a specification is missing from manufacturer documentation.
 - **Rotatable / multi-orientation items:**
-  - Test both orientations when computing whether a fixed tray fits a drawer width.
+  - Test both orientations when computing whether a fixed tray or bin fits an opening.
 - **Author & testing honesty:**
   - Author is always **`Chewehome Editorial Team`** (no fictional personas).
   - Include the single concise honesty line: `"We compared published specs and have not tested these products."`

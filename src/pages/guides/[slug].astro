@@ -5,6 +5,12 @@ import SpecTable from '../../components/SpecTable.astro';
 import MeasureDiagram from '../../components/MeasureDiagram.astro';
 import site from '../../data/site.json';
 import { withBase, toCanonical } from '../../utils/url';
+import {
+  fitsDrawerWidth,
+  expandsToFillWidth,
+  fitsShelfDepth,
+  fitsShelfDepthLengthwise,
+} from '../../utils/fit';
 
 const productFiles = import.meta.glob('../../data/products/*.json', { eager: true }) as Record<
   string,
@@ -22,6 +28,7 @@ const productFiles = import.meta.glob('../../data/products/*.json', { eager: tru
         skip_if?: string;
         data_note?: string;
         source_url: string;
+        source_note?: string;
         checked_date: string;
         sold_on_amazon_us: boolean;
         product_url?: string | null;
@@ -66,38 +73,43 @@ const groupedProducts = groupOrder
   }))
   .filter((g) => g.items.length > 0);
 
-// Code-computed Quick Answer bullets for drawer-organizers by interior drawer width
-// Tests BOTH orientations for rotatable fixed trays and keeps Umbra Peggy separate
+function shortLabel(p: (typeof products)[number]): string {
+  if (p.model_number && p.model_number.trim() && p.model_number !== 'Not published') {
+    return `${p.brand} ${p.model_number}`;
+  }
+  if (p.brand === 'YouCopia' && p.model.includes('Small')) return 'YouCopia DrawerFit Small';
+  if (p.brand === 'YouCopia' && p.model.includes('Large')) return 'YouCopia DrawerFit Large';
+  return `${p.brand} ${p.model.replace(/,\s*2-Pack$/i, '')}`;
+}
+
+// Strict < fit Quick Answer bullets for drawer-organizers (thresholds: 5, 7, 10, 12, 13, 14 in)
 function computeDrawerQuickAnswerBullets(): string[] {
   const cutlery = products.filter((p) => p.specs.group !== 'deep drawer');
-  const fitWidthsFor = (p: (typeof products)[number], drawerW: number): boolean => {
-    if (p.specs.rotatable) {
-      const s1 = Number(p.specs.side_1_in);
-      const s2 = Number(p.specs.side_2_in);
-      // Fits width if either side fits within drawerW (depth still checked separately)
-      return Math.min(s1, s2) <= drawerW;
-    }
-    const minW = Number(p.specs.min_width_in);
-    return !Number.isNaN(minW) && minW <= drawerW;
-  };
+  const thresholds = [5, 7, 10, 12, 13, 14];
+  const seen = new Set<string>();
+  const bullets: string[] = [];
 
-  const thresholds = [5, 7, 10, 12, 13, 16];
-  const bullets = thresholds.map((w) => {
-    const matches = cutlery.filter((p) => fitWidthsFor(p, w));
-    if (matches.length === 1) {
-      const m = matches[0];
-      return `${w} in wide: 1 tray fits (${m.brand} ${m.model}${m.model_number ? ` ${m.model_number}` : ''}).`;
+  for (const w of thresholds) {
+    const matches = cutlery.filter((p) => fitsDrawerWidth(p, w));
+    const newlyAdded = matches.filter((p) => !seen.has(p.brand + p.model));
+    for (const p of newlyAdded) seen.add(p.brand + p.model);
+
+    const addedText = newlyAdded.map(shortLabel).join(', ');
+    if (bullets.length === 0) {
+      bullets.push(`${w} in wide: ${matches.length} tray fits — ${addedText}.`);
+    } else {
+      bullets.push(`${w} in wide: ${matches.length} trays fit — adds ${addedText}.`);
     }
-    const names = matches
-      .slice(0, 3)
-      .map((m) => `${m.brand} ${m.model_number || m.model.split(',')[0]}`)
-      .join(', ');
-    const more = matches.length > 3 ? `, plus ${matches.length - 3} more` : '';
-    const rotatableNote = matches.some((m) => m.specs.rotatable && Number(m.specs.side_1_in) <= w)
-      ? ' (rotatable trays counted in both orientations)'
-      : '';
-    return `${w} in wide: ${matches.length} trays fit by width — ${names}${more}${rotatableNote}.`;
-  });
+  }
+
+  // Wide drawer expansion check computed strictly from data
+  const fills18 = cutlery.filter((p) => expandsToFillWidth(p, 18));
+  const fills20to22 = cutlery.filter(
+    (p) => expandsToFillWidth(p, 20) && expandsToFillWidth(p, 22)
+  );
+  bullets.push(
+    `Wide drawers — 18 in: ${fills18.map(shortLabel).join(', ')} expand to fill it. 20 to 22 in: only ${fills20to22.map(shortLabel).join(' and ')} reach.`
+  );
 
   const peggy = products.find((p) => p.specs.group === 'deep drawer');
   if (peggy) {
@@ -108,19 +120,57 @@ function computeDrawerQuickAnswerBullets(): string[] {
   return bullets;
 }
 
+// Strict < fit Quick Answer bullets for pantry-bins-by-shelf-depth (thresholds: 11, 14, 16, 18, 24 in)
+function computePantryQuickAnswerBullets(): string[] {
+  const thresholds = [11, 14, 16, 18, 24];
+  const seen = new Set<string>();
+  const bullets: string[] = [];
+
+  for (const d of thresholds) {
+    const matches = products.filter((p) => fitsShelfDepth(p, d));
+    const newlyAdded = matches.filter((p) => !seen.has(p.brand + p.model));
+    for (const p of newlyAdded) seen.add(p.brand + p.model);
+
+    const lengthwiseNewly = products.filter(
+      (p) =>
+        p.specs.rotatable &&
+        fitsShelfDepthLengthwise(p, d) &&
+        !fitsShelfDepthLengthwise(p, thresholds[thresholds.indexOf(d) - 1] ?? 0)
+    );
+
+    const parts: string[] = [];
+    if (newlyAdded.length > 0) {
+      parts.push(`adds ${newlyAdded.map(shortLabel).join(', ')}`);
+    }
+    if (lengthwiseNewly.length > 0) {
+      parts.push(`also fits lengthwise: ${lengthwiseNewly.map(shortLabel).join(', ')}`);
+    }
+
+    const detail = parts.length > 0 ? ` — ${parts.join('; ')}` : '';
+    bullets.push(
+      `${d} in deep: ${matches.length} ${matches.length === 1 ? 'option fits' : 'options fit'}${detail}.`
+    );
+  }
+  return bullets;
+}
+
 const computedBullets =
   guide.id === 'drawer-organizers'
     ? computeDrawerQuickAnswerBullets()
-    : data.quickAnswerBullets ?? [];
+    : guide.id === 'pantry-bins-by-shelf-depth'
+      ? computePantryQuickAnswerBullets()
+      : data.quickAnswerBullets ?? [];
 
 const computedFooter =
   guide.id === 'drawer-organizers'
     ? (() => {
         const cutlery = products.filter((p) => p.specs.group !== 'deep drawer');
         const narrowest = Math.min(...cutlery.map((p) => Number(p.specs.min_width_in)));
-        return `None of the ${cutlery.length} cutlery/utensil trays fits a drawer narrower than ${narrowest} in wide.`;
+        return `None fits a drawer ${narrowest} in wide or less.`;
       })()
-    : data.quickAnswerFooter;
+    : guide.id === 'pantry-bins-by-shelf-depth'
+      ? 'None of the 12 options fits a shelf 5 in deep or less. Pull-out organizers require shelves deeper than 20 to 21.5 in and permanent screw installation.'
+      : data.quickAnswerFooter;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -163,7 +213,12 @@ const breadcrumbSchema = {
 const tocItems = [
   { id: 'quick-answer', label: 'Quick Answer' },
   ...(data.diagramType && data.diagramType !== 'none'
-    ? [{ id: 'measure-diagram', label: data.diagramType === 'drawer' ? '3 Ways to Measure' : '5 Ways to Measure' }]
+    ? [
+        {
+          id: 'measure-diagram',
+          label: data.diagramType === 'under-sink' ? '5 Ways to Measure' : '3 Ways to Measure',
+        },
+      ]
     : []),
   { id: 'spec-table', label: 'Comparison Table' },
   { id: 'products', label: data.productsHeading ?? 'Models by Width' },
@@ -270,6 +325,11 @@ const tocItems = [
                 Fixed trays marked rotatable fit in either orientation (width × depth or depth × width). Umbra Peggy is grouped separately because it is a pegboard organizer for lightweight dishes in deep drawers, not a cutlery tray.
               </p>
             )}
+            {guide.id === 'pantry-bins-by-shelf-depth' && (
+              <p class="section-intro">
+                Lift-out bins sit loosely on shelves. Pull-out organizers require permanent screw mounting to the cabinet floor—renters should ask their landlord before installing.
+              </p>
+            )}
             {groupedProducts.map((grp) => (
               <div class="width-group-block">
                 <h3 class="width-group-heading">{grp.group}</h3>
@@ -284,7 +344,7 @@ const tocItems = [
                         <p class="card-data-note">{p.data_note}</p>
                       )}
                       <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
-                        Brand spec ({p.checked_date}) ↗
+                        {p.source_note ? `${p.source_note} (${p.checked_date})` : `Brand spec (${p.checked_date})`} ↗
                       </a>
                     </article>
                   ))}

@@ -1063,6 +1063,7 @@ main { padding-bottom: 2rem; }
 .model-code { font-size: 0.76rem; background: var(--linen); padding: 0.12rem 0.38rem; border-radius: 4px; color: var(--charcoal-soft); }
 .not-published { color: var(--taupe); font-style: italic; font-size: 0.83rem; }
 .checked-date { font-size: 0.76rem; color: var(--taupe); }
+.source-note { font-size: 0.74rem; color: var(--charcoal-soft); font-weight: 600; }
 .spec-buy-btn { min-height: 34px !important; padding: 0.3rem 0.75rem !important; font-size: 0.78rem !important; white-space: nowrap; }
 
 .measure-diagram { margin: 0; }

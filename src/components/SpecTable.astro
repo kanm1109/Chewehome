@@ -15,6 +15,7 @@ interface ProductItem {
   skip_if?: string;
   data_note?: string;
   source_url: string;
+  source_note?: string;
   checked_date: string;
   sold_on_amazon_us: boolean;
   product_url?: string | null;
@@ -31,6 +32,10 @@ function roundOneDecimal(val: number): string {
   return String(Number(val.toFixed(1)));
 }
 
+function toApproxCm(inches: number): string {
+  return roundOneDecimal(inches * 2.54);
+}
+
 function formatDimension(
   colKey: string,
   specs: Record<string, string | number | boolean | null | undefined>
@@ -38,11 +43,31 @@ function formatDimension(
   const val = specs[colKey];
   if (val === null || val === undefined || val === '') return null;
 
-  // Support range strings like "13.5-21.6"
+  const cmKey = colKey.replace(/_in$/, '_cm');
+  const brandCm = specs[cmKey];
+
+  // String with parenthetical note, e.g. "6.6 (12.3 stacked)" or "5 (9.9 stacked)"
+  if (typeof val === 'string' && val.includes('(')) {
+    const clean = val.trim();
+    const stackedMatch = clean.match(/^([\d.]+)\s*\(([\d.]+)\s*([^)]+)\)$/);
+    if (stackedMatch) {
+      const n1 = Number(stackedMatch[1]);
+      const n2 = Number(stackedMatch[2]);
+      const label = stackedMatch[3].trim();
+      const approx = `≈ ${toApproxCm(n1)} (${toApproxCm(n2)} ${label}) cm`;
+      return {
+        both: `${n1} in (${n2} in ${label}) / ${approx}`,
+        inch: `${n1} in (${n2} in ${label})`,
+        cm: approx,
+      };
+    }
+    return { both: `${clean} in`, inch: `${clean} in`, cm: `${clean} in` };
+  }
+
+  // Range strings like "13.5-21.6" or "21.65-24.90"
   if (typeof val === 'string' && val.includes('-')) {
     const clean = val.trim();
-    const cmKey = colKey.replace(/_in$/, '_cm');
-    const brandCm = specs[cmKey];
+    const parts = clean.split('-').map((p) => Number(p.trim()));
     if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
       return {
         both: `${clean} in (${String(brandCm).trim()} cm)`,
@@ -50,10 +75,18 @@ function formatDimension(
         cm: `${String(brandCm).trim()} cm`,
       };
     }
+    if (parts.length === 2 && !parts.some(Number.isNaN)) {
+      const approx = `≈ ${toApproxCm(parts[0])}–${toApproxCm(parts[1])} cm`;
+      return {
+        both: `${clean} in (${approx})`,
+        inch: `${clean} in`,
+        cm: approx,
+      };
+    }
     return {
       both: `${clean} in`,
       inch: `${clean} in`,
-      cm: `${clean} in (no cm published)`,
+      cm: `${clean} in`,
     };
   }
 
@@ -61,8 +94,6 @@ function formatDimension(
   if (Number.isNaN(num)) return null;
 
   // Use manufacturer-published cm rounded to 1 decimal place when present
-  const cmKey = colKey.replace(/_in$/, '_cm');
-  const brandCm = specs[cmKey];
   if (brandCm !== null && brandCm !== undefined && brandCm !== '') {
     const cmNum = Number(brandCm);
     const cmStr = Number.isNaN(cmNum) ? String(brandCm) : roundOneDecimal(cmNum);
@@ -72,10 +103,12 @@ function formatDimension(
       cm: `${cmStr} cm`,
     };
   }
+  // When brand does not publish cm, convert from inches with ≈ prefix
+  const approx = `≈ ${toApproxCm(num)} cm`;
   return {
-    both: `${num} in`,
+    both: `${num} in (${approx})`,
     inch: `${num} in`,
-    cm: `${num} in (no cm published)`,
+    cm: approx,
   };
 }
 
@@ -196,7 +229,14 @@ function buildFilterAttrs(item: ProductItem) {
                 );
               })}
               <td>
-                <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a><br />
+                <a href={item.source_url} target="_blank" rel="noopener noreferrer">Source ↗</a>
+                {item.source_note && (
+                  <>
+                    <br />
+                    <span class="source-note">{item.source_note}</span>
+                  </>
+                )}
+                <br />
                 <span class="checked-date">{item.checked_date}</span>
               </td>
             </tr>
