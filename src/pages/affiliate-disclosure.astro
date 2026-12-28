@@ -1,18 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
 import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
   title="Affiliate Disclosure"
-  description="Clear disclosure of Kaliolab Home's current affiliate status: not yet enrolled in Amazon Associates and earning zero commission."
+  description="Disclosure of Kaliolab Home's affiliate status and how product links work."
   canonicalPath="/affiliate-disclosure/"
 >
   <section class="section">
     <div class="container prose">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('/')} data-track="internal">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
         <span>Affiliate Disclosure</span>
       </nav>
@@ -20,19 +19,9 @@ import { withBase } from '../utils/url';
       <h1>Affiliate Disclosure</h1>
       <div class="callout">
         <p style="margin-bottom: 0;">
-          <strong>Current Status:</strong> {site.affiliateStatus.note}
+          Kaliolab Home does not currently take part in any affiliate program. Product links go to makers and retailers, and we earn nothing from them. If that changes, we will update this page and add a notice to our guides first.
         </p>
       </div>
-      <h2>How links work right now</h2>
-      <ul>
-        <li>Every Amazon button on this preview site is a plain placeholder search URL (<code>https://www.amazon.com/s?k=...</code>).</li>
-        <li><strong>No tracking ID</strong> or affiliate tag is attached to any link.</li>
-        <li>Kaliolab Home does <strong>not</strong> receive commissions, free samples, or sponsorships from any retailer featured in these guides.</li>
-      </ul>
-      <h2>Future updates</h2>
-      <p>
-        If Kaliolab Home ever applies for and is accepted into the Amazon Services LLC Associates Program in the future, this disclosure page and article notices will be updated <strong>before</strong> any affiliate tracking tags are added.
-      </p>
     </div>
   </section>
 </BaseLayout>

@@ -1,18 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
 import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
   title="About"
-  description="Small-home products that fit, compared by published specs. Methodology, editorial limits, and disclosure for Kaliolab Home."
+  description="Kaliolab Home helps you check whether a product will fit your home before you buy it using published manufacturer and retailer specs."
   canonicalPath="/about/"
 >
   <section class="section">
     <div class="container prose">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('/')} data-track="internal">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
         <span>About</span>
       </nav>
@@ -20,36 +19,42 @@ import { withBase } from '../utils/url';
       <span class="eyebrow">About Kaliolab Home</span>
       <h1>Small-home products that fit, <em>compared by published specs</em></h1>
       <p>
-        Kaliolab Home is published by the <strong>Kaliolab Home Editorial Team</strong> (organization account — no fictional author personas). We compile manufacturer-published dimensions, compatibility limits, and documented safety warnings so small-home shoppers can check fit before buying.
+        Kaliolab Home helps you check whether a product will fit your home before you buy it. We compare sizes, rail widths, light output, and weight limits published by makers and retailers.
+      </p>
+      <p>
+        Kaliolab Home is run by the team behind <a href="https://kaliolab.com" target="_blank" rel="noopener noreferrer">kaliolab.com</a>.
       </p>
 
       <div class="callout">
         <p style="margin-bottom: 0;">
-          <strong>Testing disclosure:</strong> We compare published manufacturer specifications; <strong>we have not hands-on tested these products</strong>. Where a specification is absent from manufacturer documentation, we display <code>Not published</code> rather than guessing.
+          We have not tested these products by hand. When a maker does not publish a number, we say so instead of guessing.
         </p>
       </div>
 
-      <h2>Focus areas</h2>
+      <h2>What we cover</h2>
       <ul>
-        {site.niches.map((niche) => (
-          <li>
-            <strong>{niche.name}:</strong> {niche.shortDescription}
-          </li>
-        ))}
+        <li>
+          <strong>Kitchen &amp; Pantry:</strong> Under-sink organizers, drawer dividers, pantry bins, and lazy susan turntables compared by interior footprint and clearance.
+        </li>
+        <li>
+          <strong>Small-Space Gardening:</strong> Apartment grow lights and balcony railing planters compared by light output, watts, rail width, and safety markings.
+        </li>
+        <li>
+          <strong>Renter-Friendly:</strong> Coming next.
+        </li>
       </ul>
-      <p>
-        We only publish a category page once it has at least one completed guide with verified manufacturer specs.
-      </p>
 
       <h2>How we source specs</h2>
       <ul>
-        <li>Every listed model links directly to its manufacturer page with the date we checked it.</li>
-        <li>Dimensions are shown in both inches (<code>in</code>) and centimeters (<code>cm</code>). When a brand publishes both and they differ, we use the larger measurement and display the brand's published centimeter value.</li>
-        <li><strong>Image policy:</strong> AI-generated illustrations are labeled clearly and are not used as product photos. Measurement guides use labeled inline diagrams.</li>
+        <li>Most specs come from the maker&apos;s own page. When the maker does not list a size, we use a major US retailer and label it <strong>Retailer listing</strong>. Every spec shows its source and the date we checked it.</li>
+        <li>Dimensions are shown in inches (<code>in</code>) and centimeters (<code>cm</code>). When a brand publishes both and they differ, we use the larger measurement and display the brand&apos;s published centimeter value rounded to 1 decimal place.</li>
+        <li><strong>Image policy:</strong> AI-generated illustrations are labeled clearly as <em>&ldquo;AI-generated illustration, not a specific product&rdquo;</em> and are not used as product photos. Measurement guides use labeled inline diagrams.</li>
       </ul>
 
-      <h2>Affiliate status</h2>
-      <p>{site.affiliateStatus.note}</p>
+      <h2>Commissions</h2>
+      <p>
+        We do not currently earn commissions from any link on this site. See our <a href={withBase('/affiliate-disclosure/')}>Affiliate Disclosure</a> for details.
+      </p>
     </div>
   </section>
 </BaseLayout>

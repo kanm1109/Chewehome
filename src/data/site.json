@@ -2,13 +2,13 @@
   "name": "Kaliolab Home",
   "tagline": "Small-home products that fit, compared by published specs.",
   "description": "Small-home products that fit, compared by published specs. We compile manufacturer dimensions, compatibility limits, and safety notes—without claiming hands-on testing we did not perform.",
-  "previewMode": true,
+  "previewMode": false,
   "siteOrigin": "https://home.kaliolab.com",
-  "contactEmail": "hello@home.kaliolab.com",
+  "contactEmail": "home@kaliolab.com",
   "affiliateStatus": {
     "enrolled": false,
     "program": "Amazon Associates",
-    "note": "Kaliolab Home is currently NOT enrolled in Amazon Associates and earns zero affiliate commission. No affiliate tracking tags are active."
+    "note": "Kaliolab Home does not currently take part in any affiliate program. Product links go to makers and retailers, and we earn nothing from them. If that changes, we will update this page and add a notice to our guides first."
   },
   "nav": [
     { "label": "Guides", "href": "/blog/" },
@@ -35,7 +35,7 @@
       "name": "Small-Space Gardening",
       "shortName": "Gardening",
       "icon": "G",
-      "shortDescription": "Apartment grow lights, vertical planters, and compact balcony setups compared by published dimensions, electrical specs, and load ratings.",
+      "shortDescription": "Apartment grow lights and balcony railing planters compared by published dimensions, electrical specs, and safety listings.",
       "safetyFocus": "Check electrical safety certification, water-proximity ratings, railing load limits, and wind exposure before installation."
     },
     {

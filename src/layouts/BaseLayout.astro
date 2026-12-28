@@ -67,6 +67,49 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {jsonLdList.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+
+    <script is:inline>
+      (function () {
+        if (window.location.hostname !== 'home.kaliolab.com') return;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        window.gtag = gtag;
+
+        // Default consent: deny analytics in EEA, UK, and Switzerland; allow elsewhere.
+        // Ad storage and ad personalization are denied everywhere.
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: [
+            'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+            'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+            'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO',
+            'GB', 'CH'
+          ]
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'granted'
+        });
+
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-TGMBTTNWG4';
+        document.head.appendChild(s);
+
+        gtag('js', new Date());
+        gtag('config', 'G-TGMBTTNWG4', {
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -157,8 +200,7 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
           </div>
         </div>
         <div class="footer-bottom">
-          <span>© 2026 {site.name}.</span>
-          <span>No affiliate links are active.</span>
+          <span>© 2026 {site.name}</span>
         </div>
       </div>
     </footer>
@@ -180,6 +222,16 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
             }
           });
         }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target && e.target.closest ? e.target.closest('a[data-source-link]') : null;
+          if (!target || typeof window.gtag !== 'function') return;
+          window.gtag('event', 'source_click', {
+            brand: target.getAttribute('data-brand') || '',
+            model: target.getAttribute('data-model') || '',
+            guide_slug: target.getAttribute('data-guide-slug') || ''
+          });
+        });
       })();
     </script>
   </body>

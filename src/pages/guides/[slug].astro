@@ -324,6 +324,7 @@ const tocItems = [
                 products={products}
                 emptyLabel={data.emptyLabel}
                 scrollHint={data.scrollHint}
+                guideSlug={guide.id}
               />
             )}
           </section>
@@ -404,7 +405,16 @@ const tocItems = [
                         {p.data_note && (
                           <p class="card-data-note">{p.data_note}</p>
                         )}
-                        <a href={p.source_url} target="_blank" rel="noopener noreferrer" style="font-size: 0.84rem;">
+                        <a
+                          href={p.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style="font-size: 0.84rem;"
+                          data-source-link
+                          data-brand={p.brand}
+                          data-model={p.model}
+                          data-guide-slug={guide.id}
+                        >
                           {p.source_note ? `${p.source_note} (${formatDisplayDate(p.checked_date)})` : `Brand spec (${formatDisplayDate(p.checked_date)})`} ↗
                         </a>
                       </article>
@@ -506,7 +516,7 @@ const tocItems = [
           <div class="sidebar-card" style="background: var(--linen);">
             <h3>Disclosure</h3>
             <p style="font-size: 0.82rem; color: var(--charcoal-soft); margin-bottom: 0;">
-              We compared published specs and have not tested these products. No affiliate links are active.
+              We compared published specs and have not tested these products. Product links go to makers and retailers, and we earn nothing from them.
             </p>
           </div>
         </aside>

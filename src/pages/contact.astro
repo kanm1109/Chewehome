@@ -12,18 +12,20 @@ import { withBase } from '../utils/url';
   <section class="section">
     <div class="container prose">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('/')} data-track="internal">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
         <span>Contact</span>
       </nav>
       <span class="eyebrow">Contact</span>
       <h1>Contact Kaliolab Home</h1>
       <p>
-        Spotted a specification error, outdated source link, or broken page? Contact the <strong>Kaliolab Home Editorial Team</strong> once the official inbox is connected:
+        Found a wrong measurement, a broken link, or a product that is no longer sold? Email us and we will check it.
       </p>
       <div class="sidebar-card" style="max-width: 420px; margin: 1.5rem 0;">
-        <h3>Editorial Inbox (Placeholder)</h3>
-        <p style="margin-bottom: 0;"><code>{site.contactEmail}</code></p>
+        <h3>Editorial Inbox</h3>
+        <p style="margin-bottom: 0;">
+          <a href={`mailto:${site.contactEmail}`} style="font-weight: 600;">{site.contactEmail}</a>
+        </p>
       </div>
     </div>
   </section>

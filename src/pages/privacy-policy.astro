@@ -1,35 +1,52 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
 import { withBase } from '../utils/url';
 ---
 
 <BaseLayout
   title="Privacy Policy"
-  description="Privacy overview for the Kaliolab Home static preview website."
+  description="How Kaliolab Home handles analytics, cookies, server logs, and email inquiries."
   canonicalPath="/privacy-policy/"
 >
   <section class="section">
     <div class="container prose">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href={withBase('/')} data-track="internal">Home</a>
+        <a href={withBase('/')}>Home</a>
         <span aria-hidden="true">/</span>
         <span>Privacy Policy</span>
       </nav>
       <span class="eyebrow">Privacy</span>
-      <h1>Privacy Policy (Preview Build)</h1>
-      <p>Last updated: December 27, 2026</p>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: Dec 28, 2026</p>
+
+      <h2>Analytics (Google Analytics 4)</h2>
       <p>
-        Kaliolab Home is currently a static preview website hosted on a preview environment with search engine indexing disabled (<code>noindex, nofollow</code>).
+        Kaliolab Home uses Google Analytics 4 (GA4) on <code>home.kaliolab.com</code> to measure page views and clicks on product source links (including brand, model, and guide slug). GA4 uses cookies to distinguish visits.
       </p>
-      <h2>What this preview site stores</h2>
       <ul>
-        <li><strong>Local checklist progress:</strong> On the homepage, the 5-step measurement checklist stores your checked boxes in your own browser&apos;s <code>localStorage</code>. Nothing is sent to a server.</li>
-        <li><strong>No ad trackers or account logins:</strong> This preview build does not run third-party advertising pixels, user accounts, or comment forms.</li>
-        <li><strong>Event hooks:</strong> Lightweight client-side hooks push click events (<code>kaliolab_home_amazon_outbound_click</code>, <code>kaliolab_home_internal_click</code>, <code>kaliolab_home_pinterest_save_click</code>) to <code>window.dataLayer</code> only in memory—no external analytics endpoint is connected in preview mode.</li>
+        <li><strong>Consent in EEA, UK, and Switzerland:</strong> Analytics cookies are denied by default for visitors in the European Economic Area, the United Kingdom, and Switzerland. In other regions, analytics storage is enabled by default.</li>
+        <li><strong>No advertising features:</strong> Google signals and ad personalization signals are turned off.</li>
       </ul>
+
+      <h2>Hosting logs</h2>
+      <p>
+        This site is hosted on GitHub Pages, which keeps standard server access logs (such as IP address, browser type, requested page, and timestamp) for security and reliability.
+      </p>
+
+      <h2>Email inquiries</h2>
+      <p>
+        If you email us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>, we use your email address and message only to reply to your inquiry.
+      </p>
+
+      <h2>How to opt out of measurement</h2>
+      <p>
+        You can block or delete cookies in your browser settings at any time, or install Google&apos;s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics Opt-out Browser Add-on</a>.
+      </p>
+
       <h2>External links</h2>
       <p>
-        Placeholder product buttons open Amazon search pages (<code>amazon.com/s?k=...</code>) and Save to Pinterest opens Pinterest in a new tab. Those platforms apply their own privacy policies.
+        Links to manufacturers and retailers take you to third-party websites, which apply their own privacy policies.
       </p>
     </div>
   </section>
