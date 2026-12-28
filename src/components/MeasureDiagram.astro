@@ -8,7 +8,6 @@ const { type } = Astro.props;
 {type === 'under-sink' && (
   <div class="diagram-wrap">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
       <g id="front" stroke="#1f1b18" stroke-width="2" fill="#e3d8c8">
         <path d="M95 30L103 75Q106 90 121 90H229Q244 90 247 75L255 30Z" fill="#f2ece5" />
         <path d="M160 90V147A17 17 0 0 0 194 147V128Q194 116 206 116H222" fill="none" stroke-width="16" />
@@ -22,10 +21,11 @@ const { type } = Astro.props;
     <div class="diagram-grid">
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Front view: gap between the left cabinet wall and the drain pipe">
+          <defs><marker id="ar-us-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <rect class="z" x="42" y="96" width="110" height="94" /><use href="#front" />
           <text x="175" y="60">Sink bowl</text>
           <circle class="c" cx="97" cy="125" r="13" /><text class="w" x="97" y="130">A</text>
-          <line class="m" x1="44" y1="153" x2="150" y2="153" />
+          <line class="m" x1="44" y1="153" x2="150" y2="153" marker-start="url(#ar-us-a)" marker-end="url(#ar-us-a)" />
           <text class="b" x="97" y="173">Narrowest gap</text>
           <text x="180" y="185">P-trap</text>
           <text x="180" y="218">Cabinet floor</text>
@@ -35,10 +35,11 @@ const { type } = Astro.props;
 
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Front view: gap between the pipe flange and the right cabinet wall">
+          <defs><marker id="ar-us-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <rect class="z" x="228" y="96" width="90" height="94" /><use href="#front" />
           <text x="175" y="60">Sink bowl</text>
           <circle class="c" cx="273" cy="125" r="13" /><text class="w" x="273" y="130">B</text>
-          <line class="m" x1="230" y1="153" x2="316" y2="153" />
+          <line class="m" x1="230" y1="153" x2="316" y2="153" marker-start="url(#ar-us-b)" marker-end="url(#ar-us-b)" />
           <text class="b" x="273" y="173">Narrowest gap</text>
           <text x="180" y="185">P-trap</text>
           <text x="180" y="218">Cabinet floor</text>
@@ -48,12 +49,13 @@ const { type } = Astro.props;
 
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Front view: height from the cabinet floor to the lowest point of the sink">
+          <defs><marker id="ar-us-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <rect class="z" x="245" y="90" width="60" height="100" /><use href="#front" />
           <text x="175" y="60">Sink bowl</text>
           <line class="d" x1="200" y1="90" x2="312" y2="90" />
           <text class="b" x="284" y="68">Lowest</text>
           <text class="b" x="284" y="81">point</text>
-          <line class="m" x1="275" y1="92" x2="275" y2="188" />
+          <line class="m" x1="275" y1="92" x2="275" y2="188" marker-start="url(#ar-us-c)" marker-end="url(#ar-us-c)" />
           <circle class="c" cx="275" cy="140" r="13" /><text class="w" x="275" y="145">C</text>
           <text x="180" y="218">Cabinet floor</text>
         </svg>
@@ -62,6 +64,7 @@ const { type } = Astro.props;
 
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view: depth from the closed door to the nearest pipe or valve">
+          <defs><marker id="ar-us-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect class="z" x="80" y="73" width="190" height="107" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -71,7 +74,7 @@ const { type } = Astro.props;
             <circle cx="175" cy="60" r="11" /><circle cx="130" cy="56" r="6" /><circle cx="220" cy="56" r="6" />
           </g>
           <text x="268" y="60">Pipe / valve</text>
-          <line class="m" x1="175" y1="75" x2="175" y2="178" />
+          <line class="m" x1="175" y1="75" x2="175" y2="178" marker-start="url(#ar-us-d)" marker-end="url(#ar-us-d)" />
           <circle class="c" cx="175" cy="126" r="13" /><text class="w" x="175" y="131">D</text>
           <text class="b" x="229" y="123">Usable</text>
           <text class="b" x="229" y="136">depth</text>
@@ -82,6 +85,7 @@ const { type } = Astro.props;
 
       <figure class="measure-diagram diagram-span-2">
         <svg class="dg" viewBox="0 0 360 260" role="img" aria-label="Top view with doors open: clear width between hinges">
+          <defs><marker id="ar-us-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect x="105" y="43" width="150" height="44" fill="#f8ece6" stroke="#9c5638" stroke-dasharray="4 3" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -95,7 +99,7 @@ const { type } = Astro.props;
           <circle class="c" cx="180" cy="116" r="13" /><text class="w" x="180" y="121">E</text>
           <line class="d" x1="60" y1="134" x2="60" y2="178" />
           <line class="d" x1="300" y1="134" x2="300" y2="178" />
-          <line class="m" x1="62" y1="145" x2="298" y2="145" />
+          <line class="m" x1="62" y1="145" x2="298" y2="145" marker-start="url(#ar-us-e)" marker-end="url(#ar-us-e)" />
           <text class="b" x="180" y="166">Clear width between hinges</text>
           <text x="78" y="194">Hinge</text>
           <text x="180" y="225">Open cabinet doors</text>
@@ -108,14 +112,12 @@ const { type } = Astro.props;
 
 {type === 'drawer' && (
   <div class="diagram-wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
-    </defs></svg>
 
     <div class="diagram-grid diagram-grid-3">
       <!-- A: Interior width (top-down) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view of open drawer showing interior width between left and right walls">
+          <defs><marker id="ar-dr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back panel (top-down view)</text>
           <rect class="z" x="48" y="42" width="264" height="132" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -125,7 +127,7 @@ const { type } = Astro.props;
             <rect x="312" y="42" width="14" height="132" />
             <rect x="18" y="186" width="324" height="12" fill="#f2ece5" />
           </g>
-          <line class="m" x1="50" y1="108" x2="310" y2="108" marker-start="url(#ar-d)" marker-end="url(#ar-d)" />
+          <line class="m" x1="50" y1="108" x2="310" y2="108" marker-start="url(#ar-dr-a)" marker-end="url(#ar-dr-a)" />
           <circle class="c" cx="180" cy="108" r="13" /><text class="w" x="180" y="113">A</text>
           <text class="b" x="180" y="140">Interior width</text>
           <text x="180" y="216">Drawer front (wider than inside)</text>
@@ -136,6 +138,7 @@ const { type } = Astro.props;
       <!-- B: Interior depth (top-down) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view of open drawer showing interior depth from front panel to back panel">
+          <defs><marker id="ar-dr-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back panel (top-down view)</text>
           <rect class="z" x="48" y="42" width="264" height="132" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -145,7 +148,7 @@ const { type } = Astro.props;
             <rect x="312" y="42" width="14" height="132" />
             <rect x="18" y="186" width="324" height="12" fill="#f2ece5" />
           </g>
-          <line class="m" x1="180" y1="44" x2="180" y2="172" marker-start="url(#ar-d)" marker-end="url(#ar-d)" />
+          <line class="m" x1="180" y1="44" x2="180" y2="172" marker-start="url(#ar-dr-b)" marker-end="url(#ar-dr-b)" />
           <circle class="c" cx="180" cy="108" r="13" /><text class="w" x="180" y="113">B</text>
           <text class="b" x="242" y="112">Interior depth</text>
           <text x="180" y="216">Front panel inside edge</text>
@@ -156,6 +159,7 @@ const { type } = Astro.props;
       <!-- C: Interior height when closed (side cutaway) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of closed drawer showing clear height from drawer floor to lowest rail above">
+          <defs><marker id="ar-dr-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Side cutaway (drawer closed)</text>
           <rect class="z" x="64" y="66" width="224" height="114" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -168,7 +172,7 @@ const { type } = Astro.props;
           </g>
           <line class="d" x1="64" y1="66" x2="288" y2="66" />
           <text class="b" x="148" y="84">Lowest rail above</text>
-          <line class="m" x1="210" y1="68" x2="210" y2="178" marker-start="url(#ar-d)" marker-end="url(#ar-d)" />
+          <line class="m" x1="210" y1="68" x2="210" y2="178" marker-start="url(#ar-dr-c)" marker-end="url(#ar-dr-c)" />
           <circle class="c" cx="210" cy="123" r="13" /><text class="w" x="210" y="128">C</text>
           <text class="b" x="142" y="127">Clear height</text>
           <text x="180" y="216">Drawer bottom board</text>
@@ -181,14 +185,12 @@ const { type } = Astro.props;
 
 {type === 'pantry' && (
   <div class="diagram-wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar-p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
-    </defs></svg>
 
     <div class="diagram-grid diagram-grid-3">
       <!-- A: Shelf depth (to closed door) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view of pantry shelf showing depth from back wall to inside of closed door">
+          <defs><marker id="ar-pa-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect class="z" x="48" y="42" width="264" height="132" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -198,7 +200,7 @@ const { type } = Astro.props;
             <rect x="34" y="174" width="144" height="12" />
             <rect x="182" y="174" width="144" height="12" />
           </g>
-          <line class="m" x1="180" y1="44" x2="180" y2="172" marker-start="url(#ar-p)" marker-end="url(#ar-p)" />
+          <line class="m" x1="180" y1="44" x2="180" y2="172" marker-start="url(#ar-pa-a)" marker-end="url(#ar-pa-a)" />
           <circle class="c" cx="180" cy="108" r="13" /><text class="w" x="180" y="113">A</text>
           <text class="b" x="234" y="112">Shelf depth</text>
           <text x="180" y="216">Inside of closed door</text>
@@ -209,6 +211,7 @@ const { type } = Astro.props;
       <!-- B: Vertical spacing between shelves -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view showing vertical clearance between two pantry shelves">
+          <defs><marker id="ar-pa-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Side cutaway</text>
           <rect class="z" x="62" y="54" width="236" height="126" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -216,7 +219,7 @@ const { type } = Astro.props;
             <rect x="62" y="40" width="248" height="14" />
             <rect x="62" y="180" width="248" height="14" />
           </g>
-          <line class="m" x1="180" y1="56" x2="180" y2="178" marker-start="url(#ar-p)" marker-end="url(#ar-p)" />
+          <line class="m" x1="180" y1="56" x2="180" y2="178" marker-start="url(#ar-pa-b)" marker-end="url(#ar-pa-b)" />
           <circle class="c" cx="180" cy="117" r="13" /><text class="w" x="180" y="122">B</text>
           <text class="b" x="242" y="121">Clear height</text>
           <text x="180" y="216">Height between shelves</text>
@@ -227,6 +230,7 @@ const { type } = Astro.props;
       <!-- C: Clear door opening width when open -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view with pantry doors open showing clear opening width between hinges">
+          <defs><marker id="ar-pa-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect class="z" x="62" y="42" width="236" height="114" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -240,7 +244,7 @@ const { type } = Astro.props;
           </g>
           <line class="d" x1="62" y1="108" x2="62" y2="152" />
           <line class="d" x1="298" y1="108" x2="298" y2="152" />
-          <line class="m" x1="64" y1="118" x2="296" y2="118" marker-start="url(#ar-p)" marker-end="url(#ar-p)" />
+          <line class="m" x1="64" y1="118" x2="296" y2="118" marker-start="url(#ar-pa-c)" marker-end="url(#ar-pa-c)" />
           <circle class="c" cx="180" cy="118" r="13" /><text class="w" x="180" y="123">C</text>
           <text class="b" x="180" y="150">Clear door opening</text>
           <text x="180" y="216">Open cabinet doors</text>
@@ -253,14 +257,12 @@ const { type } = Astro.props;
 
 {type === 'lazy-susan' && (
   <div class="diagram-wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
-    </defs></svg>
 
     <div class="diagram-grid diagram-grid-3">
       <!-- A: Smaller cabinet side (top-down with spin circle) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view of cabinet showing circular spin zone limited by the smaller of width and depth">
+          <defs><marker id="ar-ls-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect class="z" x="56" y="42" width="248" height="132" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -271,7 +273,7 @@ const { type } = Astro.props;
             <rect x="182" y="174" width="136" height="12" />
           </g>
           <circle cx="180" cy="108" r="56" fill="#f8ece6" stroke="#9c5638" stroke-width="2" stroke-dasharray="5 3" />
-          <line class="m" x1="180" y1="54" x2="180" y2="162" marker-start="url(#ar-l)" marker-end="url(#ar-l)" />
+          <line class="m" x1="180" y1="54" x2="180" y2="162" marker-start="url(#ar-ls-a)" marker-end="url(#ar-ls-a)" />
           <circle class="c" cx="180" cy="108" r="13" /><text class="w" x="180" y="113">A</text>
           <text class="b" x="262" y="106">Smaller</text>
           <text class="b" x="262" y="119">side</text>
@@ -283,6 +285,7 @@ const { type } = Astro.props;
       <!-- B: Clear height to upper shelf including tallest bottle -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view showing height from shelf surface to upper shelf including tallest bottle on turntable">
+          <defs><marker id="ar-ls-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Side cutaway</text>
           <rect class="z" x="62" y="54" width="236" height="126" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -293,7 +296,7 @@ const { type } = Astro.props;
             <rect x="136" y="92" width="40" height="64" rx="4" fill="#f8ece6" stroke="#9c5638" stroke-dasharray="4 3" />
           </g>
           <text x="156" y="128">Bottle</text>
-          <line class="m" x1="252" y1="56" x2="252" y2="178" marker-start="url(#ar-l)" marker-end="url(#ar-l)" />
+          <line class="m" x1="252" y1="56" x2="252" y2="178" marker-start="url(#ar-ls-b)" marker-end="url(#ar-ls-b)" />
           <circle class="c" cx="252" cy="117" r="13" /><text class="w" x="252" y="122">B</text>
           <text class="b" x="208" y="114">Shelf</text>
           <text class="b" x="208" y="127">height</text>
@@ -305,6 +308,7 @@ const { type } = Astro.props;
       <!-- C: Open cabinet door width -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top view with cabinet doors open showing clear opening width between hinges">
+          <defs><marker id="ar-ls-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Back wall (top-down view)</text>
           <rect class="z" x="62" y="42" width="236" height="114" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -318,7 +322,7 @@ const { type } = Astro.props;
           </g>
           <line class="d" x1="62" y1="108" x2="62" y2="152" />
           <line class="d" x1="298" y1="108" x2="298" y2="152" />
-          <line class="m" x1="64" y1="118" x2="296" y2="118" marker-start="url(#ar-l)" marker-end="url(#ar-l)" />
+          <line class="m" x1="64" y1="118" x2="296" y2="118" marker-start="url(#ar-ls-c)" marker-end="url(#ar-ls-c)" />
           <circle class="c" cx="180" cy="118" r="13" /><text class="w" x="180" y="123">C</text>
           <text class="b" x="180" y="150">Clear door opening</text>
           <text x="180" y="216">Open cabinet doors</text>
@@ -331,14 +335,12 @@ const { type } = Astro.props;
 
 {type === 'grow-lights' && (
   <div class="diagram-wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
-    </defs></svg>
 
     <div class="diagram-grid diagram-grid-3">
       <!-- A: Lamp-to-canopy distance -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view showing hanging distance between the bottom of a grow light and the top leaves of a plant">
+          <defs><marker id="ar-gl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Side view (hanging height)</text>
           <rect class="z" x="72" y="64" width="216" height="80" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -348,7 +350,7 @@ const { type } = Astro.props;
             <rect x="132" y="170" width="96" height="26" rx="4" fill="#d8b99e" />
             <ellipse cx="180" cy="156" rx="44" ry="12" fill="#8fb399" />
           </g>
-          <line class="m" x1="226" y1="66" x2="226" y2="142" marker-start="url(#ar-g)" marker-end="url(#ar-g)" />
+          <line class="m" x1="226" y1="66" x2="226" y2="142" marker-start="url(#ar-gl-a)" marker-end="url(#ar-gl-a)" />
           <circle class="c" cx="226" cy="104" r="13" /><text class="w" x="226" y="109">A</text>
           <text class="b" x="150" y="100">Lamp to</text>
           <text class="b" x="150" y="113">top leaves</text>
@@ -360,6 +362,7 @@ const { type } = Astro.props;
       <!-- B: Coverage width -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Front view showing width of the illuminated growing area beneath a grow light">
+          <defs><marker id="ar-gl-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Front view (lit zone)</text>
           <polygon points="122,60 238,60 306,162 54,162" fill="#f8ece6" stroke="#9c5638" stroke-dasharray="4 3" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
@@ -368,7 +371,7 @@ const { type } = Astro.props;
             <rect x="158" y="162" width="44" height="28" rx="3" fill="#d8b99e" />
             <rect x="242" y="162" width="44" height="28" rx="3" fill="#d8b99e" />
           </g>
-          <line class="m" x1="56" y1="126" x2="304" y2="126" marker-start="url(#ar-g)" marker-end="url(#ar-g)" />
+          <line class="m" x1="56" y1="126" x2="304" y2="126" marker-start="url(#ar-gl-b)" marker-end="url(#ar-gl-b)" />
           <circle class="c" cx="180" cy="126" r="13" /><text class="w" x="180" y="131">B</text>
           <text class="b" x="180" y="102">Coverage width</text>
           <text x="180" y="216">Width of growing area</text>
@@ -402,21 +405,19 @@ const { type } = Astro.props;
 
 {type === 'railing-planters' && (
   <div class="diagram-wrap">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-      <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker>
-    </defs></svg>
 
     <div class="diagram-grid diagram-grid-3">
       <!-- A: Rail top width -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Cross section of deck or balcony railing showing straight measurement across the top of the rail">
+          <defs><marker id="ar-rp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">End view of railing</text>
           <rect class="z" x="112" y="70" width="136" height="44" />
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
             <rect x="112" y="88" width="136" height="24" rx="2" />
             <rect x="166" y="112" width="28" height="84" />
           </g>
-          <line class="m" x1="114" y1="62" x2="246" y2="62" marker-start="url(#ar-r)" marker-end="url(#ar-r)" />
+          <line class="m" x1="114" y1="62" x2="246" y2="62" marker-start="url(#ar-rp-a)" marker-end="url(#ar-rp-a)" />
           <circle class="c" cx="180" cy="62" r="13" /><text class="w" x="180" y="67">A</text>
           <text class="b" x="180" y="42">Rail top width</text>
           <text x="255" y="146">2×4 ≈ 3.5 in</text>
@@ -429,13 +430,14 @@ const { type } = Astro.props;
       <!-- B: Planter overhang on both sides (rail seated INSIDE channel under planter) -->
       <figure class="measure-diagram">
         <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of railing planter straddling a deck rail inside the recessed channel beneath its base">
+          <defs><marker id="ar-rp-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
           <text x="180" y="20">Side view (overhang)</text>
           <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
             <rect x="172" y="136" width="16" height="62" />
             <rect x="150" y="114" width="60" height="22" rx="2" fill="#d8b99e" />
             <path d="M92 66 H268 L256 138 H212 V112 H148 V138 H104 Z" fill="#f2ece5" />
           </g>
-          <line class="m" x1="94" y1="50" x2="266" y2="50" marker-start="url(#ar-r)" marker-end="url(#ar-r)" />
+          <line class="m" x1="94" y1="50" x2="266" y2="50" marker-start="url(#ar-rp-b)" marker-end="url(#ar-rp-b)" />
           <circle class="c" cx="180" cy="50" r="13" /><text class="w" x="180" y="55">B</text>
           <line class="d" x1="150" y1="138" x2="96" y2="138" />
           <line class="d" x1="210" y1="138" x2="264" y2="138" />
@@ -461,10 +463,10 @@ const { type } = Astro.props;
             <rect x="218" y="88" width="56" height="38" rx="4" fill="#d8b99e" />
           </g>
           <circle class="c" cx="180" cy="52" r="13" /><text class="w" x="180" y="57">C</text>
-          <text class="b" x="108" y="162">Inside</text>
-          <text x="108" y="175">(preferred)</text>
-          <text class="b" x="252" y="162">Outside</text>
-          <text x="252" y="175">(wind/drop)</text>
+          <text class="b" x="108" y="152">Inside</text>
+          <text x="108" y="166">(preferred)</text>
+          <text class="b" x="252" y="152">Outside</text>
+          <text x="252" y="166">(wind/drop)</text>
           <text x="180" y="216">Balcony floor</text>
         </svg>
         <figcaption><strong>C. Inside vs. outside mounting:</strong> Hang on the inside of the railing when possible, secure tightly, and check lease or HOA rules before hanging outside.</figcaption>

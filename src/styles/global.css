@@ -1157,8 +1157,6 @@ input:focus-visible,
 .dg .m {
   stroke: var(--accent);
   stroke-width: 2;
-  marker-start: url(#ar);
-  marker-end: url(#ar);
 }
 .dg .d {
   stroke: var(--accent);
