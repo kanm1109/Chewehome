@@ -150,6 +150,9 @@ const FILTER_LABELS: Record<string, string> = {
   'expandable depth': 'Expandable depth',
   fixed: 'Fixed size',
   'deep drawer': 'Deep drawer',
+  'compact-footprint': 'Compact footprint (under 18 in)',
+  'wall-hugging': 'Wall-hugging (under 12 in deep)',
+  'larger-footprint': 'Deep or tall floor racks',
 };
 
 function labelForFilter(val: string): string {
@@ -166,7 +169,7 @@ function formatTextDimension(
   colKey: string,
   val: unknown
 ): { both: string; inch: string; cm: string } | null {
-  if (colKey !== 'rail_width' && colKey !== 'size') return null;
+  if (!['rail_width', 'size', 'footprint', 'listed_height', 'plant_height'].includes(colKey)) return null;
   if (typeof val !== 'string' || !val.trim()) return null;
   const raw = val.trim().replace(/-/g, '–');
   if (!/\bin\b/i.test(raw)) return null;
@@ -294,7 +297,7 @@ const isHiddenOnMobile = (colKey: string) =>
                 if (td) {
                   return (
                     <td
-                      class={`col-dim ${col.key === 'size' ? 'col-size' : 'col-rail-width'}`}
+                      class={`col-dim ${col.key === 'size' || col.key === 'footprint' ? 'col-size' : 'col-rail-width'}`}
                       data-dim-cell="1"
                       data-both={td.both}
                       data-in={td.inch}

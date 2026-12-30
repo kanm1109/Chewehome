@@ -195,9 +195,10 @@ const spaceFiles = [
   'lazy-susan-turntables.json',
   'drawer-organizers.json',
   'pantry-bins-by-shelf-depth.json',
+  'plant-stands.json',
 ];
 const badFits = [];
-const spaceWordRe = /(?:^|[\s,(])(\d+(?:\.\d+)?)\s*in(?:\s+wide)?\s+(?:gap|bay|cabinet|cabinets|drawer|drawers|shelf|shelves)\b/gi;
+const spaceWordRe = /(?:^|[\s,(])(\d+(?:\.\d+)?)\s*in(?:\s+wide)?\s+(?:gap|bay|cabinet|cabinets|drawer|drawers|shelf|shelves|corner|corners|wall|walls)\b/gi;
 for (const file of spaceFiles) {
   const data = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'src/data/products', file), 'utf-8'));
   for (const p of data.products) {
@@ -223,4 +224,25 @@ for (const file of spaceFiles) {
 }
 assert.equal(badFits.length, 0, `best_for cites exact product dimension as a fitting space:\n  - ${badFits.join('\n  - ')}`);
 
-console.log('[test-fit] OK — drawer, pantry, lazy-susan, grow-lights (9 listed / 3 Not stated), railing-planters, and Fits contradiction guard verified.');
+// 8. indoor-herb-garden-kits verification
+const herbData = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/products/indoor-herb-garden-kits.json'), 'utf-8')
+);
+assert.equal(herbData.products.length, 8, 'Expected 8 indoor herb garden kits');
+assert.equal(
+  herbData.products.filter((p) => p.specs.group === 'Fits under 18 in').length,
+  3,
+  'Expected 3 kits under 18 in'
+);
+
+// 9. plant-stands verification
+const standData = JSON.parse(
+  fs.readFileSync(path.resolve(process.cwd(), 'src/data/products/plant-stands.json'), 'utf-8')
+);
+assert.equal(standData.products.length, 10, 'Expected 10 plant stands');
+const demeter = standData.products.find((p) => p.model.includes('Demeter'));
+assert.ok(demeter && demeter.specs.group !== 'compact-footprint', 'Demeter (27.75 in deep) must NOT be in compact-footprint');
+const antiTipCount = standData.products.filter((p) => /anti-tip/i.test(p.data_note || '')).length;
+assert.equal(antiTipCount, 1, 'Only Costway should list an anti-tip kit');
+
+console.log('[test-fit] OK — drawer, pantry, lazy-susan, grow-lights, railing-planters, indoor-herb-garden-kits (8), plant-stands (10), and Fits contradiction guard verified.');

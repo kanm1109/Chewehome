@@ -363,6 +363,11 @@ const tocItems = [
                 Published rail-width limits are inclusive (exact matches fit). Models marked &ldquo;only&rdquo; fit two discrete widths, not widths in between.
               </p>
             )}
+            {guide.id === 'plant-stands' && (
+              <p class="section-intro">
+                &ldquo;Per shelf&rdquo; and &ldquo;total&rdquo; are different ratings—do not compare them directly or multiply per-shelf limits to get a total.
+              </p>
+            )}
             {groupedProducts.map((grp) => (
               <div class="width-group-block">
                 <h3 class="width-group-heading">{grp.group}</h3>
@@ -376,6 +381,14 @@ const tocItems = [
                         .join(' · ');
                     } else if (guide.id === 'railing-planters') {
                       dimsLine = [s.rail_width && `Rail: ${s.rail_width}`, s.size]
+                        .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
+                        .join(' · ');
+                    } else if (guide.id === 'indoor-herb-garden-kits') {
+                      dimsLine = [s.footprint, s.listed_height && `Height: ${s.listed_height}`, s.pods && `${s.pods}`]
+                        .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
+                        .join(' · ');
+                    } else if (guide.id === 'plant-stands') {
+                      dimsLine = [s.size, s.weight_limit]
                         .filter((v) => v !== undefined && v !== null && String(v).trim() !== '')
                         .join(' · ');
                     } else {

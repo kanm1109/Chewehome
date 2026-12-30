@@ -1,6 +1,6 @@
 ---
 interface Props {
-  type: 'under-sink' | 'drawer';
+  type: 'under-sink' | 'drawer' | 'pantry' | 'lazy-susan' | 'grow-lights' | 'railing-planters' | 'indoor-herb-garden' | 'plant-stands';
 }
 const { type } = Astro.props;
 ---
@@ -470,6 +470,143 @@ const { type } = Astro.props;
           <text x="180" y="216">Balcony floor</text>
         </svg>
         <figcaption><strong>C. Inside vs. outside mounting:</strong> Hang on the inside of the railing when possible, secure tightly, and check lease or HOA rules before hanging outside.</figcaption>
+      </figure>
+    </div>
+  </div>
+)}
+
+{type === 'indoor-herb-garden' && (
+  <div class="diagram-wrap">
+    <div class="diagram-grid diagram-grid-3">
+      <!-- A: Counter to upper cabinet -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of kitchen counter and upper cabinet showing vertical clearance">
+          <defs><marker id="ar-ih-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Kitchen counter (side view)</text>
+          <rect class="z" x="56" y="72" width="248" height="106" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="40" y="34" width="280" height="38" />
+            <rect x="40" y="178" width="280" height="14" />
+            <rect x="80" y="148" width="110" height="30" rx="4" fill="#f2ece5" />
+            <path d="M98 148 V108 H172" fill="none" stroke-width="4" />
+          </g>
+          <line class="m" x1="252" y1="74" x2="252" y2="176" marker-start="url(#ar-ih-a)" marker-end="url(#ar-ih-a)" />
+          <circle class="c" cx="252" cy="125" r="13" /><text class="w" x="252" y="130">A</text>
+          <text class="b" x="210" y="121">Cabinet</text>
+          <text class="b" x="210" y="136">gap</text>
+          <text x="180" y="216">Countertop to upper cabinet</text>
+        </svg>
+        <figcaption><strong>A. Counter-to-cabinet gap:</strong> Measure straight up from the countertop to the bottom of the upper cabinet or light rail.</figcaption>
+      </figure>
+
+      <!-- B: Light lowered vs raised -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Comparison of herb kit light arm lowered versus raised with extension arms">
+          <defs><marker id="ar-ih-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Light lowered vs. raised</text>
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="44" y="178" width="272" height="12" />
+            <rect x="64" y="152" width="90" height="26" rx="4" fill="#f2ece5" />
+            <path d="M78 152 V120 H140" fill="none" stroke-width="4" />
+            <rect x="206" y="152" width="90" height="26" rx="4" fill="#f2ece5" />
+            <path d="M220 152 V76 H282" fill="none" stroke-width="4" />
+          </g>
+          <line class="m" x1="176" y1="76" x2="176" y2="176" marker-start="url(#ar-ih-b)" marker-end="url(#ar-ih-b)" />
+          <circle class="c" cx="176" cy="126" r="13" /><text class="w" x="176" y="131">B</text>
+          <text class="b" x="109" y="108">Lowest</text>
+          <text class="b" x="251" y="64">Raised</text>
+          <text x="180" y="216">Check full extended height</text>
+        </svg>
+        <figcaption><strong>B. Light lowered and raised:</strong> Check both starting height and full extended height so raised arms do not hit cabinets.</figcaption>
+      </figure>
+
+      <!-- C: Windowsill depth -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of windowsill showing usable ledge depth from window frame to front edge">
+          <defs><marker id="ar-ih-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Windowsill (side view)</text>
+          <rect class="z" x="78" y="88" width="186" height="64" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="46" y="34" width="28" height="156" />
+            <rect x="74" y="42" width="12" height="110" fill="#cfe0dc" />
+            <rect x="74" y="152" width="196" height="16" />
+          </g>
+          <line class="m" x1="88" y1="120" x2="262" y2="120" marker-start="url(#ar-ih-c)" marker-end="url(#ar-ih-c)" />
+          <circle class="c" cx="175" cy="120" r="13" /><text class="w" x="175" y="125">C</text>
+          <text class="b" x="175" y="80">Sill depth</text>
+          <text x="180" y="216">Glass to front edge of sill</text>
+        </svg>
+        <figcaption><strong>C. Windowsill depth:</strong> Measure from the window sash or glass frame straight out to the front edge of the sill.</figcaption>
+      </figure>
+    </div>
+  </div>
+)}
+
+{type === 'plant-stands' && (
+  <div class="diagram-wrap">
+    <div class="diagram-grid diagram-grid-3">
+      <!-- A: Floor footprint -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Top-down view of corner or wall floor space showing width and depth footprint">
+          <defs><marker id="ar-ps-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Floor space (top-down view)</text>
+          <rect class="z" x="64" y="48" width="212" height="122" />
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="48" y="34" width="256" height="14" />
+            <rect x="48" y="48" width="16" height="140" />
+          </g>
+          <line class="m" x1="66" y1="108" x2="274" y2="108" marker-start="url(#ar-ps-a)" marker-end="url(#ar-ps-a)" />
+          <circle class="c" cx="170" cy="108" r="13" /><text class="w" x="170" y="113">A</text>
+          <text class="b" x="170" y="140">Width × Depth</text>
+          <text x="180" y="216">Clear baseboard &amp; walkway</text>
+        </svg>
+        <figcaption><strong>A. Floor footprint:</strong> Measure clear floor width and depth away from baseboards, radiators, and walkway doors.</figcaption>
+      </figure>
+
+      <!-- B: Top plant height to ceiling -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Side view of tall plant stand showing clearance from floor and top plant to ceiling">
+          <defs><marker id="ar-ps-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Stand + top plant height</text>
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="40" y="32" width="280" height="12" />
+            <rect x="40" y="182" width="280" height="12" />
+            <rect x="92" y="88" width="84" height="94" fill="none" stroke-width="3" />
+            <line x1="92" y1="120" x2="176" y2="120" />
+            <line x1="92" y1="152" x2="176" y2="152" />
+            <rect x="116" y="64" width="36" height="24" rx="3" fill="#d8b99e" />
+            <ellipse cx="134" cy="56" rx="22" ry="8" fill="#8fb399" />
+          </g>
+          <line class="m" x1="234" y1="46" x2="234" y2="180" marker-start="url(#ar-ps-b)" marker-end="url(#ar-ps-b)" />
+          <circle class="c" cx="234" cy="113" r="13" /><text class="w" x="234" y="118">B</text>
+          <text class="b" x="282" y="108">Ceiling</text>
+          <text class="b" x="282" y="123">height</text>
+          <text x="180" y="216">Include tallest top-shelf plant</text>
+        </svg>
+        <figcaption><strong>B. Top-plant clearance:</strong> Measure floor-to-ceiling or window-frame height and subtract stand height to see how tall your top plant can grow.</figcaption>
+      </figure>
+
+      <!-- C: Heavy pot on bottom tier -->
+      <figure class="measure-diagram">
+        <svg class="dg" viewBox="0 0 360 225" role="img" aria-label="Three-tier plant stand with heaviest large pot placed on the bottom shelf for stability">
+          <defs><marker id="ar-ps-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#9c5638" stroke-width="2" /></marker></defs>
+          <text x="180" y="20">Weight placement</text>
+          <g fill="#e3d8c8" stroke="#1f1b18" stroke-width="2">
+            <rect x="44" y="182" width="272" height="12" />
+            <rect x="112" y="54" width="136" height="128" fill="none" stroke-width="3" />
+            <line x1="112" y1="96" x2="248" y2="96" />
+            <line x1="112" y1="138" x2="248" y2="138" />
+            <rect x="166" y="34" width="28" height="20" rx="3" fill="#f2ece5" />
+            <rect x="158" y="72" width="44" height="24" rx="3" fill="#d8b99e" />
+            <rect x="144" y="142" width="72" height="40" rx="4" fill="#c06a45" />
+          </g>
+          <line class="m" x1="274" y1="142" x2="274" y2="180" marker-start="url(#ar-ps-c)" marker-end="url(#ar-ps-c)" />
+          <circle class="c" cx="274" cy="161" r="13" /><text class="w" x="274" y="166">C</text>
+          <text class="b" x="78" y="164">Heaviest</text>
+          <text class="b" x="78" y="179">pot here</text>
+          <text x="180" y="216">Weigh pots after watering</text>
+        </svg>
+        <figcaption><strong>C. Heavy pots on bottom:</strong> Weigh pots after watering and place the heaviest containers on the lowest shelf to reduce tipping risk.</figcaption>
       </figure>
     </div>
   </div>

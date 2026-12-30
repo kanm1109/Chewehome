@@ -10,6 +10,9 @@ diagramType: "railing-planters"
 diagramHeading: "3 things to measure on your railing"
 quickAnswerHeading: "Which planter fits your rail width"
 productsHeading: "Models by rail type"
+coverImage: "/images/railing-planters-cover.webp"
+coverAlt: "AI-generated illustration of a long charcoal railing planter box mounted on a flat wooden apartment balcony rail with flowers and herbs"
+coverCaption: "AI-generated illustration, not a specific product"
 scrollHint: "Swipe horizontally inside the table for rail type, size, attachment, and sources."
 quickAnswer: "Measure straight across the top of your rail. Do not go by the lumber name: a 2x4 rail is usually 3.5 in wide, and a 2x6 is usually 5.5 in."
 quickAnswerBullets:
@@ -58,7 +61,8 @@ faqs:
     answer: "We compared published specs and have not tested these products."
 relatedGuides:
   - grow-lights-for-apartments
-  - under-sink-organization
+  - indoor-herb-garden-kits
+  - plant-stands
 ---
 
 We compared published specs and have not tested these products.

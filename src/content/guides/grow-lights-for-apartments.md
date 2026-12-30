@@ -73,9 +73,9 @@ faqs:
   - question: "How were these specifications collected?"
     answer: "We compared published specs and have not tested these products."
 relatedGuides:
+  - indoor-herb-garden-kits
+  - plant-stands
   - railing-planters
-  - under-sink-organization
-  - pantry-bins-by-shelf-depth
 ---
 
 We compared published specs and have not tested these products.

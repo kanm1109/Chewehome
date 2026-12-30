@@ -1,0 +1,208 @@
+{
+  "guide_slug": "plant-stands",
+  "test_data": false,
+  "group_order": [
+    "compact-footprint",
+    "wall-hugging",
+    "larger-footprint"
+  ],
+  "group_labels": {
+    "compact-footprint": "Compact footprint (under 18 in)",
+    "wall-hugging": "Wall-hugging (under 12 in deep)",
+    "larger-footprint": "Deep or tall floor racks"
+  },
+  "products": [
+    {
+      "brand": "OGETFUUR",
+      "model": "4-Tier Corner",
+      "model_number": "ZH0H-9Y8",
+      "specs": {
+        "group": "compact-footprint",
+        "size": "8.8 × 8.8 × 46 in",
+        "tiers": "4",
+        "weight_limit": "60 lb total",
+        "indoor_outdoor": "both"
+      },
+      "best_for": "Tight corners larger than 8.8 × 8.8 in where you want 4 vertical tiers (46 in tall) indoors or outdoors.",
+      "skip_if": "your corner space is 8.8 in or narrower, or you need more than 60 lb total capacity.",
+      "data_note": "Includes adjustable feet and perforated trays.",
+      "source_url": "https://www.homedepot.com/p/OGETFUUR-4-Tier-8-8-in-W-x-46-in-H-Tall-Metal-Corner-Plant-Shelf-Heavy-Duty-Holder-for-Multi-Pots-Balcony-Garden-ZH0H-9Y8/339383675",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Yamazaki Home",
+      "model": "Tower Two-Tier Rolling",
+      "model_number": "",
+      "specs": {
+        "group": "compact-footprint",
+        "size": "9.84 × 10.43 × 27.56 in",
+        "tiers": "2",
+        "weight_limit": "top 4.4 lb, bottom 11 lb",
+        "indoor_outdoor": "indoor"
+      },
+      "best_for": "Compact indoor spots (9.84 × 10.43 in) when you want rolling casters and light pots on top.",
+      "skip_if": "your top pot weighs more than 4.4 lb, your bottom pot exceeds 11 lb, or you need outdoor use.",
+      "data_note": "Includes casters; total combined limit is 15.4 lb (top 4.4 lb, bottom 11 lb).",
+      "source_url": "https://theyamazakihome.com/products/tower-two-tier-rolling-plant-stand",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "IKEA",
+      "model": "OLIVBLAD, 22 3/4 in",
+      "model_number": "504.866.50",
+      "specs": {
+        "group": "compact-footprint",
+        "size": "17.75 × 17.75 × 22.83 in",
+        "tiers": "3",
+        "weight_limit": "55 lb total",
+        "indoor_outdoor": "both"
+      },
+      "best_for": "Small indoor corners or balconies wider than 17.75 in wanting 3 staggered 7.5 in round trays.",
+      "skip_if": "your space is 17.75 in or narrower, or your pots are wider than the 7.5 in pillar tops.",
+      "data_note": "The three pillar tops are 7.5 in in diameter each.",
+      "source_url": "https://www.ikea.com/us/en/p/olivblad-plant-stand-indoor-outdoor-black-50486650/",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "IKEA",
+      "model": "OLIVBLAD, 22 in",
+      "model_number": "104.866.47",
+      "specs": {
+        "group": "wall-hugging",
+        "size": "21.75 × 9.84 × 22.05 in",
+        "tiers": "Not stated",
+        "weight_limit": "110 lb total",
+        "indoor_outdoor": "both"
+      },
+      "best_for": "Narrow walls or balconies under 12 in deep (9.84 in deep) with up to 110 lb total capacity.",
+      "skip_if": "your wall depth is 9.84 in or less, or you need a confirmed tier count in brand text.",
+      "data_note": "IKEA US text states 'shelves at different levels' without a specific tier number.",
+      "source_url": "https://www.ikea.com/us/en/p/olivblad-plant-stand-indoor-outdoor-black-10486647/",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "IKEA",
+      "model": "VANILJSTÅNG",
+      "model_number": "404.263.41",
+      "specs": {
+        "group": "wall-hugging",
+        "size": "29.25 × 10.75 × 26.5 in",
+        "tiers": "Not stated",
+        "weight_limit": "110 lb total",
+        "indoor_outdoor": "indoor"
+      },
+      "best_for": "Indoor walls or windowsills (10.75 in deep) holding up to 110 lb total.",
+      "skip_if": "you plan to use it outdoors, or your floor strip is 10.75 in or narrower.",
+      "data_note": "Solid pine shelves with galvanized steel legs; indoor use only.",
+      "source_url": "https://www.ikea.com/us/en/p/vaniljstang-plant-stand-pine-black-40426341/",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "IKEA",
+      "model": "SATSUMAS",
+      "model_number": "902.581.56",
+      "specs": {
+        "group": "wall-hugging",
+        "size": "33.07 × 11.02 × 27.56 in",
+        "tiers": "Not stated",
+        "weight_limit": "33 lb per shelf",
+        "indoor_outdoor": "indoor"
+      },
+      "best_for": "Indoor spaces along a wall (11.02 in deep) rated for 33 lb per shelf.",
+      "skip_if": "your wall strip is 33.07 in or narrower, or you need outdoor use.",
+      "data_note": "IKEA US page states 'shelves at different levels' without a tier number.",
+      "source_url": "https://www.ikea.com/us/en/p/satsumas-plant-stand-bamboo-white-90258156/",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "IKEA",
+      "model": "ALPVIDE",
+      "model_number": "705.462.62",
+      "specs": {
+        "group": "larger-footprint",
+        "size": "20.5 × 15 × 28 in",
+        "tiers": "Not stated",
+        "weight_limit": "55 lb per shelf",
+        "indoor_outdoor": "indoor"
+      },
+      "best_for": "Heavy indoor pots needing the highest per-shelf rating here (55 lb per shelf) with removable steel trays.",
+      "skip_if": "your space is 15 in or shallower, or you need outdoor placement.",
+      "data_note": "Solid wood frame with removable steel trays; indoor use only.",
+      "source_url": "https://www.ikea.com/us/en/p/alpvide-plant-stand-white-70546262/",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Plow & Hearth",
+      "model": "Two-Tiered Cast Iron",
+      "model_number": "54459",
+      "specs": {
+        "group": "larger-footprint",
+        "size": "32 × 12 × 30 in",
+        "tiers": "2",
+        "weight_limit": "25 lb per shelf",
+        "indoor_outdoor": "both"
+      },
+      "best_for": "Indoor or patio walls wider than 32 in wanting two tray-style shelves rated at 25 lb per shelf.",
+      "skip_if": "your wall is 32 in or narrower, or individual shelves need more than 25 lb.",
+      "data_note": "Cast iron and metal construction with tray-style shelves.",
+      "source_url": "https://plowhearth.com/products/54459",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Costway",
+      "model": "5-Tier Shelf",
+      "model_number": "QD-59370GR",
+      "specs": {
+        "group": "larger-footprint",
+        "size": "26 × 13.5 × 63.5 in",
+        "tiers": "5",
+        "weight_limit": "44 lb per shelf",
+        "indoor_outdoor": "indoor"
+      },
+      "best_for": "Tall indoor walls needing 5 shelves (44 lb per shelf) and included dual anti-tip wall kits.",
+      "skip_if": "your ceiling or window clearance cannot fit 63.5 in tall, or you want outdoor use.",
+      "data_note": "Sold as a 5-tier bookshelf; the product listing explicitly states it doubles as a plant stand and includes dual anti-tipping kits.",
+      "source_url": "https://www.homedepot.com/p/Costway-14-in-Wide-63-in-H-Grey-5-Tier-Rustic-Industrial-Bookshelf-Wood-Display-Storage-Rack-with-Metal-Frame-QD-59370GR/325201865",
+      "source_note": "Retailer listing",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Gardener's Supply",
+      "model": "Demeter 3-Tier",
+      "model_number": "12738 / 12739",
+      "specs": {
+        "group": "larger-footprint",
+        "size": "36 × 27.75 × 38.625 in",
+        "tiers": "3",
+        "weight_limit": "40 lb per shelf, evenly spaced",
+        "indoor_outdoor": "both"
+      },
+      "best_for": "Wide sunrooms or patios (more than 36 × 27.75 in) needing three stepped 9 in shelves at 40 lb per shelf.",
+      "skip_if": "you need a narrow apartment stand—at 27.75 in deep, it requires substantial floor depth.",
+      "data_note": "Includes foot levelers; 40 lb per shelf rating requires weight to be evenly spaced.",
+      "source_url": "https://www.gardeners.com/products/demeter-3-tier-plant-stand",
+      "checked_date": "2026-12-30",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}

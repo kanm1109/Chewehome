@@ -1,0 +1,186 @@
+{
+  "guide_slug": "indoor-herb-garden-kits",
+  "test_data": false,
+  "group_order": [
+    "Fits under 18 in",
+    "Adjustable height",
+    "Open counter",
+    "Height not listed"
+  ],
+  "group_labels": {
+    "Fits under 18 in": "Fits under 18 in",
+    "Adjustable height": "Adjustable height",
+    "Open counter": "Open counter",
+    "Height not listed": "Height not listed"
+  },
+  "products": [
+    {
+      "brand": "AeroGarden",
+      "model": "Harvest",
+      "model_number": "901100-1200",
+      "specs": {
+        "group": "Fits under 18 in",
+        "footprint": "10.5 × 6 in",
+        "listed_height": "17.4 in",
+        "plant_height": "grow height up to 12 in",
+        "pods": "6 pods",
+        "watts": "20 W",
+        "tank": ""
+      },
+      "best_for": "Counters with more than 17.4 in under the upper cabinet when you want a 6-pod 20 W unit.",
+      "skip_if": "your under-cabinet clearance is 17.4 in or less, or you want a published tank volume.",
+      "data_note": "AeroGarden does not state whether the 17.4 in listed height is measured at the lowest or tallest light setting.",
+      "source_url": "https://scottsmiraclegro.com/en-us/brands/aerogarden/products/gardens/harvest/901100-1200.html",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "AeroGarden",
+      "model": "Harvest Lite",
+      "model_number": "901200-1210",
+      "specs": {
+        "group": "Fits under 18 in",
+        "footprint": "10.6 × 6.3 in",
+        "listed_height": "16.4 in",
+        "plant_height": "grow height up to 12 in",
+        "pods": "6 pods",
+        "watts": "15 W",
+        "tank": ""
+      },
+      "best_for": "Tighter under-cabinet spaces (more than 16.4 in high) needing 6 pods at 15 W.",
+      "skip_if": "your vertical clearance is 16.4 in or less, or you want a published tank volume.",
+      "data_note": "AeroGarden does not state whether the 16.4 in listed height is measured at the lowest or tallest light setting.",
+      "source_url": "https://scottsmiraclegro.com/en-us/brands/aerogarden/products/gardens/aerogarden-harvest-2.0/901200-1210.html",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Modern Sprout",
+      "model": "Smart Growhouse",
+      "model_number": "",
+      "specs": {
+        "group": "Fits under 18 in",
+        "footprint": "16.5 × 5.5 in",
+        "listed_height": "15.8 in",
+        "plant_height": "",
+        "pods": "built-in planter, no pods",
+        "watts": "",
+        "tank": ""
+      },
+      "best_for": "Shallow counters under an 18 in cabinet (15.8 in tall, 5.5 in deep) using potted soil herbs instead of pods.",
+      "skip_if": "your under-cabinet height is 15.8 in or less, or you want a pod system with published wattage and tank size.",
+      "data_note": "Uses a built-in planter rather than pods; wattage and tank capacity are not stated on the product page.",
+      "source_url": "https://modernsprout.com/products/smart-growhouse",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Click & Grow",
+      "model": "Smart Garden 3",
+      "model_number": "",
+      "specs": {
+        "group": "Adjustable height",
+        "footprint": "11.81 × 4.72 in",
+        "listed_height": "8.3–18.5 in",
+        "plant_height": "lamp raises with extension arms",
+        "pods": "3 pods",
+        "watts": "8 W",
+        "tank": "1.5 L"
+      },
+      "best_for": "Narrow windowsills (4.72 in deep) or counters that fit 8.3 in at first and have room above 18.5 in when extended.",
+      "skip_if": "your space cannot clear 18.5 in once both extension arms are added, or you want more than 3 pods.",
+      "data_note": "Some Click & Grow pages list tank capacity as 1.5 L and others list 1.2 L.",
+      "source_url": "https://www.clickandgrow.com/products/the-smart-garden-3",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "Click & Grow",
+      "model": "Smart Garden 9",
+      "model_number": "",
+      "specs": {
+        "group": "Adjustable height",
+        "footprint": "23.78 × 7.5 in",
+        "listed_height": "15.8–23.2 in",
+        "plant_height": "lamp raises with extension arms",
+        "pods": "9 pods",
+        "watts": "13 W",
+        "tank": "4 L"
+      },
+      "best_for": "Open counters or wide shelves (wider than 23.78 in) wanting 9 pods and a 4 L tank.",
+      "skip_if": "an upper cabinet limits height to 18 in—it reaches 23.2 in when extended.",
+      "data_note": "Lamp raises from 15.8 in up to 23.2 in using the included extension arms.",
+      "source_url": "https://www.clickandgrow.com/products/the-smart-garden-9",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "AeroGarden",
+      "model": "Bounty",
+      "model_number": "903130-1100",
+      "specs": {
+        "group": "Open counter",
+        "footprint": "17.25 × 11.25 in",
+        "listed_height": "34 in",
+        "plant_height": "grow height up to 24 in",
+        "pods": "9 pods",
+        "watts": "40 W",
+        "tank": ""
+      },
+      "best_for": "Open counters or tables without upper cabinets when you need up to 24 in of grow height and a 40 W light.",
+      "skip_if": "you have upper cabinets above the counter, or your surface is narrower than 17.25 in or shallower than 11.25 in.",
+      "data_note": "AeroGarden does not state whether the 34 in listed height is measured at the lowest or tallest light setting.",
+      "source_url": "https://scottsmiraclegro.com/en-us/brands/aerogarden/products/gardens/aerogarden-bounty/903130-1100.html",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "LetPot",
+      "model": "LPH-Air",
+      "model_number": "",
+      "specs": {
+        "group": "Height not listed",
+        "footprint": "17 × 8 in",
+        "listed_height": "Not stated (base 4 in)",
+        "plant_height": "light up to 14 in",
+        "pods": "10 pods",
+        "watts": "24 W",
+        "tank": "4 L"
+      },
+      "best_for": "Open counters wanting 10 pods, 24 W output, and a 4 L tank.",
+      "skip_if": "you need to fit under a low upper cabinet—total assembled height is not listed.",
+      "data_note": "LetPot lists a 4 in base height and light travel up to 14 in, but does not publish total assembled height.",
+      "source_url": "https://letpot.com/collections/indoor-garden",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    },
+    {
+      "brand": "LetPot",
+      "model": "LPH-Lite",
+      "model_number": "",
+      "specs": {
+        "group": "Height not listed",
+        "footprint": "15 × 5 in",
+        "listed_height": "Not stated (base 7 in)",
+        "plant_height": "light up to 16 in",
+        "pods": "12 pods",
+        "watts": "24 W",
+        "tank": "5.5 L"
+      },
+      "best_for": "Slim open counters (5 in deep) wanting the highest pod count (12 pods) and largest listed tank (5.5 L).",
+      "skip_if": "you need to fit under an upper cabinet without confirming total height from LetPot first.",
+      "data_note": "LetPot lists a 7 in base height and light travel up to 16 in, but does not publish total assembled height.",
+      "source_url": "https://letpot.com/collections/indoor-garden",
+      "checked_date": "2026-12-28",
+      "sold_on_amazon_us": false,
+      "product_url": null
+    }
+  ]
+}
