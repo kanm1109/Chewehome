@@ -130,6 +130,7 @@ function formatCell(col: SpecColumn, val: unknown): string {
   if (val === null || val === undefined || val === '') return emptyLabel;
   if (typeof val === 'boolean') return val ? 'Yes' : 'No';
   if (col.unit === 'weight_lb') return formatWeightLb(val);
+  if (col.key === 'group' || col.key === 'form') return labelForFilter(String(val));
   return String(val);
 }
 
