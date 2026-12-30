@@ -176,7 +176,7 @@ function formatTextDimension(
 
   // Replace every numeric token EXCEPT lumber names like 2x4, 2x6, 2×4, 2×6
   const convertedNumbers = raw
-    .replace(/\b(\d+(?:\.\d+)?)\b(?!\s*[x×]\s*[46]\b)(?<!\b2\s*[x×]\s*)/g, (m) => toCmText(m))
+    .replace(/\b(2\s*[x×]\s*[46]|\d+(?:\.\d+)?)\b/g, (m) => (/^2\s*[x×]\s*[46]$/.test(m) ? m : toCmText(m)))
     .replace(/\bin\b/gi, 'cm');
 
   // Prefix first converted number with ≈ rather than before leading words like "up to"
